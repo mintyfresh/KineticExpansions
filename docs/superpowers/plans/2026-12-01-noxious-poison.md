@@ -20,6 +20,7 @@
 - Venom: energy composite (touch AC, energy composite scale), half acid and half piercing; its −2 applies only to the save against that hit's poison. Miasma: the target plus every enemy within 5 ft (never allies); one Miasma blast gives each creature at most one poison save.
 - Infusions: Noxious = Extended Range, Spindle, Wall, Kinetic Blade, Exploding Arrows, Deadly Earth. Miasma = Extended Range, Spindle, Wall, Torrent, Kinetic Blade, Exploding Arrows, Cloud, Cyclone, Pushing. Venom = acid's shared set (Extended Range, Spindle, Wall, Torrent, Kinetic Blade, Exploding Arrows, Corroding, Acid Pool).
 - Ascendant Element (Poison) only bypasses poison immunity; immunity to ability damage is untouched.
+- Only the poison buff carries the Poison descriptor. Noxious, Miasma and Venom themselves (bases, variants, areas, blade damage) must never carry it: poison immunity also blocks whole spells tagged Poison, so a tagged blast would lose its damage against immune creatures, not just its rider. Noxious and Miasma carry no element descriptor (as Earth Blast and Sandstorm); Venom carries Acid.
 - Venom exists only when the acid element loaded (`Main.AcidReady`).
 - A failure in one blast is logged and skips only that blast; a failure anywhere in this project never stops acid or the archetypes configuring.
 
@@ -29,7 +30,8 @@
 2. **Immunity bypass leaking.** The postfixes must clear immunity only when the effect's shared descriptors with the immunity are exactly Poison and its caster has Ascendant Element (Poison): not for disease, not for another caster's poison, not for other Ascendant choices.
 3. **Poison refresh.** A second hit resets the 3 rounds without adding a second poison or raising the DC; a successful per-round save still ends it.
 4. **Miasma's spread.** Allies are never poisoned, and one blast never forces two saves on one creature even through Cloud, Cyclone or Wall.
-5. **Damage scale.** Noxious must not keep Earth Blast's +1 per die; Venom must target touch AC with energy composite damage.
+5. **Blast descriptors.** No Noxious, Miasma or Venom blueprint other than the poison buff carries the Poison descriptor; a demon must still take the blast's damage.
+6. **Damage scale.** Noxious must not keep Earth Blast's +1 per die; Venom must target touch AC with energy composite damage.
 
 ---
 
