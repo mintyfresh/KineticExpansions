@@ -1,0 +1,22 @@
+<Project>
+	<!-- Picked up by ILRepack.Lib.MSBuild.Task in place of its Release-only default.
+	     Merges BlueprintCore into the mod DLL in every configuration, so each mod carries
+	     its own copy and never conflicts with other mods' BlueprintCore versions. -->
+	<!-- Named differently from the package's own "ILRepack" target, which would otherwise override this one.
+	     Input is the unmerged assembly in obj/, so incremental builds never re-merge an already merged DLL. -->
+	<Target Name="MergeBlueprintCore" AfterTargets="Build">
+		<ItemGroup>
+			<InputAssemblies Include="@(IntermediateAssembly->'%(FullPath)')" />
+			<InputAssemblies Include="$(OutDir)BlueprintCore.dll" />
+			<LibraryPath Include="$(WrathManaged)" />
+		</ItemGroup>
+		<ILRepack
+			Parallel="true"
+			DebugInfo="true"
+			InputAssemblies="@(InputAssemblies)"
+			LibraryPath="@(LibraryPath)"
+			TargetKind="SameAsPrimaryAssembly"
+			OutputFile="$(OutDir)$(TargetName)$(TargetExt)" />
+		<Delete Files="$(OutDir)BlueprintCore.dll;$(OutDir)BlueprintCore.xml" />
+	</Target>
+</Project>

@@ -6,12 +6,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Unity Mod Manager (UMM) mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes: Kinetic Cutthroat, Kinetic Chirurgeon and Draconic Conduit. Each comes with its own infusions. `docs/spec.md` is the source of truth for every feature, level, burn cost and rules clarification. Read the relevant section before you implement or change a feature. If code and spec disagree, ask before changing either one.
 
-Status: spec only. No code or build files exist yet. When you add build, deploy or test commands, document them here.
+## Commands
+
+- `mise run build` builds the mod in Release mode (`dotnet build KineticExpansions.slnx -c Release`).
+- `mise run deploy` builds the mod and copies it into `$WrathPath/Mods/KineticExpansions`. It fails if Unity Mod Manager isn't installed yet, because that is what creates the `Mods` folder. Pass a configuration to use a different one: `scripts/deploy.sh Debug`.
+
+## Layout
+
+- `KineticExpansions/Main.cs` is the UMM entry point (`Main.Load`). A Harmony postfix on `BlueprintsCache.Init` loads `LocalizedStrings.json` and then configures blueprints, so every archetype's `Configure()` call goes there.
+- `KineticExpansions/Guids.cs` holds every blueprint GUID the mod creates (see the GUID rule below).
+- `KineticExpansions/LocalizedStrings.json` holds the BlueprintCore localization pack, which feature names and descriptions reference by key.
+- `KineticExpansions/ILRepack.targets` merges BlueprintCore into the mod DLL after every build, in both Debug and Release. Its target is deliberately not named `ILRepack`, because the package's own target with that name would override it. It merges from the unmerged assembly in `obj/`, so incremental builds don't merge twice.
+- The project was adapted from Owlcat.Templates' `Wrath.BPCoreModTemplate`. `Assembly-CSharp` and the `Owlcat*` assemblies are referenced publicized, so private game members can be used directly. Game assemblies are compile-only and never copied to the output. `UnityModManager` comes from NuGet only to satisfy the compiler, because the game supplies UMM at runtime.
 
 ## Stack
 
 - C# class library targeting **net472**, built with the `dotnet` SDK. Use the `Microsoft.NETFramework.ReferenceAssemblies` package so net472 builds on Linux.
-- **BlueprintCore** (`WW-Blueprint-Core` from NuGet, latest 2.8.x), merged into the mod DLL with ILRepack. Its setup guide assumes Windows and Visual Studio, so translate its `.csproj` steps instead of running its Windows prompts.
+- **BlueprintCore** (`WW-Blueprint-Core` 2.8.7 from NuGet), merged into the mod DLL with `ILRepack.Lib.MSBuild.Task`. Don't switch to `ILRepack.MSBuild.Task`, which BlueprintCore's setup guide and the template use: its bundled Mono.Cecil crashes under the .NET 10 MSBuild runtime on Linux. The setup guide assumes Windows and Visual Studio, so translate its `.csproj` steps instead of running its Windows prompts.
 - Harmony (`0Harmony.dll`, shipped with the game) for runtime patches, for example Overburn's max-burn check.
 - Must load cleanly alongside Kineticist Elements Expanded (KEE), DarkCodex and the Kinetic Duelist mod. KEE is an optional dependency, used for the Chirurgeon's wood and positive elements. Detect it at load time and skip those features when it is absent.
 
@@ -25,7 +36,7 @@ The developer runs Linux Mint, and the game runs through Steam Proton. Every wor
 - **Blueprints:** `$WrathPath/blueprints.zip` is the game's JSON dump of every blueprint (`.jbp` files grouped by path, for example `Classes/Kineticist/Archetypes/KineticSharpshooter/`). Read blueprints and GUIDs with `unzip -l` / `unzip -p` instead of BubblePrints, which needs Wine.
 - **Decompiling:** `ilspycmd -l c "$WrathPath/Wrath_Data/Managed/Assembly-CSharp.dll" | grep <Name>` finds a type, and `ilspycmd -t <Full.Type.Name> "$WrathPath/Wrath_Data/Managed/Assembly-CSharp.dll"` decompiles it. For example, burn logic lives in `Kingmaker.UnitLogic.Class.Kineticist.UnitPartKineticist`.
 - **Logs and UMM settings:** inside the Proton prefix, `~/.steam/steam/steamapps/compatdata/1184370/pfx/drive_c/users/steamuser/AppData/LocalLow/Owlcat Games/`.
-- **Deploy:** copy the built mod folder into `$WrathPath/Mods` with a script. UMM is not installed yet, so that folder does not exist yet either.
+- **Deploy:** `mise run deploy` (see Commands). It overwrites the mod's files instead of replacing the folder, so UMM's `Settings.xml` is kept.
 
 ## Implementation conventions
 

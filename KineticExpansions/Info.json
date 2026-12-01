@@ -1,0 +1,12 @@
+{
+  "Id": "KineticExpansions",
+  "DisplayName": "Kinetic Expansions",
+  "Author": "Minty",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.27.11",
+  "Requirements": [],
+  "AssemblyName": "KineticExpansions.dll",
+  "EntryMethod": "KineticExpansions.Main.Load",
+  "HomePage": "",
+  "Repository": ""
+}
