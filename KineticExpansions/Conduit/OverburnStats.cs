@@ -11,8 +11,9 @@ namespace KineticExpansions.Conduit;
 
 /// <summary>
 /// Overburn's stat changes: +1 Charisma and -1 Constitution (Wisdom if undead) per point of burn above
-/// maximum, never taking the penalised score below 1. They are buff modifiers, not ability damage, and they
-/// sit on a buff with a duration, which the game treats as temporary, so max burn ignores the Charisma.
+/// maximum, never taking the penalised score below 1. They are buff modifiers, not ability damage. Max burn
+/// ignores the Charisma: it is a resource snapshot the game only refreshes on rest or when the burn feature
+/// reactivates, never mid-combat, and the buff ends with combat.
 /// </summary>
 [TypeId(Guids.TypeIdOverburnStats)]
 public class OverburnStats : UnitFactComponentDelegate, IKineticistBurnValueHandler

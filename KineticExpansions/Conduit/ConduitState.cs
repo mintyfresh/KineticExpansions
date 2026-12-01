@@ -64,19 +64,4 @@ internal static class ConduitState
         Bloodline(unit) == null ? ConduitTier.None : ConduitMath.ActiveTiers(Burn(unit), MaxBurn(unit), KineticistLevel(unit));
 
     public static bool IsAscendant(UnitEntityData unit) => Tiers(unit).HasFlag(ConduitTier.Ascendance);
-
-    // Draconic Release is once per round. Runtime only: a reload mid-round at worst allows one extra release.
-    private static readonly HashSet<string> releasedThisRound = new();
-
-    public static bool ReleasedThisRound(UnitEntityData unit) => unit != null && releasedThisRound.Contains(unit.UniqueId);
-
-    public static void MarkReleased(UnitEntityData unit) => releasedThisRound.Add(unit.UniqueId);
-
-    public static void ResetRound(UnitEntityData unit)
-    {
-        if (unit != null)
-        {
-            releasedThisRound.Remove(unit.UniqueId);
-        }
-    }
 }

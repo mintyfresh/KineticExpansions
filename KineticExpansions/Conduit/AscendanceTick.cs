@@ -8,7 +8,7 @@ using Kingmaker.Controllers.Units;
 namespace KineticExpansions.Conduit;
 
 /// <summary>
-/// Each round: resets Draconic Release's once-per-round use, and while the Conduit is ascendant and in
+/// Each round, while the Conduit is ascendant and in
 /// combat, deals Ascendance's damage to it. Ticks every round in real time and at the start of the unit's
 /// turn in turn-based mode, whatever actions it takes. It sits on a feature because the game's round
 /// ticker skips buffs. Out of combat it never deals damage, so the Conduit can't die in camp or dialogue.
@@ -18,7 +18,6 @@ public class AscendanceTick : UnitFactComponentDelegate, ITickEachRound
 {
     public void OnNewRound()
     {
-        ConduitState.ResetRound(Owner);
         if (!Owner.IsInCombat || !ConduitState.IsAscendant(Owner))
         {
             return;

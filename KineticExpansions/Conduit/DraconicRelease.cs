@@ -8,7 +8,9 @@ using Kingmaker.PubSubSystem;
 using Kingmaker.RuleSystem.Rules.Abilities;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
-using Kingmaker.UnitLogic.Buffs.Components;
+using Kingmaker.Controllers.Units;
+using Kingmaker.UnitLogic;
+using Newtonsoft.Json;
 using Kingmaker.UnitLogic.Class.Kineticist;
 using Kingmaker.UnitLogic.Commands.Base;
 
@@ -28,7 +30,6 @@ internal static class DraconicRelease
             .SetDescription("Conduit.DraconicRelease.Description")
             .SetIcon(Icons.Of(Icons.DraconicReleaseSource))
             .SetFlags(BlueprintBuff.Flags.HiddenInUi, BlueprintBuff.Flags.StayOnDeath)
-            .AddComponent(new DraconicReleaseTrigger())
             .Configure();
 
         ActivatableAbilityConfigurator.New("DraconicReleaseAbility", Guids.DraconicReleaseAbility)
@@ -48,14 +49,32 @@ internal static class DraconicRelease
             .SetIcon(Icons.Of(Icons.DraconicReleaseSource))
             .SetIsClassFeature(true)
             .AddFacts(new() { Guids.DraconicReleaseAbility })
+            .AddComponent(new DraconicReleaseTrigger())
             .Configure();
     }
 }
 
+/// <summary>
+/// Draconic Release's effect, on the Draconic Release feature rather than the toggle's buff. While the toggle
+/// is on, the first Conduit spell each round sheds burn. The once-per-round flag is component data, so it
+/// is saved and loaded with the game; it lives on the feature so switching the toggle off and on can't
+/// clear it. The feature ticks each round (every 6 seconds in real time, at turn start in turn-based mode)
+/// and clears the flag.
+/// </summary>
 [TypeId(Guids.TypeIdDraconicReleaseTrigger)]
-public class DraconicReleaseTrigger : UnitBuffComponentDelegate, IInitiatorRulebookHandler<RuleCastSpell>
+public class DraconicReleaseTrigger
+    : UnitFactComponentDelegate<DraconicReleaseTrigger.ComponentData>, IInitiatorRulebookHandler<RuleCastSpell>, ITickEachRound
 {
+    public class ComponentData
+    {
+        [JsonProperty]
+        public bool ReleasedThisRound;
+    }
+
     private static BlueprintSpellbook spellbook;
+    private static BlueprintBuff toggle;
+
+    public void OnNewRound() => Data.ReleasedThisRound = false;
 
     public void OnEventAboutToTrigger(RuleCastSpell evt)
     {
@@ -64,7 +83,8 @@ public class DraconicReleaseTrigger : UnitBuffComponentDelegate, IInitiatorRuleb
     public void OnEventDidTrigger(RuleCastSpell evt)
     {
         spellbook ??= BlueprintTool.Get<BlueprintSpellbook>(Guids.ConduitSpellbook);
-        if (!evt.Success || evt.Spell?.Spellbook?.Blueprint != spellbook || ConduitState.ReleasedThisRound(Owner))
+        toggle ??= BlueprintTool.Get<BlueprintBuff>(Guids.DraconicReleaseBuff);
+        if (!evt.Success || evt.Spell?.Spellbook?.Blueprint != spellbook || Data.ReleasedThisRound || !Owner.Buffs.HasFact(toggle))
         {
             return;
         }
@@ -72,7 +92,7 @@ public class DraconicReleaseTrigger : UnitBuffComponentDelegate, IInitiatorRuleb
         if (shed > 0)
         {
             Owner.Get<UnitPartKineticist>()?.HealBurn(shed);
-            ConduitState.MarkReleased(Owner);
+            Data.ReleasedThisRound = true;
         }
     }
 }

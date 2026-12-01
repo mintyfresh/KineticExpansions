@@ -53,14 +53,12 @@ public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnV
         Set(ConduitTiers.ScalesBuff(bloodline), tiers.HasFlag(ConduitTier.Scales));
         Set(ConduitTiers.WyrmfireBuff(bloodline), tiers.HasFlag(ConduitTier.Wyrmfire));
         Set(ConduitTiers.AscendanceBuff(bloodline), tiers.HasFlag(ConduitTier.Ascendance));
-        // Overburn lasts as long as burn is over max; its buff has a duration so the game counts its
-        // Charisma as temporary (refreshed on every burn change while over).
-        Set(Guids.ConduitOverburnBuff, tiers != ConduitTier.None && ConduitState.Over(Owner) > 0, OverburnDuration);
+        // Overburn lasts exactly as long as burn is over max: it has no duration, and leaving combat sheds
+        // the over-max burn and removes it (ConduitCombat).
+        Set(Guids.ConduitOverburnBuff, tiers != ConduitTier.None && ConduitState.Over(Owner) > 0);
     }
 
-    private static readonly TimeSpan OverburnDuration = TimeSpan.FromHours(1);
-
-    private void Set(string buffGuid, bool active, TimeSpan? duration = null)
+    private void Set(string buffGuid, bool active)
     {
         if (!BlueprintTool.TryGet<BlueprintBuff>(buffGuid, out var buff))
         {
@@ -69,7 +67,7 @@ public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnV
         bool has = Owner.Buffs.HasFact(buff);
         if (active && !has)
         {
-            Owner.Buffs.AddBuff(buff, Context, duration);
+            Owner.Buffs.AddBuff(buff, Context, null);
         }
         else if (!active && has)
         {
