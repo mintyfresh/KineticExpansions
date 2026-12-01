@@ -12,7 +12,7 @@ The four projects, in order: **1. Acid (this document)**, 2. Noxious and Ascenda
 
 ## Goals
 
-- Acid works everywhere a base-game element works: Elemental Focus (primary, second and third), Expanded Element at 7 and 15, Kinetic Knight's element focus, composite blasts, every form and substance infusion its elements allow (see "Element membership"), metakinesis, Kinetic Blade, Kinetic Sharpshooter's arrow infusions, other archetypes' burn rules, kineticist headgear, and Gather Power visuals.
+- Acid works everywhere a base-game element works: Elemental Focus (primary, second and third), Expanded Element at 7 and 15, Kinetic Knight's element focus, composite blasts, the form and substance infusions in "Infusions per acid blast", metakinesis, Kinetic Blade, Kinetic Sharpshooter's arrow infusions, other archetypes' burn rules, and Gather Power visuals. Kineticist headgear needs nothing: the live headgear features work with any blast.
 - The full acid kit from `docs/Blasts.md`: Acid Blast, Caustic Hide, Corroding, Acid Pool, and the seven composites (Caustic, Sludge, Corrosive Tide, Searing Acid, Acid Storm, and with KEE Decay and Rot).
 - The Draconic Conduit can pair acid with black, green and copper dragons.
 - The other archetypes pick acid up: the Cutthroat gets Charged Steel for every acid blast through its discovery, and the Chirurgeon gets Restorative versions of Corrosive Tide and Rot.
@@ -56,7 +56,7 @@ Both are acid-element infusions, available only with acid blasts (as Burning Inf
 
 ### Caustic Hide
 
-The acid defense, modelled on Searing Flesh and Flesh of Stone. Acid resistance 5, +5 per point of burn invested. Melee attackers take 1d6 acid damage per 4 kineticist levels. Burn invested is capped the same way as Searing Flesh's (my call).
+The acid defense, modelled on Searing Flesh and Flesh of Stone. Acid resistance 5, +5 per point of burn invested. Melee attackers take 1d6 acid damage per 4 kineticist levels. Burn invested is capped the same way as Searing Flesh's (my call). Gained at 2nd level from the acid focus, at 4th for Kinetic Knight, as Searing Flesh is. See "Other calls" for how it is built.
 
 ### Dissolution (Caustic Blast)
 
@@ -71,10 +71,10 @@ After a Caustic Blast hit's damage resolves, the target's resistance to every en
 
 Each acid blast is built by copying the matching base-game blast blueprint by blueprint: its blast feature, progression, base ability and every per-infusion variant, its Kinetic Blade weapon pieces and its composite wiring. The copy then gets acid's damage types, riders, names, icons and projectiles.
 
-Each acid blast then joins the game's lists according to the elements it belongs to, the way base-game composites do (see "Element membership").
+Each acid blast then joins the game's lists according to its row in "Infusions per acid blast".
 
-- **Why chosen:** acid behaves exactly like a base-game element, including any infusion a future patch adds. Noxious and Temporal reuse the same machinery. It matches how the archetypes already discover content at load.
-- **Trade-off:** acid inherits the template's quirks, and a wrong list match could put acid somewhere odd. The load log lists every list touched and every variant built, so this can be checked.
+- **Why chosen:** acid behaves exactly like a base-game element. Noxious and Temporal reuse the same machinery. It matches how the archetypes already discover content at load.
+- **Trade-off:** acid inherits the template's quirks. The load log lists every list touched and every variant built, so this can be checked.
 
 ### B. Build each piece by hand (not chosen)
 
@@ -93,30 +93,42 @@ Building on KEE's element framework: KEE is an optional dependency, so acid can'
 | Acid Blast | Simple energy | Fire Blast |
 | Caustic Blast | Composite energy (acid + acid) | Blue Flame |
 | Searing Acid | Composite energy (fire + acid) | Blue Flame, with half its damage fire |
-| Sludge, Corrosive Tide, Acid Storm, Decay, Rot | Composite physical | The closest base-game physical composite (see "Left to the builder") |
+| Sludge Blast | Composite physical (½ bludgeoning, ½ acid) | Magma |
+| Corrosive Tide | Composite physical (½ bludgeoning, ½ acid) | Charged Water (the only water-partner composite with Spray) |
+| Acid Storm | Composite physical (½ piercing, ½ acid) | Blizzard (piercing half, has Cloud and Cyclone) |
+| Decay Blast (KEE) | Composite physical (½ acid, ½ negative) | Magma |
+| Rot Blast (KEE) | Composite physical (½ bludgeoning, ½ acid) | Magma |
+
+No base-game composite has a rider, so Sludge's entangle (the Entangling infusion's effect buff, 1 round) and Corrosive Tide's push (5 ft) are added inside a Reflex save.
 
 The template gives structure only. Damage types, dice, riders, saves, burn and prerequisites come from `docs/Blasts.md` and this document.
 
-### Element membership (decided with the user)
+### Infusions per acid blast (decided with the user)
 
-Acid follows the base game's rule for which infusions a blast gets: a composite gets the element infusions of both its parent elements, as Magma gets fire's Eruption and earth's Deadly Earth, and Burning Infusion covers Magma and Plasma.
+The base game doesn't give a composite the union of its parents' infusions: each composite gets a hand-picked set (Steam has no Burning, Plasma has no Eruption). No rule reproduces those picks, so acid uses an explicit table, modelled on the closest base-game composites.
 
-| Acid blast | Belongs to |
-| --- | --- |
-| Acid Blast, Caustic Blast | Acid |
-| Sludge Blast | Acid, earth |
-| Corrosive Tide | Acid, water |
-| Searing Acid | Acid, fire |
-| Acid Storm | Acid, air |
-| Decay Blast (KEE) | Acid, void |
-| Rot Blast (KEE) | Acid, wood |
+**Shared set, every acid blast:** Extended Range, Spindle, Wall, Torrent, Kinetic Blade (and so Blade Whirlwind), Exploding Arrows, plus acid's own Corroding and Acid Pool. Grappling works through the Wall variant, as in the base game.
 
-- **Every acid blast** gets the infusions any element can use (for example Extended Range, Spindle, Wall, Torrent, Kinetic Blade, Bleeding, Grappling, Gut-Wrenching, Vampiric), plus acid's own Corroding and Acid Pool.
-- **A composite also gets its partner element's infusions:** Sludge gets earth's (Deadly Earth, Entangling, Bowling and so on), Corrosive Tide gets water's (Spray, Pushing), Searing Acid gets fire's (Burning, Dazzling, Flash, Eruption, Fan of Flames and so on), Acid Storm gets air's (Cloud, Cyclone), and Decay and Rot get void's and wood's.
-- **Plain Acid Blast and Caustic get no other element's infusions.** A variant the template has only because of its own element (Fire Blast's Fan of Flames, Eruption, Detonation) is not copied to Acid Blast.
-- **Metakinesis, archetype burn rules, Kinetic Sharpshooter's arrow infusions and headgear** list every blast, so every acid blast joins them.
+| Acid blast | Gets, besides the shared set | Modelled on |
+| --- | --- | --- |
+| Acid Blast, Caustic Blast | Nothing more | Fire Blast, Blue Flame |
+| Sludge Blast (acid + earth) | Deadly Earth, Entangling, Bowling, Pushing | Magma, Mud |
+| Corrosive Tide (acid + water) | Spray, Pushing | Charged Water |
+| Searing Acid (acid + fire) | Burning, Eruption | Magma, Plasma |
+| Acid Storm (acid + air) | Cloud, Cyclone, Pushing | Blizzard, Sandstorm |
+| Decay Blast, Rot Blast (KEE) | Nothing more | KEE gives its own composites none of the partner element's extras |
 
-How an infusion's element membership is read (from its prerequisites and blast lists) is left to the builder, but the result must match the base game: for any base-game blast, the rule must give exactly the infusions that blast has today. Every list touched is logged, so it can be checked against this.
+- Bleeding, Gut-Wrenching and Vampiric are Blood Kineticist infusions (water and blood blasts only), not shared ones, so acid doesn't get them.
+- Metakinesis, archetype burn rules, Kinetic Sharpshooter's Cluster, Chain and Armor-Piercing arrows, Blade Whirlwind and Channeler's Rod list every blast, so every acid blast joins them.
+- Base-game lists are never changed except to append acid entries.
+
+### Other calls
+
+- **Searing Acid** carries both the fire and acid descriptors, so Fire's Fury and Elemental Focus (Fire) apply to it as they do to Magma and Steam. Every acid blast carries the acid descriptor, so Elemental Focus (Acid) raises its DCs.
+- **Caustic Hide** takes its resistance from Flesh of Stone's pattern (acid resistance 5 + 5 × burn invested) and its burn stacking from Searing Flesh's (invest up to 7 burn, cleared on rest). Its retaliation hits any melee attacker, not only natural weapons as Searing Flesh does. Resistances from different sources don't stack in WotR, so it won't add to Resist Energy.
+- **Elemental Engine** maps an acid focus to the game's existing acid engine effects.
+- **Skilled Kineticist** gives an acid kineticist the same bonus as fire, since both have Lore (Nature) as their element skill.
+- **Gather Power visual (decided with the user):** a recoloured copy of the water gather-power effect, tinted acid green at load. If the recolour looks poor in game, acid falls back to reusing the earth or water effect unchanged. Built last.
 
 ### Element selection
 
@@ -126,7 +138,7 @@ Acid gets its own entries in every element selection the base elements appear in
 
 - Acid Blast, Caustic, Searing Acid, Sludge, Corrosive Tide, Acid Storm, Caustic Hide, Corroding and Acid Pool are created in the early configure step.
 - Decay and Rot are created in the late step, only when KEE's Void and Wood are found.
-- Adding acid blasts to the game's lists runs in the late step, before every archetype's discovery, so the archetypes see the finished acid blasts.
+- Acid blasts are added to the game's lists in the same early step, so they are in place before every archetype configures and before any archetype's discovery. Decay and Rot join the lists in the late step, before the archetypes' late steps.
 - Each acid blast is built separately: one that fails is logged and skipped, and the others still load. A failure in acid never stops the archetypes from configuring.
 
 ### GUIDs
@@ -146,12 +158,11 @@ All names and descriptions follow the base game's wording and formatting exactly
 
 ## Testing
 
-- **Unit tests** for the pure rules: Caustic Hide's resistance by burn, Corroding's stacking and cap, Dissolution's amount by level and its floor at 0, and the membership rule (given a blast's elements and an infusion's elements, does the blast get it), including a check that it reproduces the base game's blast/infusion pairs.
+- **Unit tests** for the pure rules: Caustic Hide's resistance by burn, Corroding's stacking and cap, Dissolution's amount by level and its floor at 0, and the infusion table (each acid blast's infusions match "Infusions per acid blast" exactly).
 - **Load log:** acid blasts built, variants per blast, lists touched, and any failures.
 - **In game with Toybox:** each acid blast with every infusion it should get and metakinesis; Dissolution's resistance drop in the combat log; Corroding and Acid Pool; Caustic Hide; an acid Conduit with each acid colour; a Cutthroat charging an acid blast; a Chirurgeon healing with Corrosive Tide; with and without KEE.
 
 ## Left to the builder
 
-- The template for each physical composite. Prefer the base-game composite whose rider and shape is closest (for example one that already entangles or pushes).
 - Projectiles and icons, chosen from existing acid assets such as Acid Splash and Acid Arrow.
 - Code structure, as long as the template-copy machinery can be reused for Noxious and Temporal.
