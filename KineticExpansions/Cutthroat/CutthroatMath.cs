@@ -46,6 +46,14 @@ internal static class CutthroatMath
     public static int OffHandDice(int mainHandDice) => Math.Max(0, mainHandDice) / 2;
 
     /// <summary>
+    /// A rogue-level rank config's value for a Kinetic Cutthroat, whose kineticist levels count as rogue levels.
+    /// Summing configs add the kineticist levels; "highest class level" configs take rogue + kineticist when
+    /// that is higher than what they found.
+    /// </summary>
+    public static int RogueRankForCutthroat(int original, int rogueLevel, int kineticistLevel, bool isMax) =>
+        isMax ? Math.Max(original, rogueLevel + kineticistLevel) : original + kineticistLevel;
+
+    /// <summary>
     /// Opportunist's Edge ends at the start of the Cutthroat's next turn. Only turn-based combat ticks at the
     /// unit's turn start; in real time the round tick runs on a timer unrelated to when Edge was used, so
     /// there the buff's own 1-round duration ends it instead.

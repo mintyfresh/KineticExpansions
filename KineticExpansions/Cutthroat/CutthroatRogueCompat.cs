@@ -87,8 +87,8 @@ internal static class CutthroatRogueCompat
     }
 
     /// <summary>
-    /// Rogue talents that scale with rogue level: rank configs counting Rogue also count Kineticist (only a
-    /// Cutthroat, or a rogue/kineticist multiclass, has both), and Rogue-based DC calculators are replaced.
+    /// Rogue talents that scale with rogue level: rank configs counting Rogue are recorded for CutthroatRankPatch,
+    /// which adds kineticist levels for Cutthroats only, and Rogue-based DC calculators are replaced.
     /// </summary>
     private static (int rankConfigs, int calculators) ScaleRogueTalents()
     {
@@ -100,17 +100,21 @@ internal static class CutthroatRogueCompat
             Reach(talent, facts, depth: 0);
         }
 
-        var kineticist = BlueprintTool.GetRef<BlueprintCharacterClassReference>(GameRefs.KineticistClass);
         int rankConfigs = 0, calculators = 0;
         foreach (var fact in facts)
         {
+            // Recorded for CutthroatRankPatch, which adds kineticist levels for Cutthroats only. Configs that
+            // exclude classes, already count Kineticist, or are limited to rogue archetypes are left alone.
             foreach (var config in fact.GetComponents<ContextRankConfig>())
             {
-                if (config.m_Class != null
+                if (CutthroatRankPatch.CountsClassLevels(config.m_BaseValueType)
+                    && !config.m_ExceptClasses
+                    && (config.m_AdditionalArchetypes == null || config.m_AdditionalArchetypes.Length == 0)
+                    && config.m_Class != null
                     && config.m_Class.Any(c => c?.deserializedGuid.ToString() == GameRefs.RogueClass)
                     && !config.m_Class.Any(c => c?.deserializedGuid.ToString() == GameRefs.KineticistClass))
                 {
-                    config.m_Class = config.m_Class.Append(kineticist).ToArray();
+                    CutthroatRankPatch.Add(config);
                     rankConfigs++;
                 }
             }

@@ -93,6 +93,17 @@ public class CutthroatMathTests
         Assert.Equal(expected, EdgeExpiresOnTick(turnBased, inCombat));
     }
 
+    [Theory]
+    [InlineData(0, 0, 7, false, 7)]   // pure Cutthroat 7: counts as rogue 7
+    [InlineData(3, 3, 7, false, 10)]  // rogue 3 / Cutthroat 7 multiclass: rogue levels plus kineticist levels
+    [InlineData(3, 3, 7, true, 10)]   // "highest class level" configs: rogue + kineticist beats rogue alone
+    [InlineData(9, 3, 4, true, 9)]    // ...but never lowers a higher value the config already found
+    [InlineData(2, 0, 0, false, 2)]   // no kineticist levels: unchanged
+    public void RogueRankForCutthroat_CountsKineticistLevelsAsRogue(int original, int rogue, int kineticist, bool isMax, int expected)
+    {
+        Assert.Equal(expected, RogueRankForCutthroat(original, rogue, kineticist, isMax));
+    }
+
     [Fact]
     public void DerivedGuid_UnchangedFromConduit()
     {
