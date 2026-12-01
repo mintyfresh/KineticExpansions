@@ -13,6 +13,7 @@
     <Compile Include="../KineticExpansions/Guids.cs" Link="Linked/Guids.cs" />
     <Compile Include="../KineticExpansions/Chirurgeon/RestorativeMath.cs" Link="Linked/RestorativeMath.cs" />
     <Compile Include="../KineticExpansions/Chirurgeon/BurnLabel.cs" Link="Linked/BurnLabel.cs" />
+    <Compile Include="../KineticExpansions/Conduit/ConduitMath.cs" Link="Linked/ConduitMath.cs" />
   </ItemGroup>
 
   <ItemGroup>
