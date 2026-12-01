@@ -174,6 +174,7 @@ internal static class HealingBlasts
     {
         var feature = FeatureConfigurator.New("RestorativeBlastFeature", Guids.RestorativeBlastFeature)
             .SetDisplayName("Chirurgeon.RestorativeBlast.Name")
+            .SetIcon(Icons.Of(Icons.KineticHealerFeature))
             .SetDescription("Chirurgeon.RestorativeBlast.Description")
             .SetIsClassFeature(true)
             .SetReapplyOnLevelUp(true);

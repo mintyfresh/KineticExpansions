@@ -11,11 +11,6 @@ internal static class GameRefs
     public const string KineticBlastFeature = "93efbde2764b5504e98e6824cab3d27c";
     public const string KineticHealerFeature = "3ef666973adfa8f40af6c0679bd98ba5";
 
-    // Icon sources for buffs with matching effects (temporary HP, saves bonus, fast healing).
-    public const string FalseLifeBuff = "0fdb3cca6744fd94b9436459e6d9b947";
-    public const string ResistanceBuff = "df680f6687f935e408eba6fb5124930e";
-    public const string FastHealing1 = "7b66e71d153c47b459d06cc53285ffe6";
-
     public const string MetakinesisEmpowerFeature = "70322f5a2a294e54a9552f77ee85b0a7";
     public const string MetakinesisMaximizedFeature = "0306bc7c6930a5c4b879c7dea78208c2";
     public const string MetakinesisQuickenFeature = "4bb9d2328a3fdca419243d6116b337ac";

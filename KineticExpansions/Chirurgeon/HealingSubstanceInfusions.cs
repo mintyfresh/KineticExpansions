@@ -25,13 +25,13 @@ namespace KineticExpansions.Chirurgeon;
 /// </summary>
 internal static class HealingSubstanceInfusions
 {
-    internal sealed record SubstanceInfusion(string Key, string InfusionGuid, string AbilityGuid, string BuffGuid, int MinLevel, int Burn);
+    internal sealed record SubstanceInfusion(string Key, string InfusionGuid, string AbilityGuid, string BuffGuid, int MinLevel, int Burn, string Icon);
 
-    public static readonly SubstanceInfusion Bolstering = new("Bolstering", Guids.BolsteringInfusion, Guids.BolsteringAbility, Guids.BolsteringBuff, 1, 1);
-    public static readonly SubstanceInfusion Warding = new("Warding", Guids.WardingInfusion, Guids.WardingAbility, Guids.WardingBuff, 1, 1);
-    public static readonly SubstanceInfusion RestorativeLesser = new("RestorativeLesser", Guids.RestorativeLesserInfusion, Guids.RestorativeLesserAbility, Guids.RestorativeLesserBuff, 3, 1);
-    public static readonly SubstanceInfusion Restorative = new("Restorative", Guids.RestorativeInfusion, Guids.RestorativeAbility, Guids.RestorativeBuff, 9, 2);
-    public static readonly SubstanceInfusion RestorativeGreater = new("RestorativeGreater", Guids.RestorativeGreaterInfusion, Guids.RestorativeGreaterAbility, Guids.RestorativeGreaterBuff, 15, 4);
+    public static readonly SubstanceInfusion Bolstering = new("Bolstering", Guids.BolsteringInfusion, Guids.BolsteringAbility, Guids.BolsteringBuff, 1, 1, Icons.FalseLifeBuff);
+    public static readonly SubstanceInfusion Warding = new("Warding", Guids.WardingInfusion, Guids.WardingAbility, Guids.WardingBuff, 1, 1, Icons.ResistanceBuff);
+    public static readonly SubstanceInfusion RestorativeLesser = new("RestorativeLesser", Guids.RestorativeLesserInfusion, Guids.RestorativeLesserAbility, Guids.RestorativeLesserBuff, 3, 1, Icons.RestorationLesser);
+    public static readonly SubstanceInfusion Restorative = new("Restorative", Guids.RestorativeInfusion, Guids.RestorativeAbility, Guids.RestorativeBuff, 9, 2, Icons.Restoration);
+    public static readonly SubstanceInfusion RestorativeGreater = new("RestorativeGreater", Guids.RestorativeGreaterInfusion, Guids.RestorativeGreaterAbility, Guids.RestorativeGreaterBuff, 15, 4, Icons.RestorationGreater);
 
     private static readonly SubstanceInfusion[] All = { Bolstering, Warding, RestorativeLesser, Restorative, RestorativeGreater };
 
@@ -64,6 +64,7 @@ internal static class HealingSubstanceInfusions
         {
             BuffConfigurator.New($"{infusion.Key}InfusionBuff", infusion.BuffGuid)
                 .SetDisplayName($"Chirurgeon.{infusion.Key}.Name")
+                .SetIcon(Icons.Of(infusion.Icon))
                 .SetDescription($"Chirurgeon.{infusion.Key}.Description")
                 .SetFlags(Kingmaker.UnitLogic.Buffs.Blueprints.BlueprintBuff.Flags.HiddenInUi)
                 .AddKineticistBurnModifier(appliableTo: appliableTo, burnType: KineticistBurnType.Infusion, value: infusion.Burn)
@@ -71,6 +72,7 @@ internal static class HealingSubstanceInfusions
 
             ActivatableAbilityConfigurator.New($"{infusion.Key}InfusionAbility", infusion.AbilityGuid)
                 .SetDisplayName($"Chirurgeon.{infusion.Key}.Name")
+                .SetIcon(Icons.Of(infusion.Icon))
                 .SetDescription($"Chirurgeon.{infusion.Key}.Description")
                 .SetBuff(infusion.BuffGuid)
                 .SetGroup(HealingSubstanceGroup)
@@ -89,6 +91,7 @@ internal static class HealingSubstanceInfusions
             string textKey = infusion == RestorativeLesser ? "RestorativeSubstance" : infusion.Key;
             var feature = FeatureConfigurator.New($"{infusion.Key}Infusion", infusion.InfusionGuid)
                 .SetDisplayName($"Chirurgeon.{textKey}.Name")
+                .SetIcon(Icons.Of(infusion.Icon))
                 .SetDescription($"Chirurgeon.{textKey}.Description")
                 .SetGroups(FeatureGroup.KineticBlastInfusion)
                 .SetIsClassFeature(true)
@@ -109,6 +112,7 @@ internal static class HealingSubstanceInfusions
         {
             FeatureConfigurator.New($"{tier.Key}Infusion", tier.InfusionGuid)
                 .SetDisplayName($"Chirurgeon.{tier.Key}.Name")
+                .SetIcon(Icons.Of(tier.Icon))
                 .SetDescription($"Chirurgeon.{tier.Key}.Description")
                 .SetIsClassFeature(true)
                 .SetHideInUI(true)
@@ -127,14 +131,14 @@ internal static class HealingSubstanceInfusions
         BuffConfigurator.New("WardingInfusionEffectBuff", Guids.WardingEffectBuff)
             .SetDisplayName("Chirurgeon.Warding.Name")
             .SetDescription("Chirurgeon.WardingEffect.Description")
-            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.ResistanceBuff).Icon)
+            .SetIcon(Icons.Of(Icons.ResistanceBuff))
             .AddBuffAllSavesBonus(descriptor: ModifierDescriptor.UntypedStackable, value: 2)
             .Configure();
 
         BuffConfigurator.New("BolsteringInfusionTempHpBuff", Guids.BolsteringTempHpBuff)
             .SetDisplayName("Chirurgeon.Bolstering.Name")
             .SetDescription("Chirurgeon.BolsteringEffect.Description")
-            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.FalseLifeBuff).Icon)
+            .SetIcon(Icons.Of(Icons.FalseLifeBuff))
             .AddTemporaryHitPointsFromAbilityValue(
                 value: ContextValues.Shared(RestorativeHeal.TempHpSharedValue), removeWhenHitPointsEnd: true)
             .Configure();

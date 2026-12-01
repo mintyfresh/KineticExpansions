@@ -28,13 +28,13 @@ namespace KineticExpansions.Chirurgeon;
 /// </summary>
 internal static class HealingFormInfusions
 {
-    internal sealed record FormInfusion(string Key, string FeatureGuid, int MinLevel, int Burn);
+    internal sealed record FormInfusion(string Key, string FeatureGuid, int MinLevel, int Burn, string Icon);
 
-    public static readonly FormInfusion Lifeline = new("Lifeline", Guids.LifelineInfusion, 1, 1);
-    public static readonly FormInfusion MendingWave = new("MendingWave", Guids.MendingWaveInfusion, 5, 2);
-    public static readonly FormInfusion LingeringMend = new("LingeringMend", Guids.LingeringMendInfusion, 7, 1);
-    public static readonly FormInfusion PurgingFlow = new("PurgingFlow", Guids.PurgingFlowInfusion, 9, 2);
-    public static readonly FormInfusion SecondBreath = new("SecondBreath", Guids.SecondBreathInfusion, 13, 4);
+    public static readonly FormInfusion Lifeline = new("Lifeline", Guids.LifelineInfusion, 1, 1, Icons.ExtendedRangeInfusion);
+    public static readonly FormInfusion MendingWave = new("MendingWave", Guids.MendingWaveInfusion, 5, 2, Icons.CureLightWoundsMass);
+    public static readonly FormInfusion LingeringMend = new("LingeringMend", Guids.LingeringMendInfusion, 7, 1, Icons.FastHealing1);
+    public static readonly FormInfusion PurgingFlow = new("PurgingFlow", Guids.PurgingFlowInfusion, 9, 2, Icons.RemoveSickness);
+    public static readonly FormInfusion SecondBreath = new("SecondBreath", Guids.SecondBreathInfusion, 13, 4, Icons.BreathOfLifeTouch);
 
     private static readonly FormInfusion[] All = { Lifeline, MendingWave, LingeringMend, PurgingFlow, SecondBreath };
 
@@ -47,6 +47,7 @@ internal static class HealingFormInfusions
             FeatureConfigurator.New($"{infusion.Key}Infusion", infusion.FeatureGuid)
                 .SetDisplayName($"Chirurgeon.{infusion.Key}.Name")
                 .SetDescription($"Chirurgeon.{infusion.Key}.Description")
+                .SetIcon(Icons.Of(infusion.Icon))
                 .SetGroups(FeatureGroup.KineticBlastInfusion)
                 .SetIsClassFeature(true)
                 .AddPrerequisiteClassLevel(GameRefs.KineticistClass, infusion.MinLevel)
@@ -60,7 +61,7 @@ internal static class HealingFormInfusions
         BuffConfigurator.New("LingeringMendBuff", Guids.LingeringMendBuff)
             .SetDisplayName("Chirurgeon.LingeringMend.Name")
             .SetDescription("Chirurgeon.LingeringMendBuff.Description")
-            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.FastHealing1).Icon)
+            .SetIcon(Icons.Of(Icons.FastHealing1))
             // Stack: recasting on the same target must not discard the fast healing still owed.
             .SetStacking(Kingmaker.UnitLogic.Buffs.Blueprints.StackingType.Stack)
             .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))
@@ -118,6 +119,8 @@ internal static class HealingFormInfusions
             extraActions,
             c =>
             {
+                // As in the base game, a form variant shows its infusion's icon, not the blast's.
+                c.SetIcon(Icons.Of(infusion.Icon));
                 c.AddAbilityShowIfCasterHasFact(unitFact: infusion.FeatureGuid);
                 customize?.Invoke(c);
             },

@@ -1,0 +1,42 @@
+using BlueprintCore.Utils;
+using Kingmaker.Blueprints.Facts;
+using UnityEngine;
+
+namespace KineticExpansions;
+
+/// <summary>
+/// Reuses base-game icons, as many game abilities share sprites. Icons are read from the source blueprint
+/// at load time, so they follow any art change in a game update.
+/// </summary>
+internal static class Icons
+{
+    // Sources, chosen for matching effects.
+    public const string FalseLifeBuff = "0fdb3cca6744fd94b9436459e6d9b947";
+    public const string ResistanceBuff = "df680f6687f935e408eba6fb5124930e";
+    public const string FastHealing1 = "7b66e71d153c47b459d06cc53285ffe6";
+    public const string ExtendedRangeInfusion = "cb2d9e6355dd33940b2bef49e544b0bf";
+    public const string CureLightWoundsMass = "5d3d689392e4ff740a761ef346815074";
+    public const string RemoveSickness = "f6f95242abdfac346befd6f4f6222140";
+    public const string BreathOfLifeTouch = "cbd03c874e39e6c4795fe0093544f2a2";
+    public const string RestorationLesser = "e84fc922ccf952943b5240293669b171";
+    public const string Restoration = "f2115ac1148256b4ba20788f7e966830";
+    public const string RestorationGreater = "fafd77c6bfa85c04ba31fdc1c962c914";
+    public const string KineticHealerFeature = "3ef666973adfa8f40af6c0679bd98ba5";
+    public const string MetakinesisEmpowerAbility = "c93c0217b3e0b4441a4f789dfb95fc8b";
+    public const string MetakinesisMaximizedAbility = "bb4369a9be4406147ad4f1a1f05adccf";
+    public const string MetakinesisQuickenAbility = "990dd3388df6a8d4cad1429380e71853";
+
+    /// <summary>
+    /// The icon of a game unit fact (ability, buff, feature). A missing source only costs the icon, never
+    /// the blueprint that wanted it.
+    /// </summary>
+    public static Sprite Of(string guid)
+    {
+        if (BlueprintTool.TryGet<BlueprintUnitFact>(guid, out var fact))
+        {
+            return fact.Icon;
+        }
+        Main.Log.Warning($"Icon source {guid} not found; leaving the icon blank.");
+        return null;
+    }
+}

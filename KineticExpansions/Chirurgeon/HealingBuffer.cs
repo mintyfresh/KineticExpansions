@@ -23,6 +23,7 @@ internal static class HealingBuffer
 
         FeatureConfigurator.New("HealingBufferFeature", Guids.HealingBufferFeature)
             .SetDisplayName("Chirurgeon.HealingBuffer.Name")
+            .SetIcon(Icons.Of(Icons.KineticHealerFeature))
             .SetDescription("Chirurgeon.HealingBuffer.Description")
             .SetIsClassFeature(true)
             .AddAbilityResources(resource: Guids.HealingBufferResource, restoreAmount: true)
@@ -32,6 +33,7 @@ internal static class HealingBuffer
         {
             FeatureConfigurator.New(guid == Guids.HealingBufferIncrease11 ? "HealingBufferIncrease11" : "HealingBufferIncrease16", guid)
                 .SetDisplayName("Chirurgeon.HealingBuffer.Name")
+                .SetIcon(Icons.Of(Icons.KineticHealerFeature))
                 .SetDescription("Chirurgeon.HealingBuffer.Description")
                 .SetIsClassFeature(true)
                 .SetHideInUI(true)

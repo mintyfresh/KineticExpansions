@@ -22,22 +22,22 @@ internal static class Metahealer
     internal sealed record Kind(
         string Key, Metamagic Metamagic, int Burn,
         string Feature, string Ability, string Buff, string CheaperAbility, string CheaperBuff, string Master,
-        int Level, string ReplacedFeature);
+        int Level, string ReplacedFeature, string Icon);
 
     public static readonly Kind Empower = new("Empower", Metamagic.Empower, 1,
         Guids.MetahealerEmpowerFeature, Guids.MetahealerEmpowerAbility, Guids.MetahealerEmpowerBuff,
         Guids.MetahealerEmpowerCheaperAbility, Guids.MetahealerEmpowerCheaperBuff, Guids.MetahealerMasterEmpower,
-        5, GameRefs.MetakinesisEmpowerFeature);
+        5, GameRefs.MetakinesisEmpowerFeature, Icons.MetakinesisEmpowerAbility);
 
     public static readonly Kind Maximize = new("Maximize", Metamagic.Maximize, 2,
         Guids.MetahealerMaximizeFeature, Guids.MetahealerMaximizeAbility, Guids.MetahealerMaximizeBuff,
         Guids.MetahealerMaximizeCheaperAbility, Guids.MetahealerMaximizeCheaperBuff, Guids.MetahealerMasterMaximize,
-        9, GameRefs.MetakinesisMaximizedFeature);
+        9, GameRefs.MetakinesisMaximizedFeature, Icons.MetakinesisMaximizedAbility);
 
     public static readonly Kind Quicken = new("Quicken", Metamagic.Quicken, 3,
         Guids.MetahealerQuickenFeature, Guids.MetahealerQuickenAbility, Guids.MetahealerQuickenBuff,
         Guids.MetahealerQuickenCheaperAbility, Guids.MetahealerQuickenCheaperBuff, Guids.MetahealerMasterQuicken,
-        13, GameRefs.MetakinesisQuickenFeature);
+        13, GameRefs.MetakinesisQuickenFeature, Icons.MetakinesisQuickenAbility);
 
     public static readonly Kind[] All = { Empower, Maximize, Quicken };
 
@@ -54,6 +54,7 @@ internal static class Metahealer
 
             FeatureConfigurator.New($"Metahealer{kind.Key}Feature", kind.Feature)
                 .SetDisplayName(name)
+                .SetIcon(Icons.Of(kind.Icon))
                 .SetDescription(Description)
                 .SetIsClassFeature(true)
                 .SetHideInCharacterSheetAndLevelUp(true)
@@ -62,6 +63,7 @@ internal static class Metahealer
 
             FeatureConfigurator.New($"MetahealerMaster{kind.Key}", kind.Master)
                 .SetDisplayName(name)
+                .SetIcon(Icons.Of(kind.Icon))
                 .SetDescription("Chirurgeon.MetahealerMaster.Description")
                 .SetIsClassFeature(true)
                 .AddFacts(new() { kind.CheaperAbility })
@@ -71,6 +73,7 @@ internal static class Metahealer
 
         FeatureSelectionConfigurator.New("MetahealerMasterSelection", Guids.MetahealerMasterSelection)
             .SetDisplayName("Chirurgeon.MetahealerMaster.Name")
+            .SetIcon(Icons.Of(Icons.MetakinesisEmpowerAbility))
             .SetDescription("Chirurgeon.MetahealerMaster.Description")
             .SetIsClassFeature(true)
             .SetHideInCharacterSheetAndLevelUp(true)
@@ -86,6 +89,7 @@ internal static class Metahealer
 
         BuffConfigurator.New($"{name}Buff", buffGuid)
             .SetDisplayName(nameKey)
+            .SetIcon(Icons.Of(kind.Icon))
             .SetDescription(Description)
             .SetFlags(BlueprintBuff.Flags.HiddenInUi, BlueprintBuff.Flags.StayOnDeath)
             .SetStacking(StackingType.Replace)
@@ -95,6 +99,7 @@ internal static class Metahealer
 
         ActivatableAbilityConfigurator.New($"{name}Ability", abilityGuid)
             .SetDisplayName(nameKey)
+            .SetIcon(Icons.Of(kind.Icon))
             .SetDescription(Description)
             .SetBuff(buffGuid)
             .SetIsOnByDefault(false)
