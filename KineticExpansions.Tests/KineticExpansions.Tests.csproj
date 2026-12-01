@@ -14,6 +14,7 @@
     <Compile Include="../KineticExpansions/Chirurgeon/RestorativeMath.cs" Link="Linked/RestorativeMath.cs" />
     <Compile Include="../KineticExpansions/Chirurgeon/BurnLabel.cs" Link="Linked/BurnLabel.cs" />
     <Compile Include="../KineticExpansions/Conduit/ConduitMath.cs" Link="Linked/ConduitMath.cs" />
+    <Compile Include="../KineticExpansions/Conduit/DraconicPairing.cs" Link="Linked/DraconicPairing.cs" />
   </ItemGroup>
 
   <ItemGroup>
