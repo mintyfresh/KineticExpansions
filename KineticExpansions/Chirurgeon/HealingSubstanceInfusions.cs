@@ -34,10 +34,20 @@ internal static class HealingSubstanceInfusions
 
     private static readonly SubstanceInfusion[] All = { Bolstering, Warding, RestorativeLesser, Restorative, RestorativeGreater };
 
+    /// <summary>Infusions picked from the infusion selection.</summary>
+    private static readonly SubstanceInfusion[] Selectable = { Bolstering, Warding, RestorativeLesser };
+
+    /// <summary>
+    /// The spec's Restorative is one infusion whose tier grows with level: picking it grants the lesser
+    /// toggle, and these hidden features add the higher tiers' toggles at their levels.
+    /// </summary>
+    private static readonly SubstanceInfusion[] RestorativeTiers = { Restorative, RestorativeGreater };
+
     /// <summary>
     /// Healing substances share their own activatable group, separate from the game's SubstanceInfusion
     /// group: one healing substance and one damage substance can be active together, but only one of each.
-    /// The game has no spare enum member, so this is an unused value far above the defined ones.
+    /// The game has no spare enum member, so this is an unused value far above the defined ones;
+    /// ActivatableGroupPatch keeps the game's group-size array from being indexed with it.
     /// </summary>
     internal const ActivatableAbilityGroup HealingSubstanceGroup = (ActivatableAbilityGroup)0x4B43;
 
@@ -70,19 +80,43 @@ internal static class HealingSubstanceInfusions
                 .SetActivateWithUnitCommand(UnitCommand.CommandType.Free)
                 .Configure();
 
-            FeatureConfigurator.New($"{infusion.Key}Infusion", infusion.InfusionGuid)
-                .SetDisplayName($"Chirurgeon.{infusion.Key}.Name")
-                .SetDescription($"Chirurgeon.{infusion.Key}.Description")
+        }
+
+        foreach (var infusion in Selectable)
+        {
+            // The Restorative pick is named and described as the whole infusion, not its lesser tier.
+            string textKey = infusion == RestorativeLesser ? "RestorativeSubstance" : infusion.Key;
+            var feature = FeatureConfigurator.New($"{infusion.Key}Infusion", infusion.InfusionGuid)
+                .SetDisplayName($"Chirurgeon.{textKey}.Name")
+                .SetDescription($"Chirurgeon.{textKey}.Description")
                 .SetGroups(FeatureGroup.KineticBlastInfusion)
                 .SetIsClassFeature(true)
                 .AddPrerequisiteClassLevel(GameRefs.KineticistClass, infusion.MinLevel)
                 .AddPrerequisiteArchetypeLevel(Guids.ChirurgeonArchetype, GameRefs.KineticistClass, level: infusion.MinLevel)
-                .AddFacts(new() { infusion.AbilityGuid })
+                .AddFacts(new() { infusion.AbilityGuid });
+            if (infusion == RestorativeLesser)
+            {
+                foreach (var tier in RestorativeTiers)
+                {
+                    feature.AddFeatureOnClassLevel(clazz: GameRefs.KineticistClass, level: tier.MinLevel, feature: tier.InfusionGuid);
+                }
+            }
+            feature.Configure();
+        }
+
+        foreach (var tier in RestorativeTiers)
+        {
+            FeatureConfigurator.New($"{tier.Key}Infusion", tier.InfusionGuid)
+                .SetDisplayName($"Chirurgeon.{tier.Key}.Name")
+                .SetDescription($"Chirurgeon.{tier.Key}.Description")
+                .SetIsClassFeature(true)
+                .SetHideInUI(true)
+                .AddFacts(new() { tier.AbilityGuid })
                 .Configure();
         }
 
         FeatureSelectionConfigurator.For(GameRefs.InfusionSelection)
-            .AddToAllFeatures(All.Select(i => (Blueprint<BlueprintFeatureReference>)i.InfusionGuid).ToArray())
+            .AddToAllFeatures(Selectable.Select(i => (Blueprint<BlueprintFeatureReference>)i.InfusionGuid).ToArray())
             .Configure();
     }
 
@@ -92,7 +126,7 @@ internal static class HealingSubstanceInfusions
         BuffConfigurator.New("WardingInfusionEffectBuff", Guids.WardingEffectBuff)
             .SetDisplayName("Chirurgeon.Warding.Name")
             .SetDescription("Chirurgeon.WardingEffect.Description")
-            .AddBuffAllSavesBonus(descriptor: ModifierDescriptor.Resistance, value: 2)
+            .AddBuffAllSavesBonus(descriptor: ModifierDescriptor.UntypedStackable, value: 2)
             .Configure();
 
         BuffConfigurator.New("BolsteringInfusionTempHpBuff", Guids.BolsteringTempHpBuff)

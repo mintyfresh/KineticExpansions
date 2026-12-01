@@ -37,7 +37,6 @@ internal static class HealingFormInfusions
 
     private static readonly FormInfusion[] All = { Lifeline, MendingWave, LingeringMend, PurgingFlow, SecondBreath };
 
-    private const string RecentlyDeadBuff = "38bb8a5d773243843bbaaa2c340cc19c";
 
     /// <summary>Infusion features and shared blueprints. Runs before any Restorative blast is built.</summary>
     public static void ConfigureFeatures()
@@ -60,6 +59,8 @@ internal static class HealingFormInfusions
         BuffConfigurator.New("LingeringMendBuff", Guids.LingeringMendBuff)
             .SetDisplayName("Chirurgeon.LingeringMend.Name")
             .SetDescription("Chirurgeon.LingeringMendBuff.Description")
+            // Stack: recasting on the same target must not discard the fast healing still owed.
+            .SetStacking(Kingmaker.UnitLogic.Buffs.Blueprints.StackingType.Stack)
             .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))
             .Configure();
     }
@@ -100,11 +101,7 @@ internal static class HealingFormInfusions
             }),
             customize: c => c
                 .AddContextRankConfig(ContextRankConfigs.ClassLevel(new[] { GameRefs.KineticistClass }, max: 25))
-                .AddComponent(new AbilityTargetBreathOfLife
-                {
-                    m_RecentlyDeadBuff = BlueprintTool.GetRef<BlueprintBuffReference>(RecentlyDeadBuff),
-                    m_UndeadFact = BlueprintTool.GetRef<BlueprintUnitFactReference>(GameRefs.NegativeEnergyAffinity),
-                }),
+                .AddComponent(new RecentlyDeadAllyTarget()),
             targetDead: true);
     }
 

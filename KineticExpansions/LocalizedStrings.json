@@ -149,35 +149,35 @@
   },
   {
     "Key": "Chirurgeon.Warding.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains a +2 resistance {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per 4 kineticist levels (minimum 1 round)."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains a +2 {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per 4 kineticist levels (minimum 1 round)."
   },
   {
     "Key": "Chirurgeon.WardingEffect.Description",
-    "enGB": "This creature gains a +2 resistance {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g}."
+    "enGB": "This creature gains a +2 {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g}."
   },
   {
     "Key": "Chirurgeon.RestorativeLesser.Name",
-    "enGB": "Lesser Restorative Infusion"
+    "enGB": "Restorative Infusion — Lesser Restoration"
   },
   {
     "Key": "Chirurgeon.RestorativeLesser.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.Restorative.Name",
-    "enGB": "Restorative Infusion"
+    "enGB": "Restorative Infusion — Restoration"
   },
   {
     "Key": "Chirurgeon.Restorative.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestoration}restoration{/g}."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.RestorativeGreater.Name",
-    "enGB": "Greater Restorative Infusion"
+    "enGB": "Restorative Infusion — Greater Restoration"
   },
   {
     "Key": "Chirurgeon.RestorativeGreater.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 15\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationGreater}greater restoration{/g}.\\nThis infusion cannot be combined with the mending wave form infusion."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.Metahealer.Description",
@@ -270,5 +270,13 @@
   {
     "Key": "Chirurgeon.Restorative.Winter.Description",
     "enGB": "Elements: water and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: cold blast, wood blast\nYou numb a single ally's wounds with frost-rimed evergreen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.RestorativeSubstance.Name",
+    "enGB": "Restorative Infusion"
+  },
+  {
+    "Key": "Chirurgeon.RestorativeSubstance.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   }
 ]

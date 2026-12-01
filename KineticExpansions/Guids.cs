@@ -12,6 +12,7 @@ internal static class Guids
     public const string RestorativeBlastFeature = "2d3b3fee4dd642efaa6a4184d6c57895";
     public const string TypeIdRestorativeTarget = "ef6e3cac807f452fb13478d0ac076e80";
     public const string TypeIdRestorativeHeal = "d8a481e37b8d401ea3faf1bfe18c0b22";
+    public const string TypeIdRecentlyDeadAllyTarget = "7aca6b640fa34010b0614e2df9cff1c1";
 
     // Restorative blasts: base ability (variant holder) and plain healing variant, per healing blast.
     public const string RestorativeWaterBase = "ad5aa8279dd04dffaf98e7bf978dfbf8";
