@@ -13,3 +13,7 @@ run = "dotnet build KineticExpansions.slnx -c Release"
 [tasks.deploy]
 description = "Build and copy the mod into the game's Mods folder"
 run = "scripts/deploy.sh"
+
+[tasks.test]
+description = "Run unit tests for the mod's game-independent code"
+run = "dotnet test KineticExpansions.Tests"

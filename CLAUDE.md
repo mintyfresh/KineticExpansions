@@ -9,6 +9,7 @@ A Unity Mod Manager (UMM) mod for Pathfinder: Wrath of the Righteous that adds t
 ## Commands
 
 - `mise run build` builds the mod in Release mode (`dotnet build KineticExpansions.slnx -c Release`).
+- `mise run test` runs the xunit tests in `KineticExpansions.Tests` (net10.0). The mod itself needs game assemblies, so the test project doesn't reference it. Instead it compiles the mod's game-independent source files (`Guids.cs`, and pure math such as `Chirurgeon/RestorativeMath.cs`) through `<Compile Include ... Link>`. Keep such files free of game types. To run one test: `dotnet test KineticExpansions.Tests --filter "FullyQualifiedName~RestorativeMathTests"`.
 - `mise run deploy` builds the mod and copies it into `$WrathPath/Mods/KineticExpansions`. It fails if Unity Mod Manager isn't installed yet, because that is what creates the `Mods` folder. Pass a configuration to use a different one: `scripts/deploy.sh Debug`.
 
 ## Layout
