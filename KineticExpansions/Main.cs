@@ -55,6 +55,8 @@ public static class Main
                 Log.Error($"Failed to load localization: {e}");
             }
             Log.Log("Configuring blueprints.");
+            // Acid first: the archetypes discover blasts and elements, so acid must already be in place.
+            AcidReady = Run("Acid element", Acid.Acid.Configure);
             ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
             ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
             CutthroatReady = Run("Kinetic Cutthroat", Cutthroat.Cutthroat.Configure);
@@ -64,6 +66,7 @@ public static class Main
 
     // Each archetype's late step only runs if its early step succeeded, so a failure never leaves a late
     // step working on half-built blueprints.
+    internal static bool AcidReady;
     internal static bool ChirurgeonReady;
     internal static bool ConduitReady;
     internal static bool CutthroatReady;
@@ -102,6 +105,10 @@ public static class Main
             }
             Initialized = true;
 
+            if (AcidReady)
+            {
+                Run("Acid element mod integrations", Acid.Acid.ConfigureLate);
+            }
             if (ChirurgeonReady)
             {
                 Run("Kinetic Chirurgeon mod integrations", Chirurgeon.ChirurgeonKee.Configure);

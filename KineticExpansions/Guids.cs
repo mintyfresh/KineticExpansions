@@ -265,4 +265,18 @@ internal static class Guids
     public const string TypeIdFanOfKnivesAttack = "9d66e7592d1641d0b102dfdb49974843";
     public const string TypeIdThousandCutsTrigger = "c20df7d8463440ff85281f74850c8043";
     public const string TypeIdOpportunistsEdgeExpiry = "97836d05ab0e4b7897b34ccabe33b050";
+
+    // Acid element
+    public const string AcidFocus = "a890757b33584638b81a732041a7e7c6";
+    public const string AcidKnightFocus = "f2a5f310dfa74da5a4f542b52679203e";
+    public const string AcidBlastProgression = "aa29cba49db142f69e091d1b1b518674";
+    public const string AcidBlastFeature = "39baa1e03aa543d7964ab436673a334e";
+    public const string AcidBlastBase = "1e32f312d91a4717bd783f421dc5fa7d";
+    public const string AcidKineticBladeFeature = "51967a56f8d1426db124b79b696347f0";
+    public const string AcidClassSkills = "3194b54c7911431cb3c3c7b47a066c8f";
+    public const string AcidSecondaryElement = "8b931eb7895646a7a278682c700d1140";
+    public const string AcidThirdElement = "ebefb5ae917f440e96decc508c1e71d6";
+    public const string AcidProjectile = "8cdccbaccae44819bfe8711e66572d30";
+    public const string AcidLineProjectile = "f7db35feb2024f8f839f9617ae12aaad";
+    public const string AcidConeProjectile = "4745d9c725a34b19aeceb35d13c80c16";
 }

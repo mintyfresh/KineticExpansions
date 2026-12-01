@@ -538,5 +538,29 @@
   {
     "Key": "Cutthroat.ThousandCutsPenalty.Description",
     "enGB": "This creature takes a {g|Encyclopedia:Penalty}penalty{/g} on {g|Encyclopedia:Attack}attack{/g} rolls and to {g|Encyclopedia:Armor_Class}AC{/g}."
+  },
+  {
+    "Key": "Acid.Name",
+    "enGB": "Acid Blast"
+  },
+  {
+    "Key": "Acid.Description",
+    "enGB": "Element: acid\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: energy\nDamage: {g|Encyclopedia:Energy_Damage}acid{/g}\nYou hurl a stream of caustic acid at a single foe."
+  },
+  {
+    "Key": "Acid.Blade.Name",
+    "enGB": "Acid Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Acid.Focus.Name",
+    "enGB": "Acid"
+  },
+  {
+    "Key": "Acid.Focus.Description",
+    "enGB": "Kineticists who focus on the element of acid wield caustic elemental power that eats through armor and flesh alike."
+  },
+  {
+    "Key": "Acid.ClassSkills.Description",
+    "enGB": "An acid kineticist adds {g|Encyclopedia:Lore_Nature}Lore (nature){/g} to her list of class {g|Encyclopedia:Skills}skills{/g}."
   }
 ]
