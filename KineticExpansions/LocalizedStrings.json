@@ -210,5 +210,65 @@
   {
     "Key": "Chirurgeon.HealingBuffer.Description",
     "enGB": "At 6th level, a kinetic chirurgeon can store extra energy in an internal buffer for healing. Whenever she would accept burn to use a restorative blast, she spends points from her buffer instead, before accepting any burn. Her buffer holds 2 points, increasing to 4 points at 11th level and to 6 points at 16th level. The buffer refills when she rests.\nThis ability replaces the wild talent gained at 6th level."
+  },
+  {
+    "Key": "Chirurgeon.RestorativeBlast.DescriptionKee",
+    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, electric, wood, and positive blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater, cold, wood, and positive blasts heal living creatures. Electric blasts heal only undead and constructs. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Wood.Name",
+    "enGB": "Restorative Wood Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Wood.Description",
+    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou close a single ally's wounds with fresh green growth, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Positive.Name",
+    "enGB": "Restorative Positive Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Positive.Description",
+    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou bathe a single ally in positive energy, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Verdant.Name",
+    "enGB": "Restorative Verdant Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Verdant.Description",
+    "enGB": "Element: wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (wood), expanded element (wood)\nYou wrap a single ally in lush growth overflowing with positive energy from the First World, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Autumn.Name",
+    "enGB": "Restorative Autumn Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Autumn.Description",
+    "enGB": "Elements: earth and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, wood blast\nYou press a poultice of fallen leaves and rich earth onto a single ally's wounds, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Spring.Name",
+    "enGB": "Restorative Spring Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Spring.Description",
+    "enGB": "Elements: air and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, wood blast\nYou shower a single ally with fresh blossoms and soothing pollen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Summer.Name",
+    "enGB": "Restorative Summer Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Summer.Description",
+    "enGB": "Elements: fire and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, wood blast\nYou warm a single ally with summer sunlight and sun-dried herbs, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Winter.Name",
+    "enGB": "Restorative Winter Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Winter.Description",
+    "enGB": "Elements: water and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: cold blast, wood blast\nYou numb a single ally's wounds with frost-rimed evergreen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   }
 ]

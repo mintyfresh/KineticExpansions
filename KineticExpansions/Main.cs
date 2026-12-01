@@ -57,4 +57,34 @@ public static class Main
             }
         }
     }
+
+    /// <summary>
+    /// Integration with mods that build their blueprints after BlueprintsCache.Init. Kineticist Elements
+    /// Expanded creates its elements in this same postfix, so ours must run after it.
+    /// </summary>
+    [HarmonyPatch(typeof(StartGameLoader))]
+    internal static class StartGameLoader_Patch
+    {
+        private static bool Initialized;
+
+        [HarmonyAfter("KineticistElementsExpanded")]
+        [HarmonyPatch(nameof(StartGameLoader.LoadAllJson)), HarmonyPostfix]
+        internal static void LoadAllJson_Postfix()
+        {
+            if (Initialized)
+            {
+                return;
+            }
+            Initialized = true;
+
+            try
+            {
+                Chirurgeon.ChirurgeonKee.Configure();
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Failed to configure mod integrations: {e}");
+            }
+        }
+    }
 }
