@@ -1,5 +1,6 @@
 using BlueprintCore.Utils;
 using Kingmaker.Blueprints.JsonSystem;
+using Kingmaker.PubSubSystem;
 using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
@@ -10,10 +11,10 @@ namespace KineticExpansions.Conduit;
 /// <summary>
 /// Keeps the Conduit's tier buffs in step with burn: each tier's buff is present exactly while that tier
 /// is active, so a tier's benefits and costs start and end together. Recomputed on every burn change and
-/// whenever the fact activates or loads (save load, level-up, respec).
+/// whenever the fact activates, loads or its owner gains a level (save load, level-up, respec).
 /// </summary>
 [TypeId(Guids.TypeIdConduitTierController)]
-public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnValueHandler
+public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnValueHandler, IOwnerGainLevelHandler
 {
     public override void OnActivate() => Recompute();
 
@@ -22,6 +23,9 @@ public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnV
     public override void OnDeactivate() => SetTiers(ConduitTier.None);
 
     public void HandleKineticistBurnValueChanged(UnitPartKineticist kineticist, int prevBurnValue, AbilityData ability) => Recompute();
+
+    // Reaching 7th or 13th level unlocks a tier at the burn the Conduit already has.
+    public void HandleUnitGainLevel() => Recompute();
 
     private void Recompute() => SetTiers(ConduitState.Tiers(Owner));
 
