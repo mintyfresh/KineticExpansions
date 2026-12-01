@@ -126,7 +126,8 @@ internal static class CutthroatInfusions
             .AddAbilityEffectRunAction(ActionsBuilder.New()
                 .Add(ourCheck)
                 .MeleeAttack()
-                .RemoveBuff(FeintBuffEnemyAC))
+                // Only the Cutthroat's own: an ally's Ranged Feint applies the same buff to the target.
+                .RemoveBuff(FeintBuffEnemyAC, onlyFromCaster: true))
             .Configure();
     }
 
