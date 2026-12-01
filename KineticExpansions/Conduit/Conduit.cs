@@ -12,6 +12,7 @@ internal static class Conduit
         ConduitBurn.Configure();
         ConduitBloodlines.ConfigureSelection();
         ConduitTiers.ConfigureFrightfulPresence();
+        DraconicRelease.Configure();
         ConfigureArchetype();
     }
 
@@ -34,7 +35,7 @@ internal static class Conduit
             .AddToRemoveFeatures(1, ConduitBurn.BurnFeature)
             .AddToAddFeatures(1, Guids.ConduitBurnFeature, Guids.ConduitMindOverMatter, Guids.ConduitColourSelection)
             .SetReplaceSpellbook(Guids.ConduitSpellbook)
-            .AddToAddFeatures(4, Guids.ConduitBloodlineSpells)
+            .AddToAddFeatures(4, Guids.ConduitBloodlineSpells, Guids.DraconicReleaseFeature)
             // Spellcasting and Draconic Release take the utility wild talents at 4, 8, 12 and 16.
             .AddToRemoveFeatures(4, GameRefs.WildTalentSelection)
             .AddToRemoveFeatures(8, GameRefs.WildTalentSelection)

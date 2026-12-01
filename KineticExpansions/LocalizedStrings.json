@@ -366,5 +366,13 @@
   {
     "Key": "Conduit.BloodlineSpells.Description",
     "enGB": "At 4th level, a draconic conduit gains the ability to cast a small number of {g|Encyclopedia:Spell}spells{/g} drawn from her dragon blood. She casts spells spontaneously, using {g|Encyclopedia:Charisma}Charisma{/g} to determine her spell {g|Encyclopedia:DC}DCs{/g} and bonus spells, and gains spell slots as a paladin of her kineticist level. Her {g|Encyclopedia:Caster_Level}caster level{/g} is equal to her kineticist level – 3.\nShe knows one spell of each spell level she can cast from the alchemist spell list, plus the draconic bloodline spell of that level: {g|SpellsMageArmor}mage armor{/g}, {g|SpellsResistEnergy}resist energy{/g}, {g|SpellsDispelMagic}dispel magic{/g}, and {g|SpellsFear}fear{/g}.\nThis ability replaces the utility wild talents gained at 4th, 8th, 12th, and 16th levels."
+  },
+  {
+    "Key": "Conduit.DraconicRelease.Name",
+    "enGB": "Draconic Release"
+  },
+  {
+    "Key": "Conduit.DraconicRelease.Description",
+    "enGB": "At 4th level, a draconic conduit can release the power building in her blood through her spells. While this ability is active, the first time each {g|Encyclopedia:Combat_Round}round{/g} she casts a draconic conduit {g|Encyclopedia:Spell}spell{/g}, she removes a number of points of burn equal to the spell's level, starting with any burn above her maximum. This is the only way she can remove burn in combat, and removing burn can end her bloodline tiers."
   }
 ]

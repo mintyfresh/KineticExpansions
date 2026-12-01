@@ -34,6 +34,8 @@ internal static class Icons
     public const string WyrmfireSource = "a8baee8eb681d53438cc17bd1d125890"; // BloodlineDraconicRedArcana
     public const string AscendanceSource = "a18ab74c10933e84daf76afdaabc28dd"; // Power of Wyrms (red)
     public const string FrightfulPresenceSource = "f5f005850225dc94787a45447827db7e"; // FormOfTheDragonIIIFrightfulPresenceBuff
+    public const string DraconicReleaseSource = "5e826bcdfde7f82468776b55315b2403"; // DragonsBreath spell
+    public const string BreathBurstSource = "3f31704e595e78942b3640cdc9b95d8b"; // BloodlineDraconicRedBreathWeaponAbility
 
     /// <summary>
     /// The icon of a game unit fact (ability, buff, feature). A missing source only costs the icon, never

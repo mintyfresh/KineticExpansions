@@ -202,4 +202,8 @@ internal static class Guids
     public const string ConduitSpellsKnownTable = "29c2922192194b7a9ea885081bd861b3";
     public const string ConduitBloodlineSpells = "0fa38566c52149e59717973b6c5bd0f3";
     public const string TypeIdConduitSpellBonus = "7ff70c4c2f8f49619468e3560a7c5043";
+    public const string DraconicReleaseFeature = "bb774399976945efab81140efd788602";
+    public const string DraconicReleaseAbility = "11cb90e5cc1049db93f08786418b9b83";
+    public const string DraconicReleaseBuff = "7baeffc2d67b4e939848d9f8fd9cdc61";
+    public const string TypeIdDraconicReleaseTrigger = "62ee2ab8fd454ab4accad97eaea51308";
 }
