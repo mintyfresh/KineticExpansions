@@ -562,5 +562,37 @@
   {
     "Key": "Acid.ClassSkills.Description",
     "enGB": "An acid kineticist adds {g|Encyclopedia:Lore_Nature}Lore (nature){/g} to her list of class {g|Encyclopedia:Skills}skills{/g}."
+  },
+  {
+    "Key": "Caustic.Name",
+    "enGB": "Caustic Blast"
+  },
+  {
+    "Key": "Caustic.Description",
+    "enGB": "Element: acid\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (acid), expanded element (acid)\nBlast Type: energy\nDamage: {g|Encyclopedia:Energy_Damage}acid{/g}\nYou unleash a torrent of concentrated acid that dissolves a single foe's defenses. After the blast deals its damage, the target's resistance to every type of {g|Encyclopedia:Energy_Damage}energy damage{/g} is reduced by 5 until the end of your next turn. At 15th level, the reduction increases to 10. This can't reduce a resistance below 0, and it doesn't affect immunity."
+  },
+  {
+    "Key": "Caustic.Blade.Name",
+    "enGB": "Caustic Blast — Kinetic Blade"
+  },
+  {
+    "Key": "SearingAcid.Name",
+    "enGB": "Searing Acid Blast"
+  },
+  {
+    "Key": "SearingAcid.Description",
+    "enGB": "Elements: acid and fire\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: acid blast, fire blast\nBlast Type: energy\nDamage: half {g|Encyclopedia:Energy_Damage}acid{/g}, half {g|Encyclopedia:Energy_Damage}fire{/g}\nYou use your fire to boil acid into a scalding spray, which you send against a single foe."
+  },
+  {
+    "Key": "SearingAcid.Blade.Name",
+    "enGB": "Searing Acid Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Dissolution.Name",
+    "enGB": "Dissolution"
+  },
+  {
+    "Key": "Dissolution.Description",
+    "enGB": "This creature's resistance to every type of {g|Encyclopedia:Energy_Damage}energy damage{/g} is reduced."
   }
 ]

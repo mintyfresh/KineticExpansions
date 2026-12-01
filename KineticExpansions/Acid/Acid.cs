@@ -32,6 +32,8 @@ internal static class Acid
             throw new InvalidOperationException("Acid Blast failed to build, so the acid element is skipped");
         }
         ConfigureElement();
+        AcidComposites.ConfigureEnergy();
+        AcidComposites.ConfigureExpandedElement();
         foreach (var blast in AcidBlasts.Built.Values)
         {
             BlastIntegration.Register(blast);

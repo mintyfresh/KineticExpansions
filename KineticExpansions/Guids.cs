@@ -279,4 +279,11 @@ internal static class Guids
     public const string AcidProjectile = "8cdccbaccae44819bfe8711e66572d30";
     public const string AcidLineProjectile = "f7db35feb2024f8f839f9617ae12aaad";
     public const string AcidConeProjectile = "4745d9c725a34b19aeceb35d13c80c16";
+    public const string CausticBlastBase = "8acb9b6ca991419089845b1ba4bfd229";
+    public const string CausticBlastFeature = "a237d4763587426b8b03384dc87fa8f8";
+    public const string CausticKineticBladeFeature = "3401806ebd9c49cca047d7b2810d13c0";
+    public const string SearingAcidBlastBase = "5660ad81525d4774a6f4c95f36f0aaac";
+    public const string SearingAcidBlastFeature = "ed3004fb35ee4d46bea3c2c7390538ac";
+    public const string SearingAcidKineticBladeFeature = "02502995f90f4be981d60ba40cb29a86";
+    public const string DissolutionBuff = "469e7f4a3d7e44f89d131a87184c00e8";
 }
