@@ -246,4 +246,23 @@ internal static class Guids
     public const string OpportunistsEdgeBuff = "81365cc81fa14c3ea89869116562aa6d";
     public const string TypeIdChargedSteelStrike = "27f0346be63f4e6ab3d74826ee17b8f2";
     public const string TypeIdQualifyingWeaponRestriction = "19be602a4fcb4153b340211eb3fe897b";
+
+    // Cutthroat infusions
+    public const string CutthroatFeintInfusion = "cadfde554a664350b0ae183e68c230c4";
+    public const string CutthroatFeintAbility = "81b690606593440d96397444ab89732d";
+    public const string CutthroatFanOfKnivesInfusion = "35ce54baae6d473f96de82757592834b";
+    public const string CutthroatFanOfKnivesAbility = "cc5889f7802c45fa89683f65c951ab1f";
+    public const string CutthroatShadowstepStrikeInfusion = "a09d6ccd1a0d418fb601ac75efac3376";
+    public const string CutthroatShadowstepStrikeAbility = "6abba9f52bfa418eaa258f3cfaf9ad18";
+    public const string CutthroatOpportunistsEdgeInfusion = "79d82b8c0f7a4d59a2eac67cb3c53cfd";
+    public const string CutthroatOpportunistsEdgeAbility = "d392ebd4cc0b4b81aefbb6863371c077";
+    public const string CutthroatWhirlingSteelInfusion = "319088f107114e9d811ec0f23f723a8c";
+    public const string CutthroatWhirlingSteelAbility = "424ef6309aee4d168dd61cbd9f873b55";
+    public const string CutthroatThousandCutsInfusion = "6a3e4b7cac2a445d80076fe46f3edb13";
+    public const string CutthroatThousandCutsAbility = "7ec313eeccb24670be8fee5d5c8ca189";
+    public const string ThousandCutsBuff = "0e05577b8f32491e93484dd44ab5e9c8";
+    public const string ThousandCutsPenaltyBuff = "72323b692f5d40f2a48c3d555a099fbd";
+    public const string TypeIdFanOfKnivesAttack = "9d66e7592d1641d0b102dfdb49974843";
+    public const string TypeIdThousandCutsTrigger = "c20df7d8463440ff85281f74850c8043";
+    public const string TypeIdOpportunistsEdgeExpiry = "97836d05ab0e4b7897b34ccabe33b050";
 }

@@ -43,6 +43,9 @@ internal static class Icons
     public const string OpportunistsFlowSource = "71f526b1d4b50b94582b0b9cbe12b0e0"; // GatherPowerAbilitiesFeature
     public const string ChargedSteelSource = "9ff81732daddb174aa8138ad1297c787"; // KineticBladeInfusion
     public const string OpportunistsEdgeSource = "5bb6dc5ce00550441880a6ff8ad4c968"; // Rogue Opportunist talent
+    public const string FanOfKnivesSource = "8896ac251d394dceaf650793aa85e177"; // ClusterArrowsInfusion
+    public const string WhirlingSteelSource = "80f10dc9181a0f64f97a9f7ac9f47d65"; // BladeWhirlwindAbility
+    public const string ThousandCutsSource = "b696bd7cb38da194fa3404032483d1db"; // CripplingStrike
     public const string SorcerousSurgeSource = "a8baee8eb681d53438cc17bd1d125890"; // BloodlineDraconicRedArcana
     public const string WyrmsMantleSource = "67979ecc80c4fed40954d62e3844583e"; // draconic resistances
 

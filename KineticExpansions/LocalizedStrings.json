@@ -482,5 +482,61 @@
   {
     "Key": "Cutthroat.ChargedSteel.Description",
     "enGB": "At 1st level, a kinetic cutthroat gains the ability to channel her kinetic blasts through light weapons.\nWhile one of her blasts is active, each of her hits with a light weapon also deals the blast's {g|Encyclopedia:Damage}damage{/g}, including its {g|Encyclopedia:Bonus}bonuses{/g}. Hits with her off-hand weapon deal half the blast's {g|Encyclopedia:Dice}dice{/g}, rounded down. A simple blast costs no burn; a composite blast costs its normal burn once per {g|Encyclopedia:Combat_Round}round{/g}. Substance infusions apply to charged hits, and the blast's damage type and spell resistance apply as normal. Attacks of opportunity are not charged.\nThis ability replaces the kineticist infusion gained at 1st level."
+  },
+  {
+    "Key": "Cutthroat.Feint.Name",
+    "enGB": "Feint"
+  },
+  {
+    "Key": "Cutthroat.Feint.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou feint against an enemy within reach, making a {g|Encyclopedia:Persuasion}Persuasion{/g} (bluff) {g|Encyclopedia:Check}check{/g} as if feinting. If you succeed, the enemy is {g|Encyclopedia:Flat_Footed}flat-footed{/g} against the charged attack you then make against it."
+  },
+  {
+    "Key": "Cutthroat.FanOfKnives.Name",
+    "enGB": "Fan of Knives"
+  },
+  {
+    "Key": "Cutthroat.FanOfKnives.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 3\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou throw the charge of your light weapon at up to three of the nearest enemies within 30 feet, making one charged {g|Encyclopedia:Attack}attack{/g} against each. The weapon never leaves your hand."
+  },
+  {
+    "Key": "Cutthroat.ShadowstepStrike.Name",
+    "enGB": "Shadowstep Strike"
+  },
+  {
+    "Key": "Cutthroat.ShadowstepStrike.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou step through the shadows to an enemy within 30 feet and make a charged {g|Encyclopedia:Attack}attack{/g} against it. The enemy is {g|Encyclopedia:Flat_Footed}flat-footed{/g} against this attack."
+  },
+  {
+    "Key": "Cutthroat.OpportunistsEdge.Name",
+    "enGB": "Opportunist's Edge"
+  },
+  {
+    "Key": "Cutthroat.OpportunistsEdge.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 7\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nAs a {g|Encyclopedia:Swift_Action}swift action{/g}, you ready your blades for openings. Until the start of your next turn, your {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g} are charged with your active blast."
+  },
+  {
+    "Key": "Cutthroat.OpportunistsEdgeBuff.Description",
+    "enGB": "This creature's {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g} are charged with its active blast until the start of its next turn."
+  },
+  {
+    "Key": "Cutthroat.WhirlingSteel.Name",
+    "enGB": "Whirling Steel"
+  },
+  {
+    "Key": "Cutthroat.WhirlingSteel.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 3\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou spin with your blades, making one charged {g|Encyclopedia:Attack}attack{/g} against every enemy within 10 feet."
+  },
+  {
+    "Key": "Cutthroat.ThousandCuts.Name",
+    "enGB": "Death by a Thousand Cuts"
+  },
+  {
+    "Key": "Cutthroat.ThousandCuts.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 13\nBurn: 3\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou make a full attack against an enemy. Each of your hits against a creature after the first gives it a cumulative –1 {g|Encyclopedia:Penalty}penalty{/g} on {g|Encyclopedia:Attack}attack{/g} rolls and to {g|Encyclopedia:Armor_Class}AC{/g} (maximum –5) until the end of your next turn."
+  },
+  {
+    "Key": "Cutthroat.ThousandCutsPenalty.Description",
+    "enGB": "This creature takes a {g|Encyclopedia:Penalty}penalty{/g} on {g|Encyclopedia:Attack}attack{/g} rolls and to {g|Encyclopedia:Armor_Class}AC{/g}."
   }
 ]

@@ -46,6 +46,7 @@ internal static class Cutthroat
 
         CutthroatOverflow.Configure();
         ChargedSteel.Configure();
+        CutthroatInfusions.Configure();
         ConfigureArchetype();
     }
 
@@ -53,6 +54,7 @@ internal static class Cutthroat
     public static void ConfigureLate()
     {
         ChargedSteel.ConfigureLate();
+        CutthroatInfusions.ConfigureLate();
         CutthroatInfusionExclusions.Configure();
         CutthroatRogueCompat.Configure();
     }
