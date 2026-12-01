@@ -326,4 +326,6 @@ internal static class Guids
     public const string RestorativeRotLingeringMend = "abfedd879856439884a32bdfb11e15fa";
     public const string RestorativeRotPurgingFlow = "053d2df3774e403bb45141854c999c20";
     public const string RestorativeRotSecondBreath = "640fd6adbd7e498e90db5e58d42ab911";
+    public const string AcidGatherPowerBuff = "8d6f00139bcc4b899177519210fcdf53";
+    public const string AcidGatherPowerBuffEmpowered = "d65733d2548e4118b12d510249f61a0e";
 }

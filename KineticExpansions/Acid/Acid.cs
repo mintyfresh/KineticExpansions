@@ -42,7 +42,7 @@ internal static class Acid
         {
             BlastIntegration.Register(blast);
         }
-        BlastIntegration.RegisterFocus(FocusMap(), FocusLists);
+        BlastIntegration.RegisterFocus(FocusMap(AcidGatherPowerFx.Configure()), FocusLists);
     }
 
     // Blueprints keyed off the element focus: Gather Power I to III, Skilled Kineticist, Elemental Engine 7 and 13.
@@ -54,15 +54,16 @@ internal static class Acid
     };
 
     /// <summary>
-    /// Fire's focus entries become acid's: the foci, Gather Power's fire visuals become water's, and Elemental
+    /// Fire's focus entries become acid's: the foci, Gather Power's fire visuals become acid's, and Elemental
     /// Engine's fire effects become its acid effects. Skilled Kineticist keeps fire's bonus (both have Lore (Nature)).
     /// </summary>
-    private static Dictionary<string, string> FocusMap() => new()
+    private static Dictionary<string, string> FocusMap(bool acidGatherPower) => new()
     {
         [ElementalFocusFire] = Guids.AcidFocus,
         [KnightFocusFire] = Guids.AcidKnightFocus,
-        ["3bcf793f91cbd104280efe590d6e4d0c"] = "8a59a1b6f3db18e4d831623718706a03", // gather power: fire -> water
-        ["63b8e8e8a453d874aa379428a089fc1f"] = "68c1e339205d6c14e902aeb4c7ee2d2c", // empowered: fire -> water
+        // Gather Power: acid's tinted buffs, or water's if they couldn't be made.
+        ["3bcf793f91cbd104280efe590d6e4d0c"] = acidGatherPower ? Guids.AcidGatherPowerBuff : AcidGatherPowerFx.WaterBuff,
+        ["63b8e8e8a453d874aa379428a089fc1f"] = acidGatherPower ? Guids.AcidGatherPowerBuffEmpowered : AcidGatherPowerFx.WaterBuffEmpowered,
         ["c0dec27b46ce44ef85d408929562b8d2"] = "e21db619021a46069ea35fa219de871c", // Elemental Engine 7: acid
         ["ea2d962dcb7343e5b92a4bf680e2fd9c"] = "38d3b79d394640bba73d4c645600370c", // Elemental Engine 13: acid
     };
