@@ -35,9 +35,16 @@ internal static class ConduitTiers
     public static string WyrmfireBuff(DiscoveredBloodline b) => ConduitMath.DerivedGuid("Conduit.Wyrmfire", b.Energy);
     public static string AscendanceBuff(DiscoveredBloodline b) => ConduitMath.DerivedGuid("Conduit.Ascendance", b.ProgressionGuid);
 
-    /// <summary>Energy-independent pieces: the frightful presence aura. Runs from Conduit.Configure.</summary>
+    /// <summary>Energy-independent pieces: Overburn and the frightful presence aura. Runs from Conduit.Configure.</summary>
     public static void ConfigureFrightfulPresence()
     {
+        BuffConfigurator.New("ConduitOverburnBuff", Guids.ConduitOverburnBuff)
+            .SetDisplayName("Conduit.Overburn.Name")
+            .SetDescription("Conduit.Overburn.Description")
+            .SetIcon(Icons.Of(Icons.BurnSource))
+            .AddComponent(new OverburnStats())
+            .Configure();
+
         BuffConfigurator.New("ConduitFrightfulPresenceCooldown", Guids.ConduitFrightfulPresenceCooldown)
             .SetDisplayName("Conduit.FrightfulPresence.Name")
             .SetDescription("Conduit.FrightfulPresenceCooldown.Description")

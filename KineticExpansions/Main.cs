@@ -26,6 +26,8 @@ public static class Main
             HarmonyInstance.UnpatchAll(HarmonyInstance.Id);
             throw;
         }
+        // Session-wide rules that react to combat events for every unit.
+        Kingmaker.PubSubSystem.EventBus.Subscribe(new Conduit.ConduitCombat());
         return true;
     }
 

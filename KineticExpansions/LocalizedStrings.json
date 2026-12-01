@@ -346,5 +346,13 @@
   {
     "Key": "Conduit.FrightfulPresenceCooldown.Description",
     "enGB": "This creature is immune to the draconic conduit's frightful presence."
+  },
+  {
+    "Key": "Conduit.Overburn.Name",
+    "enGB": "Overburn"
+  },
+  {
+    "Key": "Conduit.Overburn.Description",
+    "enGB": "This draconic conduit has accepted burn beyond her maximum. For each point of burn above her maximum, she gains a +1 {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Charisma}Charisma{/g} and takes a –1 {g|Encyclopedia:Penalty}penalty{/g} to {g|Encyclopedia:Constitution}Constitution{/g} (or {g|Encyclopedia:Wisdom}Wisdom{/g} if she is undead), which can't reduce that score below 1. Burn above her maximum is removed when combat ends."
   }
 ]

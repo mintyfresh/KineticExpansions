@@ -196,4 +196,6 @@ internal static class Guids
     public const string ConduitFrightfulPresenceCooldown = "78c6104da1ab45f48ac0baadd56d27bf";
     public const string TypeIdConduitTierController = "eb9f3a21a63d40d29fbaa4c55013aaa3";
     public const string TypeIdBurnScaledStatBonus = "ab03a4382b214499a9eb559879d3dd28";
+    public const string ConduitOverburnBuff = "880ae769a83d4643b708dfc6586644ad";
+    public const string TypeIdOverburnStats = "adedd8e57cd04ebab37e0035200bb7bb";
 }
