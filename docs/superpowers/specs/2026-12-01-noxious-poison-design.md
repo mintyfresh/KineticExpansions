@@ -50,7 +50,7 @@ Give Earth a second simple blast, Noxious, that trades raw damage for a poison r
 ### Noxious Blast
 
 - Simple physical blast: piercing against normal AC, at the simple *energy* blast scale (dice plus half Con, no +1 per die).
-- Template: Earth Blast (physical, normal AC), with the damage scaling changed to the energy formula and the damage type changed to piercing. Its infusion set follows Earth Blast's for the forms any element can use (Extended Range, Spindle, Wall, Kinetic Blade, Exploding Arrows; Torrent as earth does not have it), with no earth-specific infusions (Deadly Earth, Fragmentation, Bowling, Entangling, Pushing) unless the user later asks. This is my call; see "Left to the builder".
+- Template: Earth Blast (physical, normal AC), with the damage scaling changed to the energy formula and the damage type changed to piercing. Infusions (decided with the user): the forms any element can use (Extended Range, Spindle, Wall, Kinetic Blade, Exploding Arrows; no Torrent, as Earth Blast has none) plus Deadly Earth, read as a patch of poisoned ground whose damage carries the poison. Earth's other own infusions (Fragmentation, Bowling, Entangling, Pushing) are not offered.
 - Rider on every hit (including Kinetic Blade and Charged Steel hits, as acid's riders): the poison above.
 
 ### Composites
