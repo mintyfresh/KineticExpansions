@@ -300,4 +300,10 @@ internal static class Guids
     public const string CausticHideBuff = "378e64670f5e47b0b19a4aaf5bfffd7f";
     public const string CausticHideEffect = "b92f8783d89a44aba9ce92d980b4b39d";
     public const string CausticHideResource = "e9f38f18cc1c4400bf0946de8ef31a8d";
+    public const string CorrodingFeature = "ba28001f5ef144f391c7c3656d2e0ede";
+    public const string CorrodingAbility = "1cb3bb0a0d7346d4a7ed734af13e6086";
+    public const string CorrodingBuff = "f18277c80bbc4ceca1717715486b1722";
+    public const string CorrodingPenaltyBuff = "bf5ca6d6f7294887a19602fd35631bf4";
+    public const string AcidPoolFeature = "e5341ad8169741f08a471cda044d172e";
+    public const string TypeIdRefreshBuffEndTime = "020f82b92f534278a550b198eae73820";
 }

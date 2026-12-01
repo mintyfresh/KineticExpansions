@@ -27,11 +27,13 @@ internal static class Acid
     public static void Configure()
     {
         AcidVisuals.Configure();
+        AcidInfusions.RegisterVariants();
         if (AcidBlasts.Build(AcidBlastKey.Acid, AcidBlasts.AcidBlast) == null)
         {
             throw new InvalidOperationException("Acid Blast failed to build, so the acid element is skipped");
         }
         CausticHide.Configure();
+        AcidInfusions.Configure();
         ConfigureElement();
         AcidComposites.ConfigureEnergy();
         AcidComposites.ConfigurePhysical();

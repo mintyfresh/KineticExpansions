@@ -642,5 +642,25 @@
   {
     "Key": "CausticHide.Description",
     "enGB": "Element: acid\nType: defense\nLevel: —\nBurn: 0\nYour skin weeps a film of caustic acid. You gain {g|Encyclopedia:Energy_Resistance}resistance{/g} 5 to acid. Whenever a creature hits you with a melee {g|Encyclopedia:Attack}attack{/g}, that creature takes 1d6 points of {g|Encyclopedia:Energy_Damage}acid damage{/g} per 4 kineticist levels you possess (minimum 1d6).\nBy accepting 1 point of burn, you can increase this resistance by 5 until the next time your burn is removed. You can increase the resistance in this way up to seven times."
+  },
+  {
+    "Key": "Corroding.Name",
+    "enGB": "Corroding Infusion"
+  },
+  {
+    "Key": "Corroding.Description",
+    "enGB": "Element: acid\nType: substance infusion\nLevel: 6\nBurn: 2\nAssociated Blasts: acid blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Fortitude negates\nYour kinetic blast eats away at your foe's defenses. A creature damaged by your blast must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or take a –2 {g|Encyclopedia:Penalty}penalty{/g} to {g|Encyclopedia:Armor_Class}AC{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per kineticist level. This penalty stacks with itself, to a maximum of –6."
+  },
+  {
+    "Key": "Corroding.Penalty.Description",
+    "enGB": "This creature takes a {g|Encyclopedia:Penalty}penalty{/g} to {g|Encyclopedia:Armor_Class}AC{/g}."
+  },
+  {
+    "Key": "AcidPool.Name",
+    "enGB": "Acid Pool"
+  },
+  {
+    "Key": "AcidPool.Description",
+    "enGB": "Element: acid\nType: form infusion\nLevel: 8\nBurn: 2\nAssociated Blasts: acid blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour kinetic blast leaves a 10-foot-radius pool of acid at a point within range. A creature that starts its turn in the pool takes {g|Encyclopedia:Damage}damage{/g} equal to half your blast's dice as {g|Encyclopedia:Energy_Damage}acid damage{/g}. The pool lasts for 1 {g|Encyclopedia:Combat_Round}round{/g} per 3 kineticist levels (minimum 1 round)."
   }
 ]

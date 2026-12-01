@@ -18,6 +18,7 @@ internal static class InfusionCatalog
         ["061f5d7e659432b478668b70f6d4caae"] = InfusionKey.DeadlyEarth,
         ["00f8e4b846c367141afcd133f4a1c816"] = InfusionKey.Eruption,
         ["b5852e8287f12d34ca6f84fcc7019f07"] = InfusionKey.Spray,
+        [Guids.AcidPoolFeature] = InfusionKey.AcidPool,
     };
 
     /// <summary>The form infusion feature for a key (the reverse of <see cref="FormFeatures"/>).</summary>
@@ -31,6 +32,7 @@ internal static class InfusionCatalog
             [InfusionKey.Entangling] = ("607539d018d03454aaac0a2c1522f7ac", "738120aad01eedb4f891eca5b784646a"),
             [InfusionKey.Bowling] = ("b3bd080eed83a9940abd97e4aa2a7341", "918b2524af5c3f647b5daa4f4e985411"),
             [InfusionKey.Pushing] = ("fbb97f35a41b71c4cbc36c5f3995b892", "f795bede8baefaf4d9d7f404ede960ba"),
+            [InfusionKey.Corroding] = (Guids.CorrodingFeature, Guids.CorrodingBuff),
         };
 
     /// <summary>Grappling's buff lists the Wall, Cloud and Deadly Earth variant abilities rather than blast bases.</summary>

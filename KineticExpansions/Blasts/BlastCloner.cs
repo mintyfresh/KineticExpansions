@@ -28,9 +28,9 @@ internal static class BlastCloner
 {
     /// <summary>
     /// Extra variants added to every blast built after registration (for example an element's own form
-    /// infusion). Each gets the new base and returns the variant to add, or null.
+    /// infusion). Each gets the new base and its plain variant and returns the variant to add, or null.
     /// </summary>
-    public static readonly List<Func<BlastSpec, BlueprintAbility, BlueprintAbility>> ExtraVariants = new();
+    public static readonly List<Func<BlastSpec, BlueprintAbility, BlueprintAbility, BlueprintAbility>> ExtraVariants = new();
 
     private const string KineticBladeHideFeature = "4d39ccef7b5b2e9458e8599eae3c3be0";
 
@@ -138,9 +138,10 @@ internal static class BlastCloner
             RewriteActions(area, spec, rider: true);
         }
         RewriteAbility(burnCopy, spec, rider: false);
+        var plainCopy = variantCopies.First(v => v.Source == templatePlain).Copy;
         foreach (var extra in ExtraVariants)
         {
-            if (extra(spec, baseCopy) is { } variant)
+            if (extra(spec, baseCopy, plainCopy) is { } variant)
             {
                 variantRefs.Add(variant.ToReference<BlueprintAbilityReference>());
             }
@@ -149,7 +150,6 @@ internal static class BlastCloner
         SetDescriptor(baseCopy, spec.Descriptor);
 
         // Text and icons for the blast's own pieces; infusion variants keep the infusion's shared text.
-        var plainCopy = variantCopies.First(v => v.Source == templatePlain).Copy;
         var icon = Icons.Of(spec.IconSource);
         foreach (var fact in new BlueprintUnitFact[] { baseCopy, plainCopy, featureCopy })
         {
