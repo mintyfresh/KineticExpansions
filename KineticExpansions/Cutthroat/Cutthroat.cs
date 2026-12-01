@@ -51,6 +51,7 @@ internal static class Cutthroat
     public static void ConfigureLate()
     {
         CutthroatInfusionExclusions.Configure();
+        CutthroatRogueCompat.Configure();
     }
 
     private static readonly int[] TalentLevels = { 2, 6, 10, 14, 18 };

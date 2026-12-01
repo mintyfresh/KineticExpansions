@@ -234,4 +234,5 @@ internal static class Guids
     public const string CutthroatArchetype = "3c91fbc434f34777872a3fd665c258ff";
     public const string CutthroatProficiencies = "54356f2933264282a6da2f7bd0641646";
     public const string CutthroatSneakFlag = "e9533ee93f4f40ed8f9caa4759c59927";
+    public const string TypeIdRogueOrCutthroatParams = "2f3e0c02d73d49e48c46e46547b2b54a";
 }
