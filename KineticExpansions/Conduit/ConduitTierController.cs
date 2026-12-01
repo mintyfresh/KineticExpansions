@@ -20,7 +20,21 @@ public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnV
 
     public override void OnPostLoad() => Recompute();
 
-    public override void OnDeactivate() => SetTiers(ConduitTier.None);
+    /// <summary>
+    /// Removes every Conduit tier buff by GUID rather than through the colour feature, which may already be
+    /// gone (editor tools removing features in any order). Wings and frightful presence are Ascendance's
+    /// child buffs and go with it.
+    /// </summary>
+    public override void OnDeactivate()
+    {
+        foreach (var bloodline in ConduitBloodlines.ByColourFeature.Values)
+        {
+            Set(ConduitTiers.ScalesBuff(bloodline), false);
+            Set(ConduitTiers.WyrmfireBuff(bloodline), false);
+            Set(ConduitTiers.AscendanceBuff(bloodline), false);
+        }
+        Set(Guids.ConduitOverburnBuff, false);
+    }
 
     public void HandleKineticistBurnValueChanged(UnitPartKineticist kineticist, int prevBurnValue, AbilityData ability) => Recompute();
 
