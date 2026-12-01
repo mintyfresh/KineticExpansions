@@ -22,6 +22,7 @@
 - Caustic Hide: acid resistance 5 + 5 × burn invested, at most 7 burn invested, cleared on rest; melee attackers take 1d6 acid per 4 kineticist levels (minimum 1d6); 2nd level from the acid focus, 4th for Kinetic Knight.
 - Dissolution: after a Caustic Blast hit, every energy resistance −5 (−10 from kineticist level 15), never below 0, immunities untouched, until the end of the caster's next turn, not stacking with itself.
 - Riders use the standard kineticist DC: Sludge Reflex or entangled 1 round; Corrosive Tide Reflex or pushed 5 ft.
+- Acid visuals are green-tinted copies of the water blast's, made by `FxRecolor` (Task 2); if a tint fails, that visual falls back to the existing acid spell asset in the `AcidVisuals` table, and the game never shows a missing effect.
 - KEE is optional. Decay and Rot exist only when KEE's Void and Wood features are found; nothing else may reference them otherwise.
 - A failure building one acid blast is logged and skips that blast only; a failure anywhere in acid never stops the archetypes configuring.
 - Base-game lists are only ever appended to, never edited or reordered, and an entry is never appended twice.
@@ -89,10 +90,10 @@ Expected: PASS, all previous tests still green.
 
 ---
 
-### Task 2: Blast cloner
+### Task 2: Blast cloner and FX recolour
 
 **Files:**
-- Create: `KineticExpansions/Blasts/BlastSpec.cs`, `KineticExpansions/Blasts/BlastCloner.cs`, `KineticExpansions/Blasts/InfusionCatalog.cs`
+- Create: `KineticExpansions/Blasts/BlastSpec.cs`, `KineticExpansions/Blasts/BlastCloner.cs`, `KineticExpansions/Blasts/InfusionCatalog.cs`, `KineticExpansions/Blasts/FxRecolor.cs`
 
 **Interfaces:**
 - Consumes: `ElementCloner.Clone`, `ElementCloner.Adopt`, `DerivedGuids.Of`, `InfusionKey` (Task 1).
@@ -112,6 +113,8 @@ Expected: PASS, all previous tests still green.
   - Create the blast feature (`spec.FeatureGuid`) as the template's feature is built: `AddFeatureIfHasFact(base, Not)` granting the base, plus `AddFeatureIfHasFact(KineticBladeInfusion → blade feature)` for composites.
   - Wrap nothing in try/catch here; the caller isolates failures.
 
+- [ ] **Step 2b: `FxRecolor`** (`KineticExpansions/Blasts/FxRecolor.cs`): `static string FxRecolor.Tinted(string sourceAssetId, Color tint)` returns a new, stable asset id (derived from source id and tint) for a green-tinted copy of that prefab, and `static string FxRecolor.TintedProjectile(string sourceProjectileGuid, string newGuid, Color tint)` creates a `BlueprintProjectile` copy whose view points at a tinted prefab. Copies are made lazily: a Harmony prefix on `ResourcesLibrary`'s resource lookup creates the copy the first time its id is requested (load the source prefab, `Instantiate` an inactive copy, `DontDestroyOnLoad`, tint every `ParticleSystem` start colour and gradient, every renderer's material colour and tint properties on cloned materials, and every `Light`), then caches it in the loaded-resource table so it is never unloaded. If the source can't be loaded or the copy fails, log once and return the source prefab unchanged. Acid's tint is one constant, `AcidVisuals.Green`.
+
 - [ ] **Step 3: Names.** For each copied variant, look up the template variant's display name in `enGB.json`, write the acid equivalent into `LocalizedStrings.json` under `Acid.{spec.Key}.{InfusionKey}.Name` (and description), and reference those keys. Match the template's wording exactly with the element word swapped.
 
 - [ ] **Step 4: Build**
@@ -119,14 +122,14 @@ Expected: PASS, all previous tests still green.
 Run: `mise run build`
 Expected: Build succeeded, 0 warnings.
 
-- [ ] **Step 5: Commit** — `git commit -m "Add blast cloner"`
+- [ ] **Step 5: Commit** — `git commit -m "Add blast cloner and FX recolour"`
 
 ---
 
 ### Task 3: Acid element and Acid Blast
 
 **Files:**
-- Create: `KineticExpansions/Acid/Acid.cs`, `KineticExpansions/Acid/AcidBlasts.cs`
+- Create: `KineticExpansions/Acid/Acid.cs`, `KineticExpansions/Acid/AcidBlasts.cs`, `KineticExpansions/Acid/AcidVisuals.cs`
 - Modify: `KineticExpansions/Guids.cs`, `KineticExpansions/GameRefs.cs`, `KineticExpansions/Main.cs`, `KineticExpansions/LocalizedStrings.json`
 
 **Interfaces:**
@@ -134,7 +137,19 @@ Expected: Build succeeded, 0 warnings.
 - Produces: `static class Acid` with `Configure()` (early) and `ConfigureLate()` (late), `Main.AcidReady`; `static Dictionary<AcidBlastKey, BuiltBlast> AcidBlasts.Built`; fixed GUIDs `Guids.AcidFocus`, `AcidKnightFocus`, `AcidBlastProgression`, `AcidBlastFeature`, `AcidBlastBase`, `AcidKineticBladeFeature`, `AcidClassSkills`, `AcidSecondaryElement`, `AcidThirdElement` (Task 5 uses the last two).
 
 - [ ] **Step 1: Generate fixed GUIDs** for every named blueprint in this task and add them to `Guids.cs` under a `// Acid element` heading.
-- [ ] **Step 2: Build Acid Blast** with `BlastCloner.Build`: template FireBlastBase `83d5873f306ac954cad95b6aeeeb2d8c`, energy damage rewritten to `Energy Acid`, descriptor Acid, projectiles FireCommonProjectile00 → AcidCommonProjectile00 `d8abd128c02331a45a4f250a62722e8b`, ArrowFire00 → AcidArrow00 `89cd363b66b1df440b5281f7d3ef188d`, FireLine00_Head → AcidLine00 `33af0c7694f8d734397bd03e6d4b72f1`; blade enchantment FX → Corrosive `bfafef74d59950242915a8e294e6fac0`; icon from Acid Splash.
+- [ ] **Step 2: Build Acid Blast** with `BlastCloner.Build`: template FireBlastBase `83d5873f306ac954cad95b6aeeeb2d8c`, energy damage rewritten to `Energy Acid`, descriptor Acid, icon from Acid Splash. Visuals are green-tinted copies of the water blast's (`AcidVisuals`, see below).
+- [ ] **Step 2b: `AcidVisuals`** (`KineticExpansions/Acid/AcidVisuals.cs`): the tint and the visual map every acid `BlastSpec` uses, all built with `FxRecolor`:
+
+  | Acid visual | Tinted copy of (water blast) | Fallback if the tint fails |
+  | --- | --- | --- |
+  | Blast, Extended Range, Spindle, Exploding Arrows and ricochet projectile | Kinetic_WaterBlast00_Projectile `06e268d6a2b5a3a438c2dd52d68bfef6` | AcidCommonProjectile00 `d8abd128c02331a45a4f250a62722e8b` |
+  | Torrent line | Kinetic_WaterLine00 `f3566859ed1664543a18f1e235bc652c` | AcidLine00 `33af0c7694f8d734397bd03e6d4b72f1` |
+  | Spray cone (Corrosive Tide) | Kinetic_WaterBlastCone00_30Feet_Aoe `0ebec8e9eddc29e4496e163822f68ba5` | AcidCone30Feet00 `155104dfdc285f3449610e625fa85729` |
+  | Wall area | WallWaterBlastArea FX `b4dedddd430fced45be3ae71dae8c2d8` | AcidPitArea `d47c78bf00c9f2048bd4b8880c105b40` |
+  | Kinetic blade glow | WaterKineticBladeEnchantment WeaponFxPrefab `d8f4e43bb516bf24cbe8e83e868df553` | Corrosive enchant FX `bfafef74d59950242915a8e294e6fac0` |
+  | Deadly Earth and Cloud areas (composites) | the template composite's own area FX, tinted | the template's FX untinted |
+
+  The tinted projectile blueprints get fixed GUIDs in `Guids.cs`. Every template projectile on a cloned variant maps to the row for its form.
 - [ ] **Step 3: Build the element:** `AcidClassSkills` (Lore Nature), `AcidBlastProgression` (copy FireBlastProgression: L1 the feature, AddFacts CompositeBlastBuff, AddFeatureIfHasFact(KineticBladeInfusion → acid blade feature)), `AcidFocus` (copy ElementalFocusFire: L1 progression + class skills, L2 Caustic Hide is added in Task 7; keep PrerequisiteNoArchetype(BloodKineticist); drop the fire body-FX AddEquipmentEntity), `AcidKnightFocus` (copy KineticKnightElementalFocusFire). Append the focus to ElementalFocusSelection and the knight focus to KineticKnightElementalFocusSelection (research section 3), and both to KineticistProgression's UI group.
 - [ ] **Step 4: Wire into `Main`:** `AcidReady = Run("Acid element", Acid.Acid.Configure)` before the three archetypes; `Acid.ConfigureLate` in the late postfix, first, gated on `AcidReady`. Inside `Configure`, build each acid blast in its own try/catch that logs `Acid: no {key}: {e}` and continues.
 - [ ] **Step 5: Build and run tests**
@@ -165,7 +180,7 @@ Expected: Build succeeded; tests pass.
   - For each substance `InfusionKey` in `blast.Spec.Infusions` (Burning, Entangling, Bowling, Pushing): the buff's `m_AbilityList` and `m_AppliableTo`, and append the blast feature to the feature's existing `PrerequisiteFeaturesFromList` (never add a new prerequisite component).
   - For each form `InfusionKey`: append the blast feature to the infusion feature's existing prerequisite list (Torrent's `Group Any` list included).
   - Grappling: its buff lists get `blast.Variants[Wall]` (and DeadlyEarth / Cloud variants when present).
-- [ ] **Step 2: `RegisterFocus`**: Gather Power buffs I to III get an acid branch applying the water gather-power FX buffs (fallback until Task 11); Elemental Engine 7 and 13 map the acid focus to `ElementalEngineAdditionalEffectsAcid7` `e21db619021a46069ea35fa219de871c` / `Acid13` `38d3b79d394640bba73d4c645600370c`; SkilledKineticistBuff maps the acid focus to the fire skill buff.
+- [ ] **Step 2: `RegisterFocus`**: Gather Power buffs I to III get an acid branch applying the water gather-power FX buffs (Task 11 swaps in tinted copies); Elemental Engine 7 and 13 map the acid focus to `ElementalEngineAdditionalEffectsAcid7` `e21db619021a46069ea35fa219de871c` / `Acid13` `38d3b79d394640bba73d4c645600370c`; SkilledKineticistBuff maps the acid focus to the fire skill buff.
 - [ ] **Step 3: Call** `Register` for every built acid blast and `RegisterFocus` once, inside `Acid.Configure`, after building.
 - [ ] **Step 4: Build**, then add a log summary `Acid: built {n} blasts, {v} variants, {l} list entries` and check it reads sensibly when deployed.
 
@@ -260,11 +275,11 @@ Expected: Build succeeded.
 ### Task 11: Acid gather-power visual
 
 **Files:**
-- Create: `KineticExpansions/Acid/AcidGatherPowerFx.cs`
+- Create: `KineticExpansions/Acid/AcidGatherPowerFx.cs` (uses `FxRecolor` from Task 2)
 - Modify: `KineticExpansions/Blasts/BlastIntegration.cs` (acid branch uses the new buffs)
 
-- [ ] **Step 1:** At load, take the water gather-power FX buffs' prefabs (`8a59a1b6f3db18e4d831623718706a03`, `68c1e339205d6c14e902aeb4c7ee2d2c`), instantiate inactive copies, tint every particle system's start colour and renderer material colour toward acid green, and register each copy under a new asset id in `ResourcesLibrary`'s loaded-resource cache (`s_LoadedResources`, kept loaded). Create acid gather-power buffs whose FX point at those ids.
-- [ ] **Step 2:** If anything fails (prefab missing, no particle systems), log it and keep the Task 4 fallback.
+- [ ] **Step 1:** Create acid gather-power buffs (I, and Empowered for II and III) copied from the water ones (`8a59a1b6f3db18e4d831623718706a03`, `68c1e339205d6c14e902aeb4c7ee2d2c`), with their FX pointed at `FxRecolor.Tinted(...)` copies of the water FX (Task 2). Switch the acid branch in the Gather Power buffs to them.
+- [ ] **Step 2:** If the tinted copies can't be made, the buffs keep the untinted water FX (`FxRecolor`'s own fallback), and the load log says so.
 - [ ] **Step 3: Build** — `mise run build`, expected success.
 - [ ] **Step 4: Commit** — `git commit -m "Add acid gather power visual"`
 
@@ -278,4 +293,5 @@ Expected: Build succeeded.
 - Dissolution's resistance drop shows in the combat log and never stacks.
 - Corroding stacks to −6; Acid Pool damages at turn start; Caustic Hide resistance grows with invested burn.
 - An acid Conduit can pick black, green and copper; a Cutthroat gets Charged Steel for acid; a Chirurgeon heals with Corrosive Tide.
+- Acid blasts, Torrent, Wall, the blade and Gather Power look acid green; any visual that falls back to an acid spell asset is named in the load log.
 - With and without KEE; the load log shows no errors.

@@ -128,6 +128,7 @@ The base game doesn't give a composite the union of its parents' infusions: each
 - **Caustic Hide** takes its resistance from Flesh of Stone's pattern (acid resistance 5 + 5 × burn invested) and its burn stacking from Searing Flesh's (invest up to 7 burn, cleared on rest). Its retaliation hits any melee attacker, not only natural weapons as Searing Flesh does. Resistances from different sources don't stack in WotR, so it won't add to Resist Energy.
 - **Elemental Engine** maps an acid focus to the game's existing acid engine effects.
 - **Skilled Kineticist** gives an acid kineticist the same bonus as fire, since both have Lore (Nature) as their element skill.
+- **Blast visuals (decided with the user):** acid blasts use green-tinted copies of the water blast's projectiles, Torrent line, Wall and blade glow, so they look like kinetic blasts. If a tint fails, that visual falls back to an existing acid spell asset (Acid Splash, Acid Line, Acid Pit, the Corrosive enchantment).
 - **Gather Power visual (decided with the user):** a recoloured copy of the water gather-power effect, tinted acid green at load. If the recolour looks poor in game, acid falls back to reusing the earth or water effect unchanged. Built last.
 
 ### Element selection
@@ -164,5 +165,5 @@ All names and descriptions follow the base game's wording and formatting exactly
 
 ## Left to the builder
 
-- Projectiles and icons, chosen from existing acid assets such as Acid Splash and Acid Arrow.
+- Icons, chosen from existing acid assets such as Acid Splash and Acid Arrow.
 - Code structure, as long as the template-copy machinery can be reused for Noxious and Temporal.
