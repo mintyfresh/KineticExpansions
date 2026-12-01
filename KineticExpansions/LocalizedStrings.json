@@ -430,5 +430,29 @@
   {
     "Key": "Conduit.WyrmsMantleBuff.Description",
     "enGB": "This creature is wrapped in draconic power, gaining a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} and resistance to the draconic conduit's bloodline energy type."
+  },
+  {
+    "Key": "Cutthroat.Archetype.Name",
+    "enGB": "Kinetic Cutthroat"
+  },
+  {
+    "Key": "Cutthroat.Archetype.Description",
+    "enGB": "Kinetic cutthroats channel their elemental power through blades held close. They strike where their foes are weakest, and the more power they burn, the deadlier their blades become."
+  },
+  {
+    "Key": "Cutthroat.Proficiencies.Name",
+    "enGB": "Kinetic Cutthroat Proficiencies"
+  },
+  {
+    "Key": "Cutthroat.Proficiencies.Description",
+    "enGB": "Kinetic cutthroats are proficient with daggers, kukris, short swords, and starknives."
+  },
+  {
+    "Key": "Cutthroat.SneakFlag.Name",
+    "enGB": "Precision Training"
+  },
+  {
+    "Key": "Cutthroat.SneakFlag.Description",
+    "enGB": "A kinetic cutthroat counts as having sneak attack for the purpose of meeting prerequisites, and her kineticist level counts as her rogue level for rogue talents."
   }
 ]

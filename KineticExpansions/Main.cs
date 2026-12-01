@@ -57,6 +57,7 @@ public static class Main
             Log.Log("Configuring blueprints.");
             ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
             ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
+            CutthroatReady = Run("Kinetic Cutthroat", Cutthroat.Cutthroat.Configure);
             BlueprintCheck.Run();
         }
     }
@@ -65,6 +66,7 @@ public static class Main
     // step working on half-built blueprints.
     internal static bool ChirurgeonReady;
     internal static bool ConduitReady;
+    internal static bool CutthroatReady;
 
     private static bool Run(string what, Action configure)
     {
@@ -107,6 +109,10 @@ public static class Main
             if (ConduitReady)
             {
                 Run("Draconic Conduit discovery", Conduit.Conduit.ConfigureLate);
+            }
+            if (CutthroatReady)
+            {
+                Run("Kinetic Cutthroat discovery", Cutthroat.Cutthroat.ConfigureLate);
             }
         }
     }

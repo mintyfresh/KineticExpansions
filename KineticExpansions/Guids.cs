@@ -229,4 +229,9 @@ internal static class Guids
     public const string TypeIdWyrmsMantleAction = "8aa50964907c4b618be19837516ce4e9";
     public const string TypeIdAscendanceTick = "74c7188141574a02ba20f8e320509c59";
     public const string TypeIdPrerequisiteArchetypeNeedsFeature = "0ae29da649a54b38a77e429e0182be97";
+
+    // Kinetic Cutthroat
+    public const string CutthroatArchetype = "3c91fbc434f34777872a3fd665c258ff";
+    public const string CutthroatProficiencies = "54356f2933264282a6da2f7bd0641646";
+    public const string CutthroatSneakFlag = "e9533ee93f4f40ed8f9caa4759c59927";
 }

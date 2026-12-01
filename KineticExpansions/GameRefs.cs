@@ -11,6 +11,19 @@ internal static class GameRefs
     public const string KineticBlastFeature = "93efbde2764b5504e98e6824cab3d27c";
     public const string KineticHealerFeature = "3ef666973adfa8f40af6c0679bd98ba5";
 
+    // Kinetic Cutthroat
+    public const string RogueClass = "299aa766dee3cbf4790da4efb8c72484";
+    public const string RogueTalentSelection = "c074a5d615200494b8f2a9c845799d93";
+    public const string AdvanceTalents = "a33b99f95322d6741af83e9381b2391c";
+    public const string SneakAttack = "9b9eac6709e1c084cb18c3a366e0ec87";
+    public const string GatherPowerAbilitiesFeature = "71f526b1d4b50b94582b0b9cbe12b0e0";
+    public const string ElementalOverflowProgression = "86beb0391653faf43aec60d5ec05b538";
+    public const string ElementalOverflowBonusFeature = "2496916d8465dbb4b9ddeafdf28c67d8";
+    public const string Supercharge = "5a13756fb4be25f46951bc3f16448276";
+    public const string KineticBladeInfusion = "9ff81732daddb174aa8138ad1297c787";
+    public const string ExtendedRangeInfusion = "cb2d9e6355dd33940b2bef49e544b0bf";
+    public const string BladeWhirlwindInfusion = "80fdf049d396c33408a805d9e21a42e1";
+
     public const string MetakinesisEmpowerFeature = "70322f5a2a294e54a9552f77ee85b0a7";
     public const string MetakinesisMaximizedFeature = "0306bc7c6930a5c4b879c7dea78208c2";
     public const string MetakinesisQuickenFeature = "4bb9d2328a3fdca419243d6116b337ac";
