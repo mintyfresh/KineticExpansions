@@ -184,7 +184,7 @@ internal static class BlastCloner
         {
             yield return area;
         }
-        foreach (var spawn in ActionLists(variant).SelectMany(l => l.Actions ?? new GameAction[0]).SelectMany(Flatten).OfType<ContextActionSpawnAreaEffect>())
+        foreach (var spawn in ActionLists(variant).SelectMany(l => l.Actions ?? new GameAction[0]).OfType<ContextActionSpawnAreaEffect>())
         {
             if (spawn.m_AreaEffect?.Get() is { } spawned)
             {
@@ -289,10 +289,5 @@ internal static class BlastCloner
                 }
             }
         }
-    }
-
-    private static IEnumerable<GameAction> Flatten(GameAction action)
-    {
-        yield return action;
     }
 }
