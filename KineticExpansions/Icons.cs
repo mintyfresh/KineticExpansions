@@ -39,6 +39,8 @@ internal static class Icons
 
     // Kinetic Cutthroat
     public const string CutthroatProficiencySource = "a7e822a8507e44b0a981ca55586dfad9"; // KukriProficiency
+    public const string PrecisionOverflowSource = "9b9eac6709e1c084cb18c3a366e0ec87"; // SneakAttack
+    public const string OpportunistsFlowSource = "71f526b1d4b50b94582b0b9cbe12b0e0"; // GatherPowerAbilitiesFeature
     public const string SorcerousSurgeSource = "a8baee8eb681d53438cc17bd1d125890"; // BloodlineDraconicRedArcana
     public const string WyrmsMantleSource = "67979ecc80c4fed40954d62e3844583e"; // draconic resistances
 

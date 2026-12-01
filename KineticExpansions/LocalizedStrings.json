@@ -454,5 +454,25 @@
   {
     "Key": "Cutthroat.SneakFlag.Description",
     "enGB": "A kinetic cutthroat counts as having sneak attack for the purpose of meeting prerequisites, and her kineticist level counts as her rogue level for rogue talents."
+  },
+  {
+    "Key": "Cutthroat.PrecisionOverflow.Name",
+    "enGB": "Precision Overflow"
+  },
+  {
+    "Key": "Cutthroat.PrecisionOverflow.Description",
+    "enGB": "At 1st level, the power a kinetic cutthroat burns through sharpens her strikes. She gains sneak attack dice equal to her current burn × 1.5 (rounded down), up to a maximum equal to her kineticist level. These dice stack with sneak attack from other classes.\nThis ability replaces elemental overflow."
+  },
+  {
+    "Key": "Cutthroat.OpportunistsFlow.Name",
+    "enGB": "Opportunist's Flow"
+  },
+  {
+    "Key": "Cutthroat.OpportunistsFlow.Description",
+    "enGB": "At 1st level, once per {g|Encyclopedia:Combat_Round}round{/g}, when a kinetic cutthroat hits with a sneak attack, she gathers power from the opening: the burn cost of the next infusion she uses is reduced by 1. At 11th level, the reduction increases to 2.\nThis ability replaces gather power and supercharge."
+  },
+  {
+    "Key": "Cutthroat.OpportunistsFlowBuff.Description",
+    "enGB": "The burn cost of the next infusion this creature uses is reduced."
   }
 ]

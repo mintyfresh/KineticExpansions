@@ -44,6 +44,7 @@ internal static class Cutthroat
             })
             .Configure();
 
+        CutthroatOverflow.Configure();
         ConfigureArchetype();
     }
 
@@ -66,7 +67,7 @@ internal static class Cutthroat
             .AddToRemoveFeatures(3, GameRefs.ElementalOverflowBonusFeature)
             // Supercharge is part of Gather Power, which Opportunist's Flow replaces (as Kinetic Sharpshooter does).
             .AddToRemoveFeatures(11, GameRefs.Supercharge)
-            .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag)
+            .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag, Guids.PrecisionOverflowFeature, Guids.OpportunistsFlowFeature)
             .AddToAddFeatures(10, GameRefs.AdvanceTalents);
         foreach (int level in TalentLevels)
         {

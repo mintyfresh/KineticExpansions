@@ -235,4 +235,10 @@ internal static class Guids
     public const string CutthroatProficiencies = "54356f2933264282a6da2f7bd0641646";
     public const string CutthroatSneakFlag = "e9533ee93f4f40ed8f9caa4759c59927";
     public const string TypeIdRogueOrCutthroatParams = "2f3e0c02d73d49e48c46e46547b2b54a";
+    public const string PrecisionOverflowFeature = "f907e82bc2204122b1f145d9ad76e6d2";
+    public const string TypeIdPrecisionOverflowBonus = "0c6e6633e9614355bd542af54a09b881";
+    public const string OpportunistsFlowFeature = "c2cdc99ba9fe49f78cf8400bdc0c2743";
+    public const string OpportunistsFlowBuff = "426c9a553c30401ebd40d261c93fe763";
+    public const string TypeIdOpportunistsFlowTrigger = "e152c09c5b984536ad0907120fecb962";
+    public const string TypeIdOpportunistsFlowDiscount = "189725667c4843f8b965245a29107cd8";
 }
