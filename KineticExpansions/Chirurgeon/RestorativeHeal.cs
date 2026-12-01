@@ -1,17 +1,23 @@
 using BlueprintCore.Utils;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.JsonSystem;
+using Kingmaker.ElementsSystem;
+using Kingmaker.EntitySystem.Entities;
 using Kingmaker.RuleSystem;
 using Kingmaker.RuleSystem.Rules.Damage;
 using Kingmaker.UnitLogic.Abilities;
+using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Mechanics;
 using Kingmaker.UnitLogic.Mechanics.Actions;
+using Kingmaker.Utility;
 
 namespace KineticExpansions.Chirurgeon;
 
 /// <summary>
 /// Heals the blast's dice only (d6 per kinetic blast die, times the composite multiplier), with no
-/// Constitution bonus and no +1 per die. Metamagic is honoured the same way ContextActionHealTarget does.
+/// Constitution bonus and no +1 per die. The dice are rolled here rather than inside RuleHealDamage so
+/// Lingering Mend and the substance riders can work from the rolled amount; Empower and Maximize are
+/// applied here for the same reason.
 /// </summary>
 [TypeId(Guids.TypeIdRestorativeHeal)]
 public class RestorativeHeal : ContextAction
@@ -20,9 +26,12 @@ public class RestorativeHeal : ContextAction
     public bool Half;
     public bool Lingering;
 
-    private static BlueprintFeature kineticBlastFeature;
+    private const int LingeringRounds = 3;
 
-    public override string GetCaption() => $"Restorative heal (x{DiceMultiplier}{(Half ? ", half" : "")})";
+    private static BlueprintFeature kineticBlastFeature;
+    private static BlueprintBuff lingeringMendBuff;
+
+    public override string GetCaption() => $"Restorative heal (x{DiceMultiplier}{(Half ? ", half" : "")}{(Lingering ? ", lingering" : "")})";
 
     public override void RunAction()
     {
@@ -41,15 +50,47 @@ public class RestorativeHeal : ContextAction
             return;
         }
 
-        var rule = new RuleHealDamage(caster, target, new DiceFormula(dice, DiceType.D6), 0);
-        if (Context.HasMetamagic(Metamagic.Empower))
+        int rolled = RulebookEvent.Dice.D(new DiceFormula(dice, DiceType.D6));
+        int total = RestorativeMath.MetamagicHeal(
+            rolled, dice, Context.HasMetamagic(Metamagic.Empower), Context.HasMetamagic(Metamagic.Maximize));
+
+        if (Lingering)
         {
-            rule.Empower.Set(value: true, Metamagic.Empower);
+            var (now, perRound) = RestorativeMath.LingeringSplit(total);
+            Heal(caster, target, now);
+            if (perRound > 0)
+            {
+                ApplyLingering(target, perRound);
+            }
         }
-        if (Context.HasMetamagic(Metamagic.Maximize))
+        else
         {
-            rule.CalculationType.Set(DamageCalculationType.Maximized, Metamagic.Maximize);
+            Heal(caster, target, total);
         }
+    }
+
+    private void Heal(UnitEntityData caster, UnitEntityData target, int amount)
+    {
+        if (amount <= 0)
+        {
+            return;
+        }
+        var rule = new RuleHealDamage(caster, target, amount);
+        rule.SourceFact = ContextDataHelper.GetFact();
         Context.TriggerRule(rule);
+    }
+
+    /// <summary>
+    /// Fast healing for the rest of a Lingering Mend. The amount is stored in the buff's own context; the
+    /// buff has no ContextCalculateSharedValue, so context recalculation never overwrites it.
+    /// </summary>
+    private void ApplyLingering(UnitEntityData target, int perRound)
+    {
+        lingeringMendBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.LingeringMendBuff);
+        var buff = target.Buffs.AddBuff(lingeringMendBuff, Context, LingeringRounds.Rounds().Seconds);
+        if (buff != null)
+        {
+            buff.Context[AbilitySharedValue.Heal] = perRound;
+        }
     }
 }

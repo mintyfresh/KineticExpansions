@@ -86,5 +86,49 @@
   {
     "Key": "Chirurgeon.Restorative.Thunderstorm.Description",
     "enGB": "Element: air\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (air), expanded element (air)\nYou surround a single undead or construct ally with a gust of air crackling with electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
+  },
+  {
+    "Key": "Chirurgeon.Lifeline.Name",
+    "enGB": "Lifeline"
+  },
+  {
+    "Key": "Chirurgeon.Lifeline.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can heal any ally within 120 feet."
+  },
+  {
+    "Key": "Chirurgeon.MendingWave.Name",
+    "enGB": "Mending Wave"
+  },
+  {
+    "Key": "Chirurgeon.MendingWave.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou release a wave of restorative energy that heals all allies within a 20-foot radius of the target point for half the normal amount."
+  },
+  {
+    "Key": "Chirurgeon.LingeringMend.Name",
+    "enGB": "Lingering Mend"
+  },
+  {
+    "Key": "Chirurgeon.LingeringMend.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 7\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast heals half the normal amount immediately. The target gains {g|Encyclopedia:Fast_Healing}fast healing{/g} that restores the rest over the next 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
+  },
+  {
+    "Key": "Chirurgeon.LingeringMendBuff.Description",
+    "enGB": "This creature has {g|Encyclopedia:Fast_Healing}fast healing{/g}."
+  },
+  {
+    "Key": "Chirurgeon.PurgingFlow.Name",
+    "enGB": "Purging Flow"
+  },
+  {
+    "Key": "Chirurgeon.PurgingFlow.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast also removes one of the following conditions from the target: {g|ConditionSickened}sickened{/g}, {g|ConditionNauseated}nauseated{/g}, {g|ConditionFatigued}fatigued{/g}, or {g|ConditionStaggered}staggered{/g}. If the target has more than one of these conditions, the first one in this list is removed."
+  },
+  {
+    "Key": "Chirurgeon.SecondBreath.Name",
+    "enGB": "Second Breath"
+  },
+  {
+    "Key": "Chirurgeon.SecondBreath.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 13\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can only target an ally who died no more than 1 {g|Encyclopedia:Combat_Round}round{/g} ago. It returns the ally to life, as {g|SpellsBreathOfLife}breath of life{/g}."
   }
 ]

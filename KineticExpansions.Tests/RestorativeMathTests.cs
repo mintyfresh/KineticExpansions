@@ -59,6 +59,17 @@ public class RestorativeMathTests
     }
 
     [Theory]
+    [InlineData(10, 4, false, false, 10)]
+    [InlineData(10, 4, true, false, 15)]
+    [InlineData(11, 4, true, false, 16)]
+    [InlineData(10, 4, false, true, 24)]
+    [InlineData(10, 4, true, true, 29)]
+    public void MetamagicHeal_EmpowerMaximizeOnD6(int rolled, int dice, bool empower, bool maximize, int expected)
+    {
+        Assert.Equal(expected, RestorativeMath.MetamagicHeal(rolled, dice, empower, maximize));
+    }
+
+    [Theory]
     [InlineData(5, 1, false, 5)]
     [InlineData(5, 2, false, 10)]
     [InlineData(5, 1, true, 2)]

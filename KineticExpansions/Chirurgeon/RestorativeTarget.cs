@@ -22,6 +22,9 @@ public class RestorativeTarget : ContextCondition
 {
     public HealsWhom Mode;
 
+    /// <summary>Second Breath targets only the dead; everything else only the living.</summary>
+    public bool TargetDead;
+
     private static BlueprintUnitFact negativeEnergyAffinity;
     private static BlueprintUnitFact constructType;
 
@@ -31,7 +34,7 @@ public class RestorativeTarget : ContextCondition
     public override bool CheckCondition()
     {
         var unit = Target?.Unit;
-        if (unit == null || unit.Descriptor.State.IsDead)
+        if (unit == null || unit.Descriptor.State.IsDead != TargetDead)
         {
             return false;
         }

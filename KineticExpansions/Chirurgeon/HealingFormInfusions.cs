@@ -1,0 +1,141 @@
+using BlueprintCore.Actions.Builder.ContextEx;
+using BlueprintCore.Blueprints.CustomConfigurators.Classes;
+using BlueprintCore.Blueprints.CustomConfigurators.Classes.Selection;
+using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Buffs;
+using BlueprintCore.Conditions.Builder;
+using BlueprintCore.Conditions.Builder.ContextEx;
+using BlueprintCore.Actions.Builder;
+using BlueprintCore.Utils;
+using BlueprintCore.Utils.Types;
+using Kingmaker.Blueprints;
+using Kingmaker.Blueprints.Classes;
+using Kingmaker.Blueprints.Classes.Spells;
+using Kingmaker.RuleSystem;
+using Kingmaker.UnitLogic.Abilities;
+using Kingmaker.UnitLogic.Abilities.Blueprints;
+using Kingmaker.UnitLogic.Abilities.Components;
+using Kingmaker.UnitLogic.Abilities.Components.TargetCheckers;
+using Kingmaker.UnitLogic.Mechanics;
+using Kingmaker.UnitLogic.Mechanics.Actions;
+using Kingmaker.Utility;
+
+namespace KineticExpansions.Chirurgeon;
+
+/// <summary>
+/// The Chirurgeon's healing form infusions. Each is a feature in the shared infusion selection, gated on
+/// the archetype, and a variant under every Restorative base that shows once the feature is known.
+/// </summary>
+internal static class HealingFormInfusions
+{
+    internal sealed record FormInfusion(string Key, string FeatureGuid, int MinLevel, int Burn);
+
+    public static readonly FormInfusion Lifeline = new("Lifeline", Guids.LifelineInfusion, 1, 1);
+    public static readonly FormInfusion MendingWave = new("MendingWave", Guids.MendingWaveInfusion, 5, 2);
+    public static readonly FormInfusion LingeringMend = new("LingeringMend", Guids.LingeringMendInfusion, 7, 1);
+    public static readonly FormInfusion PurgingFlow = new("PurgingFlow", Guids.PurgingFlowInfusion, 9, 2);
+    public static readonly FormInfusion SecondBreath = new("SecondBreath", Guids.SecondBreathInfusion, 13, 4);
+
+    private static readonly FormInfusion[] All = { Lifeline, MendingWave, LingeringMend, PurgingFlow, SecondBreath };
+
+    private const string RecentlyDeadBuff = "38bb8a5d773243843bbaaa2c340cc19c";
+
+    /// <summary>Infusion features and shared blueprints. Runs before any Restorative blast is built.</summary>
+    public static void ConfigureFeatures()
+    {
+        foreach (var infusion in All)
+        {
+            FeatureConfigurator.New($"{infusion.Key}Infusion", infusion.FeatureGuid)
+                .SetDisplayName($"Chirurgeon.{infusion.Key}.Name")
+                .SetDescription($"Chirurgeon.{infusion.Key}.Description")
+                .SetGroups(FeatureGroup.KineticBlastInfusion)
+                .SetIsClassFeature(true)
+                .AddPrerequisiteClassLevel(GameRefs.KineticistClass, infusion.MinLevel)
+                .AddPrerequisiteArchetypeLevel(Guids.ChirurgeonArchetype, GameRefs.KineticistClass, level: infusion.MinLevel)
+                .Configure();
+        }
+        FeatureSelectionConfigurator.For(GameRefs.InfusionSelection)
+            .AddToAllFeatures(All.Select(i => (Blueprint<BlueprintFeatureReference>)i.FeatureGuid).ToArray())
+            .Configure();
+
+        BuffConfigurator.New("LingeringMendBuff", Guids.LingeringMendBuff)
+            .SetDisplayName("Chirurgeon.LingeringMend.Name")
+            .SetDescription("Chirurgeon.LingeringMendBuff.Description")
+            .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(AbilitySharedValue.Heal))
+            .Configure();
+    }
+
+    /// <summary>Builds the five form variants under one blast's Restorative base.</summary>
+    public static void CreateVariants(HealingBlast blast, HealingBlasts.SourceBlast source)
+    {
+        // A fresh action per variant: game elements belong to the blueprint that holds them.
+        RestorativeHeal Heal() => new() { DiceMultiplier = source.DiceMultiplier };
+
+        Variant(blast, source, Lifeline, blast.Forms.Lifeline, AbilityRange.Custom, Heal(),
+            customize: c => c.SetCustomRange(120.Feet()));
+
+        Variant(blast, source, MendingWave, blast.Forms.MendingWave, AbilityRange.Close,
+            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Half = true },
+            customize: c => c
+                .SetCanTargetPoint(true)
+                .AddAbilityTargetsAround(radius: 20.Feet(), targetType: TargetType.Ally));
+
+        Variant(blast, source, LingeringMend, blast.Forms.LingeringMend, AbilityRange.Close,
+            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Lingering = true });
+
+        Variant(blast, source, PurgingFlow, blast.Forms.PurgingFlow, AbilityRange.Close, Heal(),
+            extraActions: RemoveFirstCondition);
+
+        // Second Breath: the spell's resurrection only. Breath of Life's damage branch for undead is
+        // deliberately not copied, so a healing variant can never hurt anyone.
+        Variant(blast, source, SecondBreath, blast.Forms.SecondBreath, AbilityRange.Close, heal: null,
+            extraActions: a => a.Add(new ContextActionBreathOfLife
+            {
+                Value = new ContextDiceValue
+                {
+                    DiceType = DiceType.D8,
+                    DiceCountValue = ContextValues.Constant(5),
+                    BonusValue = ContextValues.Rank(),
+                },
+            }),
+            customize: c => c
+                .AddContextRankConfig(ContextRankConfigs.ClassLevel(new[] { GameRefs.KineticistClass }, max: 25))
+                .AddComponent(new AbilityTargetBreathOfLife
+                {
+                    m_RecentlyDeadBuff = BlueprintTool.GetRef<BlueprintBuffReference>(RecentlyDeadBuff),
+                    m_UndeadFact = BlueprintTool.GetRef<BlueprintUnitFactReference>(GameRefs.NegativeEnergyAffinity),
+                }),
+            targetDead: true);
+    }
+
+    private static void Variant(
+        HealingBlast blast, HealingBlasts.SourceBlast source, FormInfusion infusion, string guid, AbilityRange range,
+        RestorativeHeal heal, Action<ActionsBuilder> extraActions = null,
+        Action<BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities.AbilityConfigurator> customize = null,
+        bool targetDead = false)
+    {
+        HealingBlasts.CreateVariant(blast, source, guid, $"Restorative{blast.Name}{infusion.Key}",
+            $"Chirurgeon.{infusion.Key}.Name", $"Chirurgeon.{infusion.Key}.Description", infusion.Burn, range, heal,
+            extraActions,
+            c =>
+            {
+                c.AddAbilityShowIfCasterHasFact(unitFact: infusion.FeatureGuid);
+                customize?.Invoke(c);
+            },
+            targetDead);
+    }
+
+    /// <summary>Purging Flow: removes the first of sickened, nauseated, fatigued, staggered that is present.</summary>
+    private static void RemoveFirstCondition(ActionsBuilder actions)
+    {
+        SpellDescriptor[] order = { SpellDescriptor.Sickened, SpellDescriptor.Nauseated, SpellDescriptor.Fatigue, SpellDescriptor.Staggered };
+        ActionsBuilder chain = null;
+        for (int i = order.Length - 1; i >= 0; i--)
+        {
+            chain = ActionsBuilder.New().Conditional(
+                ConditionsBuilder.New().HasBuffWithDescriptor(spellDescriptor: order[i]),
+                ifTrue: ActionsBuilder.New().RemoveBuffsByDescriptor(order[i]),
+                ifFalse: chain);
+        }
+        actions.AddAll(chain.Build());
+    }
+}

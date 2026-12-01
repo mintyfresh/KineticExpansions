@@ -37,6 +37,20 @@ internal static class RestorativeMath
     /// <summary>Warding lasts 1 round per 4 kineticist levels, never less than 1 round.</summary>
     public static int WardingRounds(int kineticistLevel) => Math.Max(1, kineticistLevel / 4);
 
+    /// <summary>
+    /// Applies Empower (x1.5) and Maximize (6 per d6) to a rolled d6 heal. Both together give the maximum
+    /// plus half the rolled amount, as in Pathfinder.
+    /// </summary>
+    public static int MetamagicHeal(int rolled, int dice, bool empower, bool maximize)
+    {
+        int max = dice * 6;
+        if (maximize)
+        {
+            return empower ? max + rolled / 2 : max;
+        }
+        return empower ? rolled + rolled / 2 : rolled;
+    }
+
     /// <summary>Number of d6 a healing variant rolls: blast dice only, no Con bonus.</summary>
     public static int HealDice(int blastRank, int diceMultiplier, bool half)
     {

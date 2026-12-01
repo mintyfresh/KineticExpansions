@@ -11,6 +11,9 @@ using Kingmaker.UnitLogic.Mechanics.Components;
 
 namespace KineticExpansions.Chirurgeon;
 
+/// <summary>GUIDs of one blast's healing form-infusion variants.</summary>
+internal sealed record FormGuids(string Lifeline, string MendingWave, string LingeringMend, string PurgingFlow, string SecondBreath);
+
 /// <summary>A blast that gets a Restorative (healing) counterpart, and the GUIDs of what we build for it.</summary>
 internal sealed record HealingBlast(
     string Name,
@@ -18,7 +21,8 @@ internal sealed record HealingBlast(
     string BlastAbility,
     HealsWhom Heals,
     string BaseGuid,
-    string AbilityGuid);
+    string AbilityGuid,
+    FormGuids Forms);
 
 /// <summary>
 /// Restorative Blast: each healing-element blast gets its own Restorative base ability, separate from the
@@ -28,15 +32,24 @@ internal static class HealingBlasts
 {
     public static readonly IReadOnlyList<HealingBlast> BaseGame = new[]
     {
-        new HealingBlast("Water", GameRefs.WaterBlastFeature, GameRefs.WaterBlastAbility, HealsWhom.Living, Guids.RestorativeWaterBase, Guids.RestorativeWaterAbility),
-        new HealingBlast("Cold", GameRefs.ColdBlastFeature, GameRefs.ColdBlastAbility, HealsWhom.Living, Guids.RestorativeColdBase, Guids.RestorativeColdAbility),
-        new HealingBlast("Electric", GameRefs.ElectricBlastFeature, GameRefs.ElectricBlastAbility, HealsWhom.UndeadOrConstruct, Guids.RestorativeElectricBase, Guids.RestorativeElectricAbility),
-        new HealingBlast("Ice", GameRefs.IceBlastFeature, GameRefs.IceBlastAbility, HealsWhom.Living, Guids.RestorativeIceBase, Guids.RestorativeIceAbility),
-        new HealingBlast("Blizzard", GameRefs.BlizzardBlastFeature, GameRefs.BlizzardBlastAbility, HealsWhom.Living, Guids.RestorativeBlizzardBase, Guids.RestorativeBlizzardAbility),
-        new HealingBlast("Steam", GameRefs.SteamBlastFeature, GameRefs.SteamBlastAbility, HealsWhom.Living, Guids.RestorativeSteamBase, Guids.RestorativeSteamAbility),
-        new HealingBlast("Mud", GameRefs.MudBlastFeature, GameRefs.MudBlastAbility, HealsWhom.Living, Guids.RestorativeMudBase, Guids.RestorativeMudAbility),
-        new HealingBlast("ChargedWater", GameRefs.ChargedWaterBlastFeature, GameRefs.ChargedWaterBlastAbility, HealsWhom.Both, Guids.RestorativeChargedWaterBase, Guids.RestorativeChargedWaterAbility),
-        new HealingBlast("Thunderstorm", GameRefs.ThunderstormBlastFeature, GameRefs.ThunderstormBlastAbility, HealsWhom.UndeadOrConstruct, Guids.RestorativeThunderstormBase, Guids.RestorativeThunderstormAbility),
+        new HealingBlast("Water", GameRefs.WaterBlastFeature, GameRefs.WaterBlastAbility, HealsWhom.Living, Guids.RestorativeWaterBase, Guids.RestorativeWaterAbility,
+            new FormGuids(Guids.RestorativeWaterLifeline, Guids.RestorativeWaterMendingWave, Guids.RestorativeWaterLingeringMend, Guids.RestorativeWaterPurgingFlow, Guids.RestorativeWaterSecondBreath)),
+        new HealingBlast("Cold", GameRefs.ColdBlastFeature, GameRefs.ColdBlastAbility, HealsWhom.Living, Guids.RestorativeColdBase, Guids.RestorativeColdAbility,
+            new FormGuids(Guids.RestorativeColdLifeline, Guids.RestorativeColdMendingWave, Guids.RestorativeColdLingeringMend, Guids.RestorativeColdPurgingFlow, Guids.RestorativeColdSecondBreath)),
+        new HealingBlast("Electric", GameRefs.ElectricBlastFeature, GameRefs.ElectricBlastAbility, HealsWhom.UndeadOrConstruct, Guids.RestorativeElectricBase, Guids.RestorativeElectricAbility,
+            new FormGuids(Guids.RestorativeElectricLifeline, Guids.RestorativeElectricMendingWave, Guids.RestorativeElectricLingeringMend, Guids.RestorativeElectricPurgingFlow, Guids.RestorativeElectricSecondBreath)),
+        new HealingBlast("Ice", GameRefs.IceBlastFeature, GameRefs.IceBlastAbility, HealsWhom.Living, Guids.RestorativeIceBase, Guids.RestorativeIceAbility,
+            new FormGuids(Guids.RestorativeIceLifeline, Guids.RestorativeIceMendingWave, Guids.RestorativeIceLingeringMend, Guids.RestorativeIcePurgingFlow, Guids.RestorativeIceSecondBreath)),
+        new HealingBlast("Blizzard", GameRefs.BlizzardBlastFeature, GameRefs.BlizzardBlastAbility, HealsWhom.Living, Guids.RestorativeBlizzardBase, Guids.RestorativeBlizzardAbility,
+            new FormGuids(Guids.RestorativeBlizzardLifeline, Guids.RestorativeBlizzardMendingWave, Guids.RestorativeBlizzardLingeringMend, Guids.RestorativeBlizzardPurgingFlow, Guids.RestorativeBlizzardSecondBreath)),
+        new HealingBlast("Steam", GameRefs.SteamBlastFeature, GameRefs.SteamBlastAbility, HealsWhom.Living, Guids.RestorativeSteamBase, Guids.RestorativeSteamAbility,
+            new FormGuids(Guids.RestorativeSteamLifeline, Guids.RestorativeSteamMendingWave, Guids.RestorativeSteamLingeringMend, Guids.RestorativeSteamPurgingFlow, Guids.RestorativeSteamSecondBreath)),
+        new HealingBlast("Mud", GameRefs.MudBlastFeature, GameRefs.MudBlastAbility, HealsWhom.Living, Guids.RestorativeMudBase, Guids.RestorativeMudAbility,
+            new FormGuids(Guids.RestorativeMudLifeline, Guids.RestorativeMudMendingWave, Guids.RestorativeMudLingeringMend, Guids.RestorativeMudPurgingFlow, Guids.RestorativeMudSecondBreath)),
+        new HealingBlast("ChargedWater", GameRefs.ChargedWaterBlastFeature, GameRefs.ChargedWaterBlastAbility, HealsWhom.Both, Guids.RestorativeChargedWaterBase, Guids.RestorativeChargedWaterAbility,
+            new FormGuids(Guids.RestorativeChargedWaterLifeline, Guids.RestorativeChargedWaterMendingWave, Guids.RestorativeChargedWaterLingeringMend, Guids.RestorativeChargedWaterPurgingFlow, Guids.RestorativeChargedWaterSecondBreath)),
+        new HealingBlast("Thunderstorm", GameRefs.ThunderstormBlastFeature, GameRefs.ThunderstormBlastAbility, HealsWhom.UndeadOrConstruct, Guids.RestorativeThunderstormBase, Guids.RestorativeThunderstormAbility,
+            new FormGuids(Guids.RestorativeThunderstormLifeline, Guids.RestorativeThunderstormMendingWave, Guids.RestorativeThunderstormLingeringMend, Guids.RestorativeThunderstormPurgingFlow, Guids.RestorativeThunderstormSecondBreath)),
     };
 
     private static readonly List<string> bases = new();
@@ -88,7 +101,15 @@ internal static class HealingBlasts
             .SetEffectOnAlly(AbilityEffectOnUnit.Helpful)
             .SetEffectOnEnemy(AbilityEffectOnUnit.None)
             .SetNotOffensive(true)
-            .AddAbilityVariants(new() { blast.AbilityGuid })
+            .AddAbilityVariants(new()
+            {
+                blast.AbilityGuid,
+                blast.Forms.Lifeline,
+                blast.Forms.MendingWave,
+                blast.Forms.LingeringMend,
+                blast.Forms.PurgingFlow,
+                blast.Forms.SecondBreath,
+            })
             .AddAbilityKineticist(amount: 1, blastBurnCost: 0, infusionBurnCost: 0, wildTalentBurnCost: 0)
             .Configure();
         bases.Add(blast.BaseGuid);
@@ -96,6 +117,7 @@ internal static class HealingBlasts
         CreateVariant(blast, source, blast.AbilityGuid, $"Restorative{blast.Name}BlastAbility", nameKey,
             descriptionKey, infusionBurn: 0, AbilityRange.Close,
             new RestorativeHeal { DiceMultiplier = source.DiceMultiplier });
+        HealingFormInfusions.CreateVariants(blast, source);
     }
 
     /// <summary>
@@ -105,12 +127,17 @@ internal static class HealingBlasts
     internal static void CreateVariant(
         HealingBlast blast, SourceBlast source, string guid, string name, string nameKey, string descriptionKey,
         int infusionBurn, AbilityRange range, RestorativeHeal heal,
-        Action<ActionsBuilder> extraActions = null, Action<AbilityConfigurator> customize = null)
+        Action<ActionsBuilder> extraActions = null, Action<AbilityConfigurator> customize = null,
+        bool targetDead = false)
     {
-        var onEligible = ActionsBuilder.New().Add(heal);
+        var onEligible = ActionsBuilder.New();
+        if (heal != null)
+        {
+            onEligible.Add(heal);
+        }
         extraActions?.Invoke(onEligible);
         var actions = ActionsBuilder.New().Conditional(
-            ConditionsBuilder.New().Add(new RestorativeTarget { Mode = blast.Heals }),
+            ConditionsBuilder.New().Add(new RestorativeTarget { Mode = blast.Heals, TargetDead = targetDead }),
             ifTrue: onEligible);
 
         var configurator = AbilityConfigurator.New(name, guid)
