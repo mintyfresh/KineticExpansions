@@ -332,4 +332,8 @@ internal static class Guids
     public const string AcidBonusFeat1 = "e12249d403bf482ba100f8349de71405";
     public const string AcidBonusFeat2 = "c9d21dd656b341408de687933d511a6d";
     public const string AcidBonusFeat3 = "78aa80459ea34ae0975cfb410c167cc5";
+
+    // Noxious and poison
+    public const string NoxiousPoisonBuff = "43e0597181a14442b72fa7cd2ea267fb";
+    public const string TypeIdApplyNoxiousPoison = "fbb2927c5c5b4de4b5855610b000b90b";
 }

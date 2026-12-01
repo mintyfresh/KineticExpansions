@@ -710,5 +710,13 @@
   {
     "Key": "Acid.BonusFeat.Description",
     "enGB": "A character that selects this talent gains a bonus {g|Encyclopedia:Feat}feat{/g}. These feats must be taken from the following list: Improved Dirty Trick, Greater Dirty Trick, Improved Sunder, Greater Sunder, Toughness."
+  },
+  {
+    "Key": "Noxious.Poison.Name",
+    "enGB": "Noxious Poison"
+  },
+  {
+    "Key": "Noxious.Poison.Description",
+    "enGB": "Injury; {g|Encyclopedia:Saving_Throw}Save{/g}: Fortitude\nFrequency: 1/{g|Encyclopedia:Combat_Round}round{/g} for 3 rounds\nEffect: 1 {g|Encyclopedia:Constitution}Constitution{/g} {g|Encyclopedia:AbilityDamage}damage{/g}\nCure: 1 save"
   }
 ]
