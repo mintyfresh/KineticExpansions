@@ -36,7 +36,7 @@ internal static class AcidGatherPowerFx
         var copy = BlueprintCopier.Copy(water, name, guid);
         if (!string.IsNullOrEmpty(water.FxOnStart?.AssetId))
         {
-            copy.FxOnStart = new PrefabLink { AssetId = FxRecolor.Tinted(water.FxOnStart.AssetId, AcidVisuals.Green, water.FxOnStart.AssetId) };
+            copy.FxOnStart = new PrefabLink { AssetId = FxRecolor.Tinted(water.FxOnStart.AssetId, AcidVisuals.Green) };
         }
         BlueprintCopier.Finish(copy);
     }

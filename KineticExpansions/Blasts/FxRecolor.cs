@@ -1,104 +1,52 @@
-using System.Reflection;
 using BlueprintCore.Utils;
-using HarmonyLib;
+using BlueprintCore.Utils.Assets;
 using Kingmaker.Blueprints;
 using Kingmaker.ResourceLinks;
-using Kingmaker.View;
 using UnityEngine;
 
 namespace KineticExpansions.Blasts;
 
 /// <summary>
 /// Recoloured copies of the game's visual effects. <see cref="Tinted"/> hands out an asset id for a hue-shifted
-/// copy of a prefab; the copy is made the first time the game loads that id (through the resource loader patch
-/// below), so it doesn't matter when asset bundles become available. If a copy can't be made, the id loads the
-/// fallback asset instead, so the game never shows a missing effect.
+/// copy of a prefab, registered with BlueprintCore's dynamic prefab links: the game loads it through its
+/// normal bundle path (preloads included), and the copy is made and tinted the first time it loads. If the
+/// tint fails, the copy keeps the source's colours.
 /// </summary>
 internal static class FxRecolor
 {
-    private sealed record Recipe(string Source, float Hue, string Fallback);
-
-    private static readonly Dictionary<string, Recipe> Recipes = new();
+    private static readonly HashSet<string> Registered = new();
     private static GameObject holder;
 
     /// <summary>An asset id for a copy of <paramref name="sourceAssetId"/> with every colour moved to <paramref name="hue"/> (0 to 1).</summary>
-    public static string Tinted(string sourceAssetId, float hue, string fallbackAssetId)
+    public static string Tinted(string sourceAssetId, float hue)
     {
         string id = DerivedGuids.Of("Fx.Tint", $"{sourceAssetId}:{hue:0.###}");
-        Recipes[id] = new Recipe(sourceAssetId, hue, fallbackAssetId ?? sourceAssetId);
+        if (Registered.Add(id))
+        {
+            AssetTool.RegisterDynamicPrefabLink(id, sourceAssetId, copy => Prepare(copy, hue, sourceAssetId));
+        }
         return id;
     }
 
-    /// <summary>
-    /// A copy of a projectile blueprint, under <paramref name="newGuid"/>, whose view and hit effects are tinted
-    /// copies. Falls back per effect to <paramref name="fallbackProjectile"/>'s view if a copy fails.
-    /// </summary>
-    public static BlueprintProjectile TintedProjectile(string sourceProjectile, string newGuid, float hue, string fallbackProjectile)
+    /// <summary>A copy of a projectile blueprint, under <paramref name="newGuid"/>, whose view and cast effect are tinted copies.</summary>
+    public static BlueprintProjectile TintedProjectile(string sourceProjectile, string newGuid, float hue)
     {
         var source = BlueprintTool.Get<BlueprintProjectile>(sourceProjectile);
-        var fallback = BlueprintTool.Get<BlueprintProjectile>(fallbackProjectile);
         var copy = BlueprintCopier.Copy(source, $"{source.name}_Tinted", newGuid);
-        copy.View = new ProjectileLink { AssetId = Tinted(source.View?.AssetId, hue, fallback.View?.AssetId) };
+        copy.View = new ProjectileLink { AssetId = Tinted(source.View.AssetId, hue) };
         if (!string.IsNullOrEmpty(source.CastFx?.AssetId))
         {
-            copy.CastFx = new PrefabLink { AssetId = Tinted(source.CastFx.AssetId, hue, null) };
+            copy.CastFx = new PrefabLink { AssetId = Tinted(source.CastFx.AssetId, hue) };
         }
         BlueprintCopier.Finish(copy);
         return copy;
     }
 
-    [HarmonyPatch]
-    internal static class LoadResourcePatch
-    {
-        private static IEnumerable<MethodBase> TargetMethods()
-        {
-            var load = AccessTools.Method(typeof(ResourcesLibrary), nameof(ResourcesLibrary.LoadResource));
-            yield return load.MakeGenericMethod(typeof(GameObject));
-            yield return load.MakeGenericMethod(typeof(ProjectileView));
-        }
-
-        /// <summary>Loads a tinted copy in place of the game's loader for the ids <see cref="Tinted"/> handed out.</summary>
-        [HarmonyPrefix]
-        private static bool Prefix(string assetId, ResourcesLibrary.LoadedResource loaded, MethodBase __originalMethod)
-        {
-            if (assetId == null || !Recipes.TryGetValue(assetId, out var recipe))
-            {
-                return true;
-            }
-            var type = __originalMethod.GetGenericArguments()[0];
-            loaded.AssetId = assetId;
-            loaded.HandleCounter++;
-            try
-            {
-                var source = Load(__originalMethod, recipe.Source);
-                var gameObject = (source as Component)?.gameObject ?? source as GameObject;
-                if (gameObject == null)
-                {
-                    throw new InvalidOperationException($"source {recipe.Source} didn't load");
-                }
-                var copy = Copy(gameObject, recipe.Hue);
-                loaded.Resource = type == typeof(GameObject) ? copy : copy.GetComponent(type);
-            }
-            catch (Exception e)
-            {
-                Main.Log.Warning($"FxRecolor: using {recipe.Fallback} for {assetId}: {e.Message}");
-                loaded.Resource = Load(__originalMethod, recipe.Fallback);
-            }
-            return false;
-        }
-
-        private static UnityEngine.Object Load(MethodBase loader, string assetId)
-        {
-            var result = new ResourcesLibrary.LoadedResource();
-            loader.Invoke(null, new object[] { assetId, result });
-            return result.Resource;
-        }
-    }
-
     /// <summary>
-    /// A copy of the prefab kept under an inactive holder, so it stays out of the scene but instantiates active.
+    /// Keeps the copy out of the scene (under an inactive holder, so instances of it still spawn active) and
+    /// tints it.
     /// </summary>
-    private static GameObject Copy(GameObject source, float hue)
+    private static void Prepare(GameObject copy, float hue, string source)
     {
         if (holder == null)
         {
@@ -106,10 +54,15 @@ internal static class FxRecolor
             holder.SetActive(false);
             UnityEngine.Object.DontDestroyOnLoad(holder);
         }
-        var copy = UnityEngine.Object.Instantiate(source, holder.transform);
-        copy.name = source.name + "_Tinted";
-        Tint(copy, hue);
-        return copy;
+        copy.transform.SetParent(holder.transform, false);
+        try
+        {
+            Tint(copy, hue);
+        }
+        catch (Exception e)
+        {
+            Main.Log.Warning($"FxRecolor: {source} keeps its own colours: {e.Message}");
+        }
     }
 
     private static readonly string[] ColorProperties = { "_Color", "_TintColor", "_MainColor", "_BaseColor", "_EmissionColor", "_RimColor", "_ColorAlpha" };

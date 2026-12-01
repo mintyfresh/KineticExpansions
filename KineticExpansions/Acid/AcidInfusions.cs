@@ -132,7 +132,8 @@ internal static class AcidInfusions
     {
         var area = BlueprintCopier.Copy(BlueprintTool.Get<BlueprintAbilityAreaEffect>(DeadlyEarthArea), $"{spec.Key}_AcidPoolArea",
             DerivedGuids.Of("Acid.PoolArea", spec.Key),
-            c => c is not ContextRankConfig && c is not ContextCalculateSharedValue && c is not AbilityAreaEffectRunAction);
+            // Deadly Earth's area also makes difficult terrain (AbilityAreaEffectBuff); an acid pool doesn't.
+            c => c is not ContextRankConfig && c is not ContextCalculateSharedValue && c is not AbilityAreaEffectRunAction && c is not AbilityAreaEffectBuff);
         area.Size = 10.Feet();
         area.Fx = new PrefabLink { AssetId = AcidPitFx };
         var ranks = plain.GetComponents<ContextRankConfig>().Select(r => ElementCloner.Clone(r)).ToList();
@@ -160,6 +161,8 @@ internal static class AcidInfusions
                 Round = new Kingmaker.ElementsSystem.ActionList { Actions = damage },
             })
             .ToArray());
+        // A pool replaces only the caster's previous pool, not their Deadly Earth.
+        BlueprintCopier.Repoint(area, new Dictionary<string, string> { [DeadlyEarthInfusion] = Guids.AcidPoolFeature }, new Dictionary<string, string>());
         BlueprintCopier.Finish(area);
 
         var ability = BlueprintCopier.Copy(BlueprintTool.Get<BlueprintAbility>(DeadlyEarthAbility), $"{spec.Key}_AcidPool",
@@ -169,19 +172,21 @@ internal static class AcidInfusions
             [DeadlyEarthArea] = area.AssetGuid.ToString(),
             [DeadlyEarthInfusion] = Guids.AcidPoolFeature,
             [EarthBlastBase] = @base.AssetGuid.ToString(),
-        }, new Dictionary<string, string>());
+        }, AcidVisuals.Assets);
         ability.m_Parent = @base.ToReference<BlueprintAbilityReference>();
         var kineticist = ability.GetComponent<AbilityKineticist>();
         var plainKineticist = plain.GetComponent<AbilityKineticist>();
         kineticist.InfusionBurnCost = 2;
         kineticist.BlastBurnCost = plainKineticist?.BlastBurnCost ?? 0;
-        kineticist.CachedDamageInfo = plainKineticist?.CachedDamageInfo.ToList() ?? new();
+        // Half the blast's dice, as the pool deals.
+        kineticist.CachedDamageInfo = (plainKineticist?.CachedDamageInfo ?? new()).Select(info => { info.Half = true; return info; }).ToList();
         if (ability.GetComponent<AbilityAoERadius>() is { } radius)
         {
             radius.m_Radius = 10.Feet();
         }
         ability.SetComponents(ability.ComponentsArray
             .Append(ContextRankConfigs.ClassLevel(new[] { GameRefs.KineticistClass }, min: 1).WithDivStepProgression(3))
+            .Append(new Kingmaker.Blueprints.Classes.Spells.SpellDescriptorComponent { Descriptor = Kingmaker.Blueprints.Classes.Spells.SpellDescriptor.Acid })
             .ToArray());
         ability.m_DisplayName = LocalizationTool.GetString("AcidPool.Name");
         ability.m_Description = LocalizationTool.GetString("AcidPool.Description");

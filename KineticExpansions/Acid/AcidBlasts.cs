@@ -11,12 +11,20 @@ internal static class AcidBlasts
 
     private const string AcidSplashIcon = "0c852a2405dd9f14a8bbcfaf245ff823";
 
-    /// <summary>Builds one blast and records it; a failure is logged and skips only this blast.</summary>
-    public static BuiltBlast Build(AcidBlastKey key, Func<BlastSpec> spec)
+    /// <summary>
+    /// Builds one blast, adds it to the game's lists, and grants it to a kineticist with both of
+    /// <paramref name="grantedBy"/>'s facts (composites). A failure anywhere is logged and skips only this blast.
+    /// </summary>
+    public static BuiltBlast Build(AcidBlastKey key, Func<BlastSpec> spec, params (string A, string B)[] grantedBy)
     {
         try
         {
             var built = BlastCloner.Build(spec());
+            foreach (var (a, b) in grantedBy)
+            {
+                AcidComposites.AddCompositeConditional(built.Feature.AssetGuid.ToString(), a, b);
+            }
+            Blasts.BlastIntegration.Register(built);
             Built[key] = built;
             return built;
         }

@@ -34,8 +34,8 @@ internal static class AcidComposites
     {
         AcidVisuals.MapProjectile("e72b90d2ddaae204297120233a74b236", Guids.AcidProjectile); // Kinetic_BlueFlame00_Projectile
         AcidVisuals.MapProjectile("798cd7f47c65e794bba6d7f696b6ef87", Guids.AcidLineProjectile); // Kinetic_BlueFlameLine00
-        AcidVisuals.Assets["0d7292baf0315aa468c04307a64ad006"] = AcidVisuals.Assets["098a29fefbbc4564281afa5a6887cd2c"]; // Wall
-        AcidVisuals.Assets["fafefd27475150f499b5c7275a851f2f"] = AcidVisuals.Assets["98080b9ed84b7d845bc9549e99652048"]; // blade
+        AcidVisuals.Assets["0d7292baf0315aa468c04307a64ad006"] = AcidVisuals.Wall; // Wall
+        AcidVisuals.Assets["fafefd27475150f499b5c7275a851f2f"] = AcidVisuals.Blade; // blade
     }
 
     /// <summary>Caustic Blast and Searing Acid, both built from Blue Flame.</summary>
@@ -57,10 +57,7 @@ internal static class AcidComposites
             Projectiles: AcidVisuals.Projectiles,
             Assets: AcidVisuals.Assets,
             IconSource: AcidSplashIcon) { Rider = Dissolution.Rider });
-        if (caustic != null)
-        {
-            DropPureFlame(caustic);
-        }
+        DropPureFlame(caustic);
 
         var searing = AcidBlasts.Build(AcidBlastKey.SearingAcid, () => new BlastSpec(
             Key: "SearingAcid",
@@ -74,12 +71,8 @@ internal static class AcidComposites
             Descriptor: SpellDescriptor.Fire | SpellDescriptor.Acid,
             Projectiles: AcidVisuals.Projectiles,
             Assets: AcidVisuals.Assets,
-            IconSource: AcidSplashIcon));
-        if (searing != null)
-        {
-            DropPureFlame(searing);
-            AddCompositeConditional(Guids.SearingAcidBlastFeature, FireBlastProgression, Guids.AcidBlastProgression);
-        }
+            IconSource: AcidSplashIcon), (FireBlastProgression, Guids.AcidBlastProgression));
+        DropPureFlame(searing);
     }
 
     // Physical composite templates and their progressions.
@@ -103,33 +96,27 @@ internal static class AcidComposites
         AcidVisuals.MapProjectile("7c469bab1991217479dcfd9d110e48b2", Guids.AcidConeProjectile);
         foreach (var wall in new[] { "8685f62931b2d8941bf2bfbd0dcf948c", "65aff92dafa2d7348b3df7f02c2e4bd1", "18b2fffb9234ff948b264e5482044824" })
         {
-            AcidVisuals.Assets[wall] = AcidVisuals.Assets["098a29fefbbc4564281afa5a6887cd2c"];
+            AcidVisuals.Assets[wall] = AcidVisuals.Wall;
         }
         foreach (var blade in new[] { "2491c436c44e98744b220e2a352454bc", "f04f564365ca488428a7e87ca21230b4", "6abb9f012f5eb8845855eeaf0cd651a9" })
         {
-            AcidVisuals.Assets[blade] = AcidVisuals.Assets["98080b9ed84b7d845bc9549e99652048"];
+            AcidVisuals.Assets[blade] = AcidVisuals.Blade;
         }
         AcidVisuals.TintInPlace("fc81af45e81426e4f9772ef5b4a53bb0"); // Deadly Earth (Magma)
         AcidVisuals.TintInPlace("da2fe32ed4e64c948965127b89524ddc"); // Cloud (Blizzard)
 
-        if (AcidBlasts.Build(AcidBlastKey.Sludge, () => Physical("Sludge", AcidBlastKey.Sludge,
+        AcidBlasts.Build(AcidBlastKey.Sludge, () => Physical("Sludge", AcidBlastKey.Sludge,
                 "8c25f52fce5113a4491229fd1265fc3c", MagmaFeature, Guids.SludgeBlastBase, Guids.SludgeBlastFeature, Guids.SludgeKineticBladeFeature,
-                DamageEnergyType.Fire) with { Rider = SludgeRider }) != null)
-        {
-            AddCompositeConditional(Guids.SludgeBlastFeature, EarthBlastProgression, Guids.AcidBlastProgression);
-        }
-        if (AcidBlasts.Build(AcidBlastKey.CorrosiveTide, () => Physical("CorrosiveTide", AcidBlastKey.CorrosiveTide,
+                DamageEnergyType.Fire) with { Rider = SludgeRider },
+            (EarthBlastProgression, Guids.AcidBlastProgression));
+        AcidBlasts.Build(AcidBlastKey.CorrosiveTide, () => Physical("CorrosiveTide", AcidBlastKey.CorrosiveTide,
                 "4e2e066dd4dc8de4d8281ed5b3f4acb6", "9b7bf2754e2012e4dac135fd6c782fac", Guids.CorrosiveTideBlastBase, Guids.CorrosiveTideBlastFeature, Guids.CorrosiveTideKineticBladeFeature,
-                DamageEnergyType.Electricity) with { Rider = CorrosiveTideRider }) != null)
-        {
-            AddCompositeConditional(Guids.CorrosiveTideBlastFeature, WaterBlastProgression, Guids.AcidBlastProgression);
-        }
-        if (AcidBlasts.Build(AcidBlastKey.AcidStorm, () => Physical("AcidStorm", AcidBlastKey.AcidStorm,
+                DamageEnergyType.Electricity) with { Rider = CorrosiveTideRider },
+            (WaterBlastProgression, Guids.AcidBlastProgression));
+        AcidBlasts.Build(AcidBlastKey.AcidStorm, () => Physical("AcidStorm", AcidBlastKey.AcidStorm,
                 "16617b8c20688e4438a803effeeee8a6", "52292a32bb5d0ab45a86621bac2c4c9a", Guids.AcidStormBlastBase, Guids.AcidStormBlastFeature, Guids.AcidStormKineticBladeFeature,
-                DamageEnergyType.Cold)) != null)
-        {
-            AddCompositeConditional(Guids.AcidStormBlastFeature, AirBlastProgression, Guids.AcidBlastProgression);
-        }
+                DamageEnergyType.Cold),
+            (AirBlastProgression, Guids.AcidBlastProgression));
     }
 
     /// <summary>A physical composite whose energy half (<paramref name="energy"/>) becomes acid.</summary>
@@ -166,7 +153,7 @@ internal static class AcidComposites
     /// </summary>
     private static void DropPureFlame(BuiltBlast blast)
     {
-        if (!blast.Variants.TryGetValue(InfusionKey.Wall, out var wall))
+        if (blast == null || !blast.Variants.TryGetValue(InfusionKey.Wall, out var wall))
         {
             return;
         }
@@ -231,8 +218,12 @@ internal static class AcidComposites
             Acid.SetText(element, "Acid.Focus.Name", "Acid.Focus.Description");
             BlueprintCopier.Finish(element);
         }
+    }
+
+    /// <summary>Makes acid selectable at 7th and 15th level. Run last, once everything acid needs exists.</summary>
+    public static void AddToElementSelections()
+    {
         FeatureSelectionConfigurator.For(SecondaryElementSelection).AddToAllFeatures(Guids.AcidSecondaryElement).Configure();
         FeatureSelectionConfigurator.For(ThirdElementSelection).AddToAllFeatures(Guids.AcidThirdElement).Configure();
-        Acid.AddToUiGroup(Guids.AcidSecondaryElement, Guids.AcidThirdElement);
     }
 }

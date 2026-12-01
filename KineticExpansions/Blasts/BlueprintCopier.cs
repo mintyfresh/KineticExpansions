@@ -32,10 +32,27 @@ internal static class BlueprintCopier
         {
             foreach (var field in type.GetFields(Instance | BindingFlags.DeclaredOnly))
             {
-                if (IsCopied(field))
+                if (!IsCopied(field))
                 {
-                    field.SetValue(copy, field.GetValue(source));
+                    continue;
                 }
+                var value = field.GetValue(source);
+                if (field.Name == "IsPrerequisiteFor")
+                {
+                    // What the source is a prerequisite for (fire's talents, say) isn't true of the copy.
+                    value = Activator.CreateInstance(field.FieldType);
+                }
+                else if (value is System.Collections.IList list && !field.FieldType.IsArray)
+                {
+                    // A list is never shared with the source, so changing the copy's can't change the game's.
+                    var own = (System.Collections.IList)Activator.CreateInstance(field.FieldType);
+                    foreach (var item in list)
+                    {
+                        own.Add(item);
+                    }
+                    value = own;
+                }
+                field.SetValue(copy, value);
             }
         }
         copy.name = name;
@@ -59,6 +76,7 @@ internal static class BlueprintCopier
         !field.IsNotSerialized
         && field.Name is not ("name" or "AssetGuid" or "Components" or "m_AllElements")
         && !field.Name.StartsWith("m_Cached", StringComparison.Ordinal)
+        && !field.Name.EndsWith("Cache", StringComparison.Ordinal)
         && !(field.FieldType.IsGenericType && field.FieldType.GetGenericTypeDefinition() == typeof(Cacheable<>));
 
     /// <summary>

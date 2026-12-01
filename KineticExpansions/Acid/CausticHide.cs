@@ -72,15 +72,11 @@ internal static class CausticHide
                     ContextDice.Value(DiceType.D6, ContextValues.Rank(AbilityRankType.DamageDice)), ignoreCritical: true)
                 .Build();
         }
-        // Rank = 1 + burn invested, so 5 × rank is the resistance; the resource's 7 caps it at 40.
-        var resistanceRank = ContextRankConfigs.FeatureRank(Guids.CausticHideEffect, type: AbilityRankType.StatBonus)
-            .WithMultiplyByModifierProgression(5);
-        effect.SetComponents(effect.ComponentsArray.Concat(new BlueprintComponent[]
-        {
-            resistanceRank,
-            new AddDamageResistanceEnergy { Type = DamageEnergyType.Acid, Value = ContextValues.Rank(AbilityRankType.StatBonus) },
-            new RecalculateOnFactsChange { m_CheckedFacts = new[] { effect.ToReference<BlueprintUnitFactReference>() } },
-        }).ToArray());
+        // The game multiplies an energy resistance's value by its fact's rank (AddDamageResistanceEnergy.
+        // CalculateValue), and the rank is 1 + burn invested: a value of 5 gives 5 + 5 per burn, at most 40.
+        effect.SetComponents(effect.ComponentsArray
+            .Append(new AddDamageResistanceEnergy { Type = DamageEnergyType.Acid, Value = AcidMath.CausticHideResistance(0) })
+            .ToArray());
 
         foreach (var copy in copies)
         {

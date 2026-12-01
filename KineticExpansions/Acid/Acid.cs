@@ -28,22 +28,29 @@ internal static class Acid
     {
         AcidVisuals.Configure();
         AcidInfusions.RegisterVariants();
+        // Before any blast: registering a blast appends it to Corroding's and Acid Pool's lists.
+        CausticHide.Configure();
+        AcidInfusions.Configure();
         if (AcidBlasts.Build(AcidBlastKey.Acid, AcidBlasts.AcidBlast) == null)
         {
             throw new InvalidOperationException("Acid Blast failed to build, so the acid element is skipped");
         }
-        CausticHide.Configure();
-        AcidInfusions.Configure();
-        ConfigureElement();
+        // Each composite is built, wired and registered in its own error catcher (AcidBlasts.Build).
         AcidComposites.ConfigureEnergy();
         AcidComposites.ConfigurePhysical();
+        ConfigureElement();
         AcidComposites.ConfigureExpandedElement();
-        foreach (var blast in AcidBlasts.Built.Values)
-        {
-            BlastIntegration.Register(blast);
-        }
         BlastIntegration.RegisterFocus(FocusMap(AcidGatherPowerFx.Configure()), FocusLists);
+
+        // Last, once everything above succeeded: acid becomes selectable.
+        FeatureSelectionConfigurator.For(ElementalFocusSelection).AddToAllFeatures(Guids.AcidFocus).Configure();
+        FeatureSelectionConfigurator.For(KnightFocusSelection).AddToAllFeatures(Guids.AcidKnightFocus).Configure();
+        AcidComposites.AddToElementSelections();
+        FeatureSelectionConfigurator.For(ExpandedDefense).AddToAllFeatures(Guids.CausticHide).Configure();
+        AddToUiGroup(Guids.AcidFocus, Guids.AcidKnightFocus, Guids.AcidSecondaryElement, Guids.AcidThirdElement);
     }
+
+    private const string ExpandedDefense = "d741f298dfae8fc40b4615aaf83b6548";
 
     // Blueprints keyed off the element focus: Gather Power I to III, Skilled Kineticist, Elemental Engine 7 and 13.
     private static readonly string[] FocusLists =
@@ -82,34 +89,21 @@ internal static class Acid
         var voidBlasts = new[] { gravityBlast, negativeBlast }.Where(Has).ToList();
         if (voidBlasts.Count > 0)
         {
-            var decay = AcidBlasts.Build(AcidBlastKey.Decay, () => AcidComposites.Physical("Decay", AcidBlastKey.Decay,
+            // Either void blast with acid grants it; the copied conditional won't grant it twice.
+            AcidBlasts.Build(AcidBlastKey.Decay, () => AcidComposites.Physical("Decay", AcidBlastKey.Decay,
                 magmaBase, magmaFeature, Guids.DecayBlastBase, Guids.DecayBlastFeature, Guids.DecayKineticBladeFeature,
                 Kingmaker.Enums.Damage.DamageEnergyType.Fire) with
             {
                 // Half acid, half negative energy: Magma's fire half becomes acid, its bludgeoning half negative.
                 Damage = DamageRewrite.Energy(Kingmaker.Enums.Damage.DamageEnergyType.Fire, Kingmaker.Enums.Damage.DamageEnergyType.Acid)
                     .Then(DamageRewrite.PhysicalToEnergy(Kingmaker.Enums.Damage.DamageEnergyType.NegativeEnergy)),
-            });
-            if (decay != null)
-            {
-                // Either void blast with acid grants it; the copied conditional won't grant it twice.
-                foreach (var blast in voidBlasts)
-                {
-                    AcidComposites.AddCompositeConditional(Guids.DecayBlastFeature, Guids.AcidBlastProgression, blast);
-                }
-                BlastIntegration.Register(decay);
-            }
+            }, voidBlasts.Select(blast => (Guids.AcidBlastProgression, blast)).ToArray());
         }
         if (Has(woodBlast))
         {
-            var rot = AcidBlasts.Build(AcidBlastKey.Rot, () => AcidComposites.Physical("Rot", AcidBlastKey.Rot,
+            AcidBlasts.Build(AcidBlastKey.Rot, () => AcidComposites.Physical("Rot", AcidBlastKey.Rot,
                 magmaBase, magmaFeature, Guids.RotBlastBase, Guids.RotBlastFeature, Guids.RotKineticBladeFeature,
-                Kingmaker.Enums.Damage.DamageEnergyType.Fire));
-            if (rot != null)
-            {
-                AcidComposites.AddCompositeConditional(Guids.RotBlastFeature, Guids.AcidBlastProgression, woodBlast);
-                BlastIntegration.Register(rot);
-            }
+                Kingmaker.Enums.Damage.DamageEnergyType.Fire), (Guids.AcidBlastProgression, woodBlast));
         }
         Main.Log.Log($"Acid: KEE composites {(voidBlasts.Count > 0 || Has(woodBlast) ? "built" : "skipped (KEE not found)")}");
     }
@@ -144,9 +138,6 @@ internal static class Acid
             BlueprintCopier.Finish(focus);
         }
 
-        FeatureSelectionConfigurator.For(ElementalFocusSelection).AddToAllFeatures(Guids.AcidFocus).Configure();
-        FeatureSelectionConfigurator.For(KnightFocusSelection).AddToAllFeatures(Guids.AcidKnightFocus).Configure();
-        AddToUiGroup(Guids.AcidFocus, Guids.AcidKnightFocus);
     }
 
     /// <summary>Lists acid's element choices beside the other elements' in the class's level-up screen.</summary>
