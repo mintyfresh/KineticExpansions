@@ -557,7 +557,7 @@
   },
   {
     "Key": "Acid.Focus.Description",
-    "enGB": "Kineticists who focus on the element of acid wield caustic elemental power that eats through armor and flesh alike."
+    "enGB": "Kineticists who focus on the element of acid are called oxykineticists. Oxykineticists wield caustic elemental power that eats through armor and flesh alike."
   },
   {
     "Key": "Acid.ClassSkills.Description",
@@ -702,5 +702,13 @@
   {
     "Key": "Rot.Blade.Name",
     "enGB": "Rot Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Acid.BonusFeat.Name",
+    "enGB": "Kineticist Bonus Feat — Acid"
+  },
+  {
+    "Key": "Acid.BonusFeat.Description",
+    "enGB": "A character that selects this talent gains a bonus {g|Encyclopedia:Feat}feat{/g}. These feats must be taken from the following list: Improved Dirty Trick, Greater Dirty Trick, Improved Sunder, Greater Sunder, Toughness."
   }
 ]

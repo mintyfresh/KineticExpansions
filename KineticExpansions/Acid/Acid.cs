@@ -40,6 +40,7 @@ internal static class Acid
         AcidComposites.ConfigurePhysical();
         ConfigureElement();
         AcidComposites.ConfigureExpandedElement();
+        AcidBonusFeats.Configure();
         BlastIntegration.RegisterFocus(FocusMap(AcidGatherPowerFx.Configure()), FocusLists);
 
         // Last, once everything above succeeded: acid becomes selectable.
@@ -47,6 +48,7 @@ internal static class Acid
         FeatureSelectionConfigurator.For(KnightFocusSelection).AddToAllFeatures(Guids.AcidKnightFocus).Configure();
         AcidComposites.AddToElementSelections();
         FeatureSelectionConfigurator.For(ExpandedDefense).AddToAllFeatures(Guids.CausticHide).Configure();
+        AcidBonusFeats.AddToSelections();
         AddToUiGroup(Guids.AcidFocus, Guids.AcidKnightFocus, Guids.AcidSecondaryElement, Guids.AcidThirdElement);
     }
 

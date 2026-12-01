@@ -328,4 +328,8 @@ internal static class Guids
     public const string RestorativeRotSecondBreath = "640fd6adbd7e498e90db5e58d42ab911";
     public const string AcidGatherPowerBuff = "8d6f00139bcc4b899177519210fcdf53";
     public const string AcidGatherPowerBuffEmpowered = "d65733d2548e4118b12d510249f61a0e";
+    public const string AcidBonusFeat = "7cdde0643c8b49dfab148ddbed2a6cf0";
+    public const string AcidBonusFeat1 = "e12249d403bf482ba100f8349de71405";
+    public const string AcidBonusFeat2 = "c9d21dd656b341408de687933d511a6d";
+    public const string AcidBonusFeat3 = "78aa80459ea34ae0975cfb410c167cc5";
 }

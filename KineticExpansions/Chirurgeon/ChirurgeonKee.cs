@@ -51,7 +51,7 @@ internal static class ChirurgeonKee
     /// <summary>Rot (acid + wood), built by the acid element's late step when KEE is present: heals the living.</summary>
     private static IEnumerable<HealingBlast> AcidRot()
     {
-        if (Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.Rot, out var rot))
+        if (Main.AcidReady && Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.Rot, out var rot))
         {
             yield return new HealingBlast("Rot", Guids.RotBlastFeature, rot.Plain.AssetGuid.ToString(), HealsWhom.Living,
                 Guids.RestorativeRotBase, Guids.RestorativeRotAbility,

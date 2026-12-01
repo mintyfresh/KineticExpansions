@@ -77,7 +77,8 @@ internal static class HealingBlasts
     /// </summary>
     private static IEnumerable<HealingBlast> AcidHealing()
     {
-        if (Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.CorrosiveTide, out var tide))
+        // Only once the element finished setting up: otherwise no character can have Corrosive Tide.
+        if (Main.AcidReady && Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.CorrosiveTide, out var tide))
         {
             yield return new HealingBlast("CorrosiveTide", Guids.CorrosiveTideBlastFeature, tide.Plain.AssetGuid.ToString(), HealsWhom.Living,
                 Guids.RestorativeCorrosiveTideBase, Guids.RestorativeCorrosiveTideAbility,
