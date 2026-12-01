@@ -191,4 +191,9 @@ internal static class Guids
     public const string ConduitBurnBuff = "5ec5b891b9194e7c9734bcb8bf6bc7a2";
     public const string ConduitMindOverMatter = "f717bc6727644611a34e1d1623511717";
     public const string ConduitColourSelection = "1ed491f689274a9786b3e65bdc27beed";
+    public const string ConduitFrightfulPresenceArea = "f018d76ab54d4212ad981fc5bf59c2e8";
+    public const string ConduitFrightfulPresenceBuff = "adc50812a5984e9395dabe8f79479583";
+    public const string ConduitFrightfulPresenceCooldown = "78c6104da1ab45f48ac0baadd56d27bf";
+    public const string TypeIdConduitTierController = "eb9f3a21a63d40d29fbaa4c55013aaa3";
+    public const string TypeIdBurnScaledStatBonus = "ab03a4382b214499a9eb559879d3dd28";
 }

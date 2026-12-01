@@ -30,6 +30,10 @@ internal static class Icons
     public const string BurnSource = "806cd859b9b942978a842b619503a2b8"; // KineticistBurn
     public const string MindOverMatterSource = "b315c56f75f679b4a9b600fbfaf36bda"; // MentalProwessAbility (Overwhelming Soul)
     public const string DraconicBloodlineSource = "3c2bd17e635d4afe936cd0dbbff233c8"; // BloodlineDraconicBaseFeature
+    public const string ScalesSource = "67979ecc80c4fed40954d62e3844583e"; // BloodlineDraconicRedResistancesAbilityLevel1
+    public const string WyrmfireSource = "a8baee8eb681d53438cc17bd1d125890"; // BloodlineDraconicRedArcana
+    public const string AscendanceSource = "a18ab74c10933e84daf76afdaabc28dd"; // Power of Wyrms (red)
+    public const string FrightfulPresenceSource = "f5f005850225dc94787a45447827db7e"; // FormOfTheDragonIIIFrightfulPresenceBuff
 
     /// <summary>
     /// The icon of a game unit fact (ability, buff, feature). A missing source only costs the icon, never

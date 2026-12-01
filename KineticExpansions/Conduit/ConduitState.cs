@@ -1,0 +1,52 @@
+using BlueprintCore.Utils;
+using Kingmaker.Blueprints.Classes;
+using Kingmaker.EntitySystem.Entities;
+using Kingmaker.UnitLogic;
+using Kingmaker.UnitLogic.Class.Kineticist;
+
+namespace KineticExpansions.Conduit;
+
+/// <summary>
+/// A unit's live Conduit state, always derived from its facts and current burn rather than stored, so
+/// saves hold nothing extra. Max burn is a resource snapshot the game only refreshes on rest, so it is
+/// already frozen through Ascendance, and Overburn's temporary Charisma never raises it.
+/// </summary>
+internal static class ConduitState
+{
+    private static BlueprintCharacterClass kineticist;
+
+    /// <summary>The bloodline of the unit's chosen colour, or null if it isn't a Conduit.</summary>
+    public static DiscoveredBloodline Bloodline(UnitEntityData unit)
+    {
+        if (unit == null)
+        {
+            return null;
+        }
+        foreach (var entry in ConduitBloodlines.ByColourFeature)
+        {
+            if (BlueprintTool.TryGet<BlueprintFeature>(entry.Key, out var colour) && unit.Descriptor.HasFact(colour))
+            {
+                return entry.Value;
+            }
+        }
+        return null;
+    }
+
+    public static int KineticistLevel(UnitEntityData unit)
+    {
+        kineticist ??= BlueprintTool.Get<BlueprintCharacterClass>(GameRefs.KineticistClass);
+        return unit.Descriptor.Progression.GetClassLevel(kineticist);
+    }
+
+    public static int Burn(UnitEntityData unit) => unit?.Get<UnitPartKineticist>()?.AcceptedBurn ?? 0;
+
+    public static int MaxBurn(UnitEntityData unit) => unit?.Get<UnitPartKineticist>()?.MaxBurn ?? 0;
+
+    /// <summary>Burn above maximum (Overburn); 0 when not over.</summary>
+    public static int Over(UnitEntityData unit) => Math.Max(0, Burn(unit) - MaxBurn(unit));
+
+    public static ConduitTier Tiers(UnitEntityData unit) =>
+        Bloodline(unit) == null ? ConduitTier.None : ConduitMath.ActiveTiers(Burn(unit), MaxBurn(unit), KineticistLevel(unit));
+
+    public static bool IsAscendant(UnitEntityData unit) => Tiers(unit).HasFlag(ConduitTier.Ascendance);
+}

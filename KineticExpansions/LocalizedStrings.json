@@ -310,5 +310,41 @@
   {
     "Key": "Conduit.Colour.Description",
     "enGB": "At 1st level, a draconic conduit chooses the kind of dragon whose blood she carries. The dragon must breathe the same energy as her primary element's energy blast. This energy type determines her resistances and the energy of her bloodline powers, spells, and infusions."
+  },
+  {
+    "Key": "Conduit.Scales.Name",
+    "enGB": "Draconic Scales"
+  },
+  {
+    "Key": "Conduit.Scales.Description",
+    "enGB": "While her burn is at least one third of her maximum burn, a draconic conduit gains a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} equal to half her burn and resistance 10 to her bloodline's energy type, but takes a {g|Encyclopedia:Penalty}penalty{/g} on Persuasion {g|Encyclopedia:Check}checks{/g} equal to her burn. While this tier is active, her bloodline spells gain +1 to {g|Encyclopedia:Caster_Level}caster level{/g} and +1 to their {g|Encyclopedia:DC}DCs{/g}."
+  },
+  {
+    "Key": "Conduit.Wyrmfire.Name",
+    "enGB": "Wyrmfire"
+  },
+  {
+    "Key": "Conduit.Wyrmfire.Description",
+    "enGB": "At 7th level, while her burn is at least two thirds of her maximum burn, a draconic conduit's kinetic blasts and spells of her bloodline's energy type deal +1 {g|Encyclopedia:Damage}damage{/g} per {g|Encyclopedia:Dice}die{/g}, but she takes a {g|Encyclopedia:Penalty}penalty{/g} on Fortitude {g|Encyclopedia:Saving_Throw}saving throws{/g} equal to her burn. While this tier is active, her bloodline spells gain +1 to {g|Encyclopedia:Caster_Level}caster level{/g} and +1 to their {g|Encyclopedia:DC}DCs{/g}."
+  },
+  {
+    "Key": "Conduit.Ascendance.Name",
+    "enGB": "Draconic Ascendance"
+  },
+  {
+    "Key": "Conduit.Ascendance.Description",
+    "enGB": "At 13th level, while her burn is at her maximum, a draconic conduit grows dragon wings and radiates frightful presence. She is immune to her bloodline's energy type, sleep, paralysis, and fear, and her kinetic blasts of that energy type deal an additional {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} per 4 kineticist levels. She can accept burn beyond her maximum. Each point of burn above her maximum grants her a +1 {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Charisma}Charisma{/g} and a –1 {g|Encyclopedia:Penalty}penalty{/g} to {g|Encyclopedia:Constitution}Constitution{/g} (or {g|Encyclopedia:Wisdom}Wisdom{/g} if she is undead), which can't reduce that score below 1. Burn above her maximum is removed when combat ends.\nAt the start of each of her turns in combat, she takes {g|Encyclopedia:Dice}1d6{/g} points of damage of her bloodline's energy type per 4 kineticist levels, plus 1d6 per point of burn above her maximum. This damage ignores her own resistance and immunity.\nWhile this tier is active, her bloodline spells gain a further +2 to {g|Encyclopedia:Caster_Level}caster level{/g}."
+  },
+  {
+    "Key": "Conduit.FrightfulPresence.Name",
+    "enGB": "Frightful Presence"
+  },
+  {
+    "Key": "Conduit.FrightfulPresence.Description",
+    "enGB": "Enemies within 30 feet of the draconic conduit must succeed at a Will {g|Encyclopedia:Saving_Throw}saving throw{/g} or become {g|ConditionShaken}shaken{/g} for 5d6 {g|Encyclopedia:Combat_Round}rounds{/g}. A creature that succeeds is immune to this frightful presence for 24 hours."
+  },
+  {
+    "Key": "Conduit.FrightfulPresenceCooldown.Description",
+    "enGB": "This creature is immune to the draconic conduit's frightful presence."
   }
 ]

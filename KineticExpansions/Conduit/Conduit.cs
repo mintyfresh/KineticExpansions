@@ -10,6 +10,7 @@ internal static class Conduit
     {
         ConduitBurn.Configure();
         ConduitBloodlines.ConfigureSelection();
+        ConduitTiers.ConfigureFrightfulPresence();
         ConfigureArchetype();
     }
 
@@ -21,6 +22,7 @@ internal static class Conduit
     {
         DraconicCatalog.Discover();
         ConduitBloodlines.ConfigureLate();
+        ConduitTiers.ConfigureLate(ConduitBloodlines.ByColourFeature.Values);
     }
 
     internal static void ConfigureArchetype()

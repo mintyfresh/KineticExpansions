@@ -1,0 +1,56 @@
+using BlueprintCore.Utils;
+using Kingmaker.Blueprints.JsonSystem;
+using Kingmaker.UnitLogic;
+using Kingmaker.UnitLogic.Abilities;
+using Kingmaker.UnitLogic.Buffs.Blueprints;
+using Kingmaker.UnitLogic.Class.Kineticist;
+
+namespace KineticExpansions.Conduit;
+
+/// <summary>
+/// Keeps the Conduit's tier buffs in step with burn: each tier's buff is present exactly while that tier
+/// is active, so a tier's benefits and costs start and end together. Recomputed on every burn change and
+/// whenever the fact activates or loads (save load, level-up, respec).
+/// </summary>
+[TypeId(Guids.TypeIdConduitTierController)]
+public class ConduitTierController : UnitFactComponentDelegate, IKineticistBurnValueHandler
+{
+    public override void OnActivate() => Recompute();
+
+    public override void OnPostLoad() => Recompute();
+
+    public override void OnDeactivate() => SetTiers(ConduitTier.None);
+
+    public void HandleKineticistBurnValueChanged(UnitPartKineticist kineticist, int prevBurnValue, AbilityData ability) => Recompute();
+
+    private void Recompute() => SetTiers(ConduitState.Tiers(Owner));
+
+    private void SetTiers(ConduitTier tiers)
+    {
+        var bloodline = ConduitState.Bloodline(Owner);
+        if (bloodline == null)
+        {
+            return;
+        }
+        Set(ConduitTiers.ScalesBuff(bloodline), tiers.HasFlag(ConduitTier.Scales));
+        Set(ConduitTiers.WyrmfireBuff(bloodline), tiers.HasFlag(ConduitTier.Wyrmfire));
+        Set(ConduitTiers.AscendanceBuff(bloodline), tiers.HasFlag(ConduitTier.Ascendance));
+    }
+
+    private void Set(string buffGuid, bool active)
+    {
+        if (!BlueprintTool.TryGet<BlueprintBuff>(buffGuid, out var buff))
+        {
+            return;
+        }
+        bool has = Owner.Buffs.HasFact(buff);
+        if (active && !has)
+        {
+            Owner.Buffs.AddBuff(buff, Context, null);
+        }
+        else if (!active && has)
+        {
+            Owner.Buffs.RemoveFact(buff);
+        }
+    }
+}
