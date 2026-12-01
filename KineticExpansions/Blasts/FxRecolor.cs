@@ -34,13 +34,26 @@ internal static class FxRecolor
         var source = BlueprintTool.Get<BlueprintProjectile>(sourceProjectile);
         var copy = BlueprintCopier.Copy(source, $"{source.name}_Tinted", newGuid);
         copy.View = new ProjectileLink { AssetId = Tinted(source.View.AssetId, hue) };
-        if (!string.IsNullOrEmpty(source.CastFx?.AssetId))
+        copy.CastFx = TintedLink(source.CastFx, hue);
+        // Hit, miss and the splash left on the ground: the copy gets its own settings, so the source's are untouched.
+        if (source.ProjectileHit is { } hit)
         {
-            copy.CastFx = new PrefabLink { AssetId = Tinted(source.CastFx.AssetId, hue) };
+            copy.ProjectileHit = new Kingmaker.Visual.HitSystem.ProjectileHitSettings
+            {
+                FollowTarget = hit.FollowTarget,
+                HitFx = TintedLink(hit.HitFx, hue),
+                HitSnapFx = TintedLink(hit.HitSnapFx, hue),
+                MissFx = TintedLink(hit.MissFx, hue),
+                MissDecalFx = TintedLink(hit.MissDecalFx, hue),
+            };
         }
         BlueprintCopier.Finish(copy);
         return copy;
     }
+
+    /// <summary>A link to a tinted copy of the linked effect, or the link unchanged when it names none.</summary>
+    private static PrefabLink TintedLink(PrefabLink link, float hue) =>
+        string.IsNullOrEmpty(link?.AssetId) ? link : new PrefabLink { AssetId = Tinted(link.AssetId, hue) };
 
     /// <summary>
     /// Keeps the copy out of the scene (under an inactive holder, so instances of it still spawn active) and

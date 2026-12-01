@@ -36,7 +36,8 @@ internal static class BlueprintCopier
                 {
                     continue;
                 }
-                var value = field.GetValue(source);
+                // Actions and conditions held by the blueprint itself (not only by its components) are copied.
+                var value = ElementCloner.CloneValue(field.GetValue(source));
                 if (field.Name == "IsPrerequisiteFor")
                 {
                     // What the source is a prerequisite for (fire's talents, say) isn't true of the copy.
@@ -88,10 +89,10 @@ internal static class BlueprintCopier
     public static void Repoint(BlueprintScriptableObject copy, IReadOnlyDictionary<string, string> blueprints,
         IReadOnlyDictionary<string, string> assets)
     {
-        RepointFields(copy, blueprints, assets, 0);
+        RepointFields(copy, blueprints, assets, 0, copy);
         foreach (var component in copy.ComponentsArray.Where(c => c != null))
         {
-            RepointFields(component, blueprints, assets, 0);
+            RepointFields(component, blueprints, assets, 0, copy);
         }
     }
 
@@ -100,10 +101,10 @@ internal static class BlueprintCopier
     /// with <see cref="ElementCloner.Clone{T}"/>).
     /// </summary>
     public static void RepointCopy(object copy, IReadOnlyDictionary<string, string> blueprints) =>
-        RepointFields(copy, blueprints, new Dictionary<string, string>(), 0);
+        RepointFields(copy, blueprints, new Dictionary<string, string>(), 0, null);
 
     private static void RepointFields(object owner, IReadOnlyDictionary<string, string> blueprints,
-        IReadOnlyDictionary<string, string> assets, int depth)
+        IReadOnlyDictionary<string, string> assets, int depth, SimpleBlueprint blueprint)
     {
         if (depth > 24)
         {
@@ -118,7 +119,7 @@ internal static class BlueprintCopier
                     continue;
                 }
                 var value = field.GetValue(owner);
-                var replaced = Replace(value, blueprints, assets, depth);
+                var replaced = Replace(value, blueprints, assets, depth, blueprint);
                 if (!ReferenceEquals(replaced, value))
                 {
                     field.SetValue(owner, replaced);
@@ -129,7 +130,7 @@ internal static class BlueprintCopier
 
     /// <summary>The value with its references replaced: a new object when anything changed, else the same one.</summary>
     private static object Replace(object value, IReadOnlyDictionary<string, string> blueprints,
-        IReadOnlyDictionary<string, string> assets, int depth)
+        IReadOnlyDictionary<string, string> assets, int depth, SimpleBlueprint blueprint)
     {
         switch (value)
         {
@@ -146,7 +147,7 @@ internal static class BlueprintCopier
                 for (int i = 0; i < array.Length; i++)
                 {
                     var item = array.GetValue(i);
-                    var replaced = Replace(item, blueprints, assets, depth);
+                    var replaced = Replace(item, blueprints, assets, depth, blueprint);
                     if (!ReferenceEquals(replaced, item))
                     {
                         copy ??= (Array)array.Clone();
@@ -154,10 +155,16 @@ internal static class BlueprintCopier
                     }
                 }
                 return copy ?? array;
-            // Actions, conditions and their containers are copies the blueprint owns (ElementCloner), so they
-            // are changed in place.
-            case Element or ActionList or ConditionsChecker:
-                RepointFields(value, blueprints, assets, depth + 1);
+            // Actions and conditions are changed in place, but only ones this copy owns (fresh clones, or
+            // already adopted by it): an element owned by another blueprint is still shared with it.
+            case Element element:
+                if (ElementCloner.IsOwnedBy(element, blueprint))
+                {
+                    RepointFields(element, blueprints, assets, depth + 1, blueprint);
+                }
+                return value;
+            case ActionList or ConditionsChecker:
+                RepointFields(value, blueprints, assets, depth + 1, blueprint);
                 return value;
             default:
                 return value;
