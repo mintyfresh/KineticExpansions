@@ -8,6 +8,7 @@ using BlueprintCore.Actions.Builder;
 using BlueprintCore.Utils;
 using BlueprintCore.Utils.Types;
 using Kingmaker.Blueprints;
+using Kingmaker.Blueprints.Facts;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Classes.Spells;
 using Kingmaker.RuleSystem;
@@ -59,6 +60,7 @@ internal static class HealingFormInfusions
         BuffConfigurator.New("LingeringMendBuff", Guids.LingeringMendBuff)
             .SetDisplayName("Chirurgeon.LingeringMend.Name")
             .SetDescription("Chirurgeon.LingeringMendBuff.Description")
+            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.FastHealing1).Icon)
             // Stack: recasting on the same target must not discard the fast healing still owed.
             .SetStacking(Kingmaker.UnitLogic.Buffs.Blueprints.StackingType.Stack)
             .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))

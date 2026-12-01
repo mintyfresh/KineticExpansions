@@ -9,6 +9,7 @@ using BlueprintCore.Conditions.Builder.ContextEx;
 using BlueprintCore.Utils;
 using BlueprintCore.Utils.Types;
 using Kingmaker.Blueprints;
+using Kingmaker.Blueprints.Facts;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Enums;
 using Kingmaker.UnitLogic.Abilities;
@@ -126,12 +127,14 @@ internal static class HealingSubstanceInfusions
         BuffConfigurator.New("WardingInfusionEffectBuff", Guids.WardingEffectBuff)
             .SetDisplayName("Chirurgeon.Warding.Name")
             .SetDescription("Chirurgeon.WardingEffect.Description")
+            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.ResistanceBuff).Icon)
             .AddBuffAllSavesBonus(descriptor: ModifierDescriptor.UntypedStackable, value: 2)
             .Configure();
 
         BuffConfigurator.New("BolsteringInfusionTempHpBuff", Guids.BolsteringTempHpBuff)
             .SetDisplayName("Chirurgeon.Bolstering.Name")
             .SetDescription("Chirurgeon.BolsteringEffect.Description")
+            .SetIcon(BlueprintTool.Get<BlueprintUnitFact>(GameRefs.FalseLifeBuff).Icon)
             .AddTemporaryHitPointsFromAbilityValue(
                 value: ContextValues.Shared(RestorativeHeal.TempHpSharedValue), removeWhenHitPointsEnd: true)
             .Configure();
