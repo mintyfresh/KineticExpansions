@@ -5,19 +5,6 @@ namespace KineticExpansions.Tests;
 public class RestorativeMathTests
 {
     [Theory]
-    [InlineData(5, 0)]
-    [InlineData(6, 2)]
-    [InlineData(10, 2)]
-    [InlineData(11, 4)]
-    [InlineData(15, 4)]
-    [InlineData(16, 6)]
-    [InlineData(20, 6)]
-    public void HealingBufferSize_IsTwiceInternalBuffer(int level, int expected)
-    {
-        Assert.Equal(expected, RestorativeMath.HealingBufferSize(level));
-    }
-
-    [Theory]
     [InlineData(0, 4, 0, 0)]
     [InlineData(3, 2, 2, 1)]
     [InlineData(1, 5, 1, 0)]

@@ -13,6 +13,7 @@ internal static class Chirurgeon
         HealingBlasts.Configure();
         HealingSubstanceInfusions.Configure();
         Metahealer.Configure();
+        HealingBuffer.Configure();
         ConfigureArchetype();
     }
 
@@ -35,6 +36,13 @@ internal static class Chirurgeon
         archetype
             .AddToRemoveFeatures(19, GameRefs.MetakinesisMaster)
             .AddToAddFeatures(19, Guids.MetahealerMasterSelection);
+
+        // Healing Buffer takes the place of the wild talent at 6th level; WotR has no Internal Buffer.
+        archetype
+            .AddToRemoveFeatures(6, GameRefs.WildTalentSelection)
+            .AddToAddFeatures(6, Guids.HealingBufferFeature)
+            .AddToAddFeatures(11, Guids.HealingBufferIncrease11)
+            .AddToAddFeatures(16, Guids.HealingBufferIncrease16);
 
         archetype.Configure();
     }

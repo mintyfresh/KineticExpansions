@@ -8,15 +8,6 @@ namespace KineticExpansions.Chirurgeon;
 /// </summary>
 internal static class RestorativeMath
 {
-    /// <summary>Healing Buffer pool: twice tabletop Internal Buffer (1/2/3 at 6/11/16).</summary>
-    public static int HealingBufferSize(int kineticistLevel)
-    {
-        if (kineticistLevel >= 16) return 6;
-        if (kineticistLevel >= 11) return 4;
-        if (kineticistLevel >= 6) return 2;
-        return 0;
-    }
-
     /// <summary>Splits a burn cost between the Healing Buffer pool (spent first) and real burn.</summary>
     public static (int fromPool, int fromBurn) SplitBurn(int cost, int pool)
     {

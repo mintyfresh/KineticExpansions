@@ -125,4 +125,10 @@ internal static class Guids
     public const string MetahealerQuickenCheaperBuff = "af4628621b0b47c1bb1d05ac72b33969";
     public const string MetahealerMasterQuicken = "dfcd334838324fea8e2742fe64388c7d";
     public const string MetahealerMasterSelection = "55c9bf08eafd4e4f811782f89f58e7fe";
+
+    // Healing Buffer: burn pool for Restorative abilities (2 at 6, +2 at 11 and 16).
+    public const string HealingBufferResource = "b24e62afa39a4fe397b6633ba579b174";
+    public const string HealingBufferFeature = "0763782ace8047378d7d676fa47ceb38";
+    public const string HealingBufferIncrease11 = "0cbad35e920c4476afcfefb2e37952cb";
+    public const string HealingBufferIncrease16 = "0a69442621ff49148734b89325b97fa6";
 }

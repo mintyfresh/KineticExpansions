@@ -202,5 +202,13 @@
   {
     "Key": "Chirurgeon.MetahealerMaster.Description",
     "enGB": "At 19th level, a kinetic chirurgeon chooses one type of metahealing, such as empower or quicken. She reduces the burn cost of that metahealing by 1 point (to a minimum of 0 points).\nThis ability replaces metakinetic master."
+  },
+  {
+    "Key": "Chirurgeon.HealingBuffer.Name",
+    "enGB": "Healing Buffer"
+  },
+  {
+    "Key": "Chirurgeon.HealingBuffer.Description",
+    "enGB": "At 6th level, a kinetic chirurgeon can store extra energy in an internal buffer for healing. Whenever she would accept burn to use a restorative blast, she spends points from her buffer instead, before accepting any burn. Her buffer holds 2 points, increasing to 4 points at 11th level and to 6 points at 16th level. The buffer refills when she rests.\nThis ability replaces the wild talent gained at 6th level."
   }
 ]
