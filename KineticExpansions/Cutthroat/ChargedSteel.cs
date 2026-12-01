@@ -70,55 +70,75 @@ internal static class ChargedSteel
 
         var blasts = BlueprintTool.Get<BlueprintFeature>(BurnFeature).GetComponent<AddKineticistPart>().Blasts.Where(b => b != null).ToList();
         int built = 0;
+        int failed = 0;
         foreach (var blast in blasts)
         {
-            var variants = blast.GetComponent<AbilityVariants>()?.Variants.Where(v => v != null).ToList() ?? new List<BlueprintAbility>();
-            var bladeDamage = variants.FirstOrDefault(v => v.GetComponent<AbilityDeliveredByWeapon>() != null);
-            if (bladeDamage == null)
+            // Blasts from other mods are copied without having been seen; one that can't be copied loses only
+            // its own toggle. The toggle is granted last, so a failure never grants a half-built one.
+            try
             {
-                continue;
-            }
-            int blastBurn = variants.Select(v => v.GetComponent<AbilityKineticist>()?.BlastBurnCost ?? 0).DefaultIfEmpty(0).Max();
-            string source = blast.AssetGuid.ToString();
-            string main = DerivedGuids.Of("Cutthroat.ChargedDamage", source);
-            string off = DerivedGuids.Of("Cutthroat.ChargedDamageOffHand", source);
-            string toggle = DerivedGuids.Of("Cutthroat.ChargedSteelToggle", source);
-            string buff = DerivedGuids.Of("Cutthroat.ChargedSteelBuff", source);
-
-            ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false, blastBurn);
-            ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true, blastBurn);
-
-            BuffConfigurator.New($"ChargedSteelBuff{blast.name}", buff)
-                .SetDisplayName("Cutthroat.ChargedSteel.Name")
-                .SetDescription("Cutthroat.ChargedSteel.Description")
-                .SetIcon(blast.Icon)
-                .AddComponent(new ChargedSteelStrike
+                if (BuildBlast(feature, blast))
                 {
-                    m_Blast = blast.ToReference<BlueprintAbilityReference>(),
-                    m_MainHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(main),
-                    m_OffHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(off),
-                })
-                .Configure();
-
-            ActivatableAbilityConfigurator.New($"ChargedSteelToggle{blast.name}", toggle)
-                .SetDisplayName(blast.m_DisplayName)
-                .SetDescription("Cutthroat.ChargedSteel.Description")
-                .SetIcon(blast.Icon)
-                .SetBuff(buff)
-                .SetGroup(ToggleGroup)
-                .SetWeightInGroup(1)
-                .SetIsOnByDefault(false)
-                .SetDeactivateImmediately(true)
-                .SetActivationType(AbilityActivationType.Immediately)
-                .SetActivateWithUnitCommand(UnitCommand.CommandType.Free)
-                .Configure();
-
-            feature.AddFeatureIfHasFact(checkedFact: source, feature: toggle);
-            toggleBuffs.Add(buff);
-            built++;
+                    built++;
+                }
+            }
+            catch (Exception e)
+            {
+                failed++;
+                Main.Log.Warning($"Kinetic Cutthroat: no Charged Steel for {blast.name} ({blast.AssetGuid}): {e}");
+            }
         }
         feature.Configure();
-        Main.Log.Log($"Kinetic Cutthroat: Charged Steel for {built} blasts");
+        Main.Log.Log($"Kinetic Cutthroat: Charged Steel for {built} blasts" + (failed > 0 ? $", {failed} failed" : ""));
+    }
+
+    /// <summary>One blast's charged-damage copies, buff and toggle. False when the blast has no blade version.</summary>
+    private static bool BuildBlast(FeatureConfigurator feature, BlueprintAbility blast)
+    {
+        var variants = blast.GetComponent<AbilityVariants>()?.Variants.Where(v => v != null).ToList() ?? new List<BlueprintAbility>();
+        var bladeDamage = variants.FirstOrDefault(v => v.GetComponent<AbilityDeliveredByWeapon>() != null);
+        if (bladeDamage == null)
+        {
+            return false;
+        }
+        int blastBurn = variants.Select(v => v.GetComponent<AbilityKineticist>()?.BlastBurnCost ?? 0).DefaultIfEmpty(0).Max();
+        string source = blast.AssetGuid.ToString();
+        string main = DerivedGuids.Of("Cutthroat.ChargedDamage", source);
+        string off = DerivedGuids.Of("Cutthroat.ChargedDamageOffHand", source);
+        string toggle = DerivedGuids.Of("Cutthroat.ChargedSteelToggle", source);
+        string buff = DerivedGuids.Of("Cutthroat.ChargedSteelBuff", source);
+
+        ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false, blastBurn);
+        ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true, blastBurn);
+
+        BuffConfigurator.New($"ChargedSteelBuff{blast.name}", buff)
+            .SetDisplayName("Cutthroat.ChargedSteel.Name")
+            .SetDescription("Cutthroat.ChargedSteel.Description")
+            .SetIcon(blast.Icon)
+            .AddComponent(new ChargedSteelStrike
+            {
+                m_Blast = blast.ToReference<BlueprintAbilityReference>(),
+                m_MainHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(main),
+                m_OffHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(off),
+            })
+            .Configure();
+
+        ActivatableAbilityConfigurator.New($"ChargedSteelToggle{blast.name}", toggle)
+            .SetDisplayName(blast.m_DisplayName)
+            .SetDescription("Cutthroat.ChargedSteel.Description")
+            .SetIcon(blast.Icon)
+            .SetBuff(buff)
+            .SetGroup(ToggleGroup)
+            .SetWeightInGroup(1)
+            .SetIsOnByDefault(false)
+            .SetDeactivateImmediately(true)
+            .SetActivationType(AbilityActivationType.Immediately)
+            .SetActivateWithUnitCommand(UnitCommand.CommandType.Free)
+            .Configure();
+
+        feature.AddFeatureIfHasFact(checkedFact: source, feature: toggle);
+        toggleBuffs.Add(buff);
+        return true;
     }
 
     /// <summary>

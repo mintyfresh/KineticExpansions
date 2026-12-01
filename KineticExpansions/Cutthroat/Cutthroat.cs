@@ -53,10 +53,11 @@ internal static class Cutthroat
     /// <summary>Blueprints built from other mods' content. Runs after every mod has loaded (LoadAllJson postfix).</summary>
     public static void ConfigureLate()
     {
-        ChargedSteel.ConfigureLate();
-        CutthroatInfusions.ConfigureLate();
-        CutthroatInfusionExclusions.Configure();
-        CutthroatRogueCompat.Configure();
+        // Separate steps: a failure in one (each logged) doesn't skip the others.
+        Main.Run("Kinetic Cutthroat Charged Steel", ChargedSteel.ConfigureLate);
+        Main.Run("Kinetic Cutthroat infusion requirements", CutthroatInfusions.ConfigureLate);
+        Main.Run("Kinetic Cutthroat infusion exclusions", CutthroatInfusionExclusions.Configure);
+        Main.Run("Kinetic Cutthroat rogue compatibility", CutthroatRogueCompat.Configure);
     }
 
     private static readonly int[] TalentLevels = { 2, 6, 10, 14, 18 };

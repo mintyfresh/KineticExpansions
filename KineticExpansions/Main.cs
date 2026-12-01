@@ -68,7 +68,7 @@ public static class Main
     internal static bool ConduitReady;
     internal static bool CutthroatReady;
 
-    private static bool Run(string what, Action configure)
+    internal static bool Run(string what, Action configure)
     {
         try
         {
