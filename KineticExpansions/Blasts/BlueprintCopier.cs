@@ -77,6 +77,13 @@ internal static class BlueprintCopier
         }
     }
 
+    /// <summary>
+    /// As <see cref="Repoint"/>, for a single component or action the caller has already copied (for example
+    /// with <see cref="ElementCloner.Clone{T}"/>).
+    /// </summary>
+    public static void RepointCopy(object copy, IReadOnlyDictionary<string, string> blueprints) =>
+        RepointFields(copy, blueprints, new Dictionary<string, string>(), 0);
+
     private static void RepointFields(object owner, IReadOnlyDictionary<string, string> blueprints,
         IReadOnlyDictionary<string, string> assets, int depth)
     {

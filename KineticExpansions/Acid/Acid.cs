@@ -32,7 +32,34 @@ internal static class Acid
             throw new InvalidOperationException("Acid Blast failed to build, so the acid element is skipped");
         }
         ConfigureElement();
+        foreach (var blast in AcidBlasts.Built.Values)
+        {
+            BlastIntegration.Register(blast);
+        }
+        BlastIntegration.RegisterFocus(FocusMap(), FocusLists);
     }
+
+    // Blueprints keyed off the element focus: Gather Power I to III, Skilled Kineticist, Elemental Engine 7 and 13.
+    private static readonly string[] FocusLists =
+    {
+        "e6b8b31e1f8c524458dc62e8a763cfb1", "3a2bfdc8bf74c5c4aafb97591f6e4282", "82eb0c274eddd8849bb89a8e6dbc65f8",
+        "56b70109d78b0444cb3ad04be3b1ee9e",
+        "fd30841e0ede46769708367be0c01a49", "0e245032368c4cb9bc1a3251c669acf8",
+    };
+
+    /// <summary>
+    /// Fire's focus entries become acid's: the foci, Gather Power's fire visuals become water's, and Elemental
+    /// Engine's fire effects become its acid effects. Skilled Kineticist keeps fire's bonus (both have Lore (Nature)).
+    /// </summary>
+    private static Dictionary<string, string> FocusMap() => new()
+    {
+        [ElementalFocusFire] = Guids.AcidFocus,
+        [KnightFocusFire] = Guids.AcidKnightFocus,
+        ["3bcf793f91cbd104280efe590d6e4d0c"] = "8a59a1b6f3db18e4d831623718706a03", // gather power: fire -> water
+        ["63b8e8e8a453d874aa379428a089fc1f"] = "68c1e339205d6c14e902aeb4c7ee2d2c", // empowered: fire -> water
+        ["c0dec27b46ce44ef85d408929562b8d2"] = "e21db619021a46069ea35fa219de871c", // Elemental Engine 7: acid
+        ["ea2d962dcb7343e5b92a4bf680e2fd9c"] = "38d3b79d394640bba73d4c645600370c", // Elemental Engine 13: acid
+    };
 
     /// <summary>Steps that need other mods' content (KEE). Runs before the archetypes' late steps.</summary>
     public static void ConfigureLate()
