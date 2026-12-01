@@ -6,5 +6,49 @@
   {
     "Key": "Chirurgeon.Archetype.Description",
     "enGB": "A kinetic chirurgeon turns her blasts into ally healing. Her first element must be water, air (taking electric blast) or, if available, wood. Every blast she knows that draws on a healing element gains a healing variant that targets only allies, and she gains Kinetic Healer as a bonus wild talent. She gives up metakinesis on damage blasts and part of her 1st-level kit in return."
+  },
+  {
+    "Key": "Chirurgeon.RestorativeBlast.Name",
+    "enGB": "Restorative Blast"
+  },
+  {
+    "Key": "Chirurgeon.RestorativeBlast.Description",
+    "enGB": "At 1st level, every blast the kinetic chirurgeon knows that draws on a healing element gains a healing variant that targets only allies. It heals the blast's damage dice only, with no Constitution bonus and no extra healing per die for physical blasts, and costs the blast's normal burn. Water, cold and wood blasts heal living creatures. Electric blasts are Galvanic: they heal only undead and constructs. A blast that combines both heals either. A healing variant never deals damage, and does nothing to a creature it cannot heal.\nThis ability replaces the infusion gained at 1st level."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Water.Name",
+    "enGB": "Restorative Water Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Cold.Name",
+    "enGB": "Restorative Cold Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Electric.Name",
+    "enGB": "Restorative Electric Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Ice.Name",
+    "enGB": "Restorative Ice Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Blizzard.Name",
+    "enGB": "Restorative Blizzard Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Steam.Name",
+    "enGB": "Restorative Steam Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Mud.Name",
+    "enGB": "Restorative Mud Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.ChargedWater.Name",
+    "enGB": "Restorative Charged Water Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Thunderstorm.Name",
+    "enGB": "Restorative Thunderstorm Blast"
   }
 ]

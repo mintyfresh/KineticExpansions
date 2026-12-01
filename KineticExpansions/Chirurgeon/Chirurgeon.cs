@@ -8,6 +8,7 @@ internal static class Chirurgeon
     public static void Configure()
     {
         ChirurgeonElements.Configure();
+        HealingBlasts.Configure();
         ConfigureArchetype();
     }
 
@@ -17,7 +18,7 @@ internal static class Chirurgeon
             .SetLocalizedName("Chirurgeon.Archetype.Name")
             .SetLocalizedDescription("Chirurgeon.Archetype.Description")
             .AddToRemoveFeatures(1, GameRefs.InfusionSelection)
-            .AddToAddFeatures(1, GameRefs.KineticHealerFeature)
+            .AddToAddFeatures(1, GameRefs.KineticHealerFeature, Guids.RestorativeBlastFeature)
             .Configure();
     }
 }
