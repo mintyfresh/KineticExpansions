@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+A Unity Mod Manager (UMM) mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes: Kinetic Cutthroat, Kinetic Chirurgeon and Draconic Conduit. Each comes with its own infusions. `docs/spec.md` is the source of truth for every feature, level, burn cost and rules clarification. Read the relevant section before you implement or change a feature. If code and spec disagree, ask before changing either one.
+
+Status: spec only. No code or build files exist yet. When you add build, deploy or test commands, document them here.
+
+## Stack
+
+- C# class library targeting **net472**, built with the `dotnet` SDK. Use the `Microsoft.NETFramework.ReferenceAssemblies` package so net472 builds on Linux.
+- **BlueprintCore** (`WW-Blueprint-Core` from NuGet, latest 2.8.x), merged into the mod DLL with ILRepack. Its setup guide assumes Windows and Visual Studio, so translate its `.csproj` steps instead of running its Windows prompts.
+- Harmony (`0Harmony.dll`, shipped with the game) for runtime patches, for example Overburn's max-burn check.
+- Must load cleanly alongside Kineticist Elements Expanded (KEE), DarkCodex and the Kinetic Duelist mod. KEE is an optional dependency, used for the Chirurgeon's wood and positive elements. Detect it at load time and skip those features when it is absent.
+
+## Linux environment
+
+The developer runs Linux Mint, and the game runs through Steam Proton. Every workflow must work without Windows or Visual Studio. As of project start, neither `dotnet` nor `ilspycmd` is installed.
+
+- **Game folder:** `~/.steam/steam/steamapps/common/Pathfinder Second Adventure` (folder name confirmed). Use this as `WrathPath`. Paths are case-sensitive.
+- **Game assemblies:** `$WrathPath/Wrath_Data/Managed` (`Assembly-CSharp.dll`, `0Harmony.dll`, and others).
+- **Blueprints:** `$WrathPath/blueprints.zip` is the game's JSON dump of every blueprint (`.jbp` files grouped by path, for example `Classes/Kineticist/Archetypes/KineticSharpshooter/`). Read blueprints and GUIDs with `unzip -l` / `unzip -p` instead of BubblePrints, which needs Wine.
+- **Decompiling:** use `ilspycmd` on `Assembly-CSharp.dll` to check component behaviour and find Harmony patch targets.
+- **Logs and UMM settings:** inside the Proton prefix, `~/.steam/steam/steamapps/compatdata/1184370/pfx/drive_c/users/steamuser/AppData/LocalLow/Owlcat Games/`.
+- **Deploy:** copy the built mod folder into `$WrathPath/Mods` with a script. UMM is not installed yet, so that folder does not exist yet either.
+
+## Implementation conventions
+
+- **Copy the game's own patterns.** Kinetic Sharpshooter is the reference for most features. Charged Ammunition and Kinetic Quiver show blasts channelled through weapons, and its form infusions show infusion-list restrictions. The base Elemental Overflow buff is the reference for buffs that react to burn. The Kinetic Duelist mod's public source shows how it handles kinetic weapons. Inspect the original blueprint before choosing an approach.
+- **GUIDs:** generate each GUID once and keep them all in one constants file. Never regenerate or reuse a GUID, because saves reference blueprints by GUID.
+- **Archetypes:** build them with `ArchetypeConfigurator`, using remove/add feature entries per level. The spec's levels follow the tabletop progression, so read the base Kineticist progression blueprint for the real levels before wiring anything.
+- **Infusions:** new infusions join the shared infusion selection, gated on the archetype. Incompatible base infusions get an archetype exclusion, added the same way Sharpshooter excludes them.
+- **Reuse existing blueprints wherever the spec names one:** Kinetic Healer, the Restoration spells' effect actions, the draconic bloodline's wings buff, Overwhelming Soul's Mind Over Matter, and the alchemist spell list.
+- **Safety invariants from the spec:** Ascendance damage must check every tick that the unit is in combat. Overburn stat changes are temporary modifiers, never ability damage, and Con and Wis can never drop below 1 from Overburn. Chirurgeon healing variants must never deal damage.
+
+## Testing
+
+There is no automated test harness. Level test characters in-game with Toybox, then check each feature's tooltip, burn cost and combat log output.
