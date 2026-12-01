@@ -18,7 +18,7 @@
 - KEE is optional. Detect it at load time and skip the wood/positive parts when it's absent.
 - GUIDs: generate each one once (`uuidgen | tr -d -`), store it as a `const string` in `KineticExpansions/Guids.cs`, and never regenerate or reuse one.
 - Every custom component class (condition, action, unit-fact component) carries `[TypeId(Guids.X)]` with its own GUID, so it serializes into saves.
-- All user-facing text goes in `KineticExpansions/LocalizedStrings.json` under `Chirurgeon.*` keys. Write descriptions in plain rules language taken from the spec tables.
+- All user-facing text goes in `KineticExpansions/LocalizedStrings.json` under `Chirurgeon.*` keys. It must match base-game WotR text exactly in language, style and formatting, with no LLM tropes (user requirement, 2026-12-01). Read the closest base-game strings in `Wrath_Data/StreamingAssets/Localization/enGB.json` first. Archetype descriptions are flavour only. Features open with "At Nth level, a kinetic chirurgeon …". Blasts and infusions use the header block (Element / Type / Level / Burn / Associated Blasts / Saving Throw) followed by second-person text and `{g|…}` glossary links.
 
 ## Decisions made with the user (2026-12-01), beyond the spec
 

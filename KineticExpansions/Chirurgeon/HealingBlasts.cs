@@ -73,10 +73,11 @@ internal static class HealingBlasts
     {
         var source = ReadSource(blast);
         string nameKey = $"Chirurgeon.Restorative.{blast.Name}.Name";
+        string descriptionKey = $"Chirurgeon.Restorative.{blast.Name}.Description";
 
         AbilityConfigurator.New($"Restorative{blast.Name}BlastBase", blast.BaseGuid)
             .SetDisplayName(nameKey)
-            .SetDescription("Chirurgeon.RestorativeBlast.Description")
+            .SetDescription(descriptionKey)
             .SetIcon(source.Ability.Icon)
             .SetType(source.Ability.Type)
             .SetRange(AbilityRange.Close)
@@ -93,7 +94,7 @@ internal static class HealingBlasts
         bases.Add(blast.BaseGuid);
 
         CreateVariant(blast, source, blast.AbilityGuid, $"Restorative{blast.Name}BlastAbility", nameKey,
-            "Chirurgeon.RestorativeBlast.Description", infusionBurn: 0, AbilityRange.Close,
+            descriptionKey, infusionBurn: 0, AbilityRange.Close,
             new RestorativeHeal { DiceMultiplier = source.DiceMultiplier });
     }
 

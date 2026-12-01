@@ -5,7 +5,7 @@
   },
   {
     "Key": "Chirurgeon.Archetype.Description",
-    "enGB": "A kinetic chirurgeon turns her blasts into ally healing. Her first element must be water, air (taking electric blast) or, if available, wood. Every blast she knows that draws on a healing element gains a healing variant that targets only allies, and she gains Kinetic Healer as a bonus wild talent. She gives up metakinesis on damage blasts and part of her 1st-level kit in return."
+    "enGB": "Kinetic chirurgeons use their elemental power to close wounds instead of opening them. They give up some of their destructive versatility to keep their allies standing in the thick of battle."
   },
   {
     "Key": "Chirurgeon.RestorativeBlast.Name",
@@ -13,42 +13,78 @@
   },
   {
     "Key": "Chirurgeon.RestorativeBlast.Description",
-    "enGB": "At 1st level, every blast the kinetic chirurgeon knows that draws on a healing element gains a healing variant that targets only allies. It heals the blast's damage dice only, with no Constitution bonus and no extra healing per die for physical blasts, and costs the blast's normal burn. Water, cold and wood blasts heal living creatures. Electric blasts are Galvanic: they heal only undead and constructs. A blast that combines both heals either. A healing variant never deals damage, and does nothing to a creature it cannot heal.\nThis ability replaces the infusion gained at 1st level."
+    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, and electric blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater and cold blasts heal living creatures. Electric blasts heal only undead and constructs. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
   },
   {
     "Key": "Chirurgeon.Restorative.Water.Name",
     "enGB": "Restorative Water Blast"
   },
   {
+    "Key": "Chirurgeon.Restorative.Water.Description",
+    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou wash a single ally's wounds with a stream of water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
     "Key": "Chirurgeon.Restorative.Cold.Name",
     "enGB": "Restorative Cold Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Cold.Description",
+    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou numb and seal a single ally's wounds with a beam of cold, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Electric.Name",
     "enGB": "Restorative Electric Blast"
   },
   {
+    "Key": "Chirurgeon.Restorative.Electric.Description",
+    "enGB": "Element: air\nType: simple blast\nLevel: —\nBurn: 0\nYou jolt a single undead or construct ally with an arc of electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
+  },
+  {
     "Key": "Chirurgeon.Restorative.Ice.Name",
     "enGB": "Restorative Ice Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Ice.Description",
+    "enGB": "Element: water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (water), expanded element (water)\nYou bind a single ally's wounds in a thin sheath of ice, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Blizzard.Name",
     "enGB": "Restorative Blizzard Blast"
   },
   {
+    "Key": "Chirurgeon.Restorative.Blizzard.Description",
+    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, cold blast\nYou wrap a single ally in a gust of freezing wind, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
     "Key": "Chirurgeon.Restorative.Steam.Name",
     "enGB": "Restorative Steam Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Steam.Description",
+    "enGB": "Elements: fire and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, water blast\nYou cleanse a single ally's wounds with a cloud of hot steam, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Mud.Name",
     "enGB": "Restorative Mud Blast"
   },
   {
+    "Key": "Chirurgeon.Restorative.Mud.Description",
+    "enGB": "Elements: earth and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, water blast\nYou pack a single ally's wounds with healing mud, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+  },
+  {
     "Key": "Chirurgeon.Restorative.ChargedWater.Name",
     "enGB": "Restorative Charged Water Blast"
   },
   {
+    "Key": "Chirurgeon.Restorative.ChargedWater.Description",
+    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: electric blast, water blast\nYou wash a single ally in electrically charged water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs."
+  },
+  {
     "Key": "Chirurgeon.Restorative.Thunderstorm.Name",
     "enGB": "Restorative Thunderstorm Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Thunderstorm.Description",
+    "enGB": "Element: air\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (air), expanded element (air)\nYou surround a single undead or construct ally with a gust of air crackling with electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
   }
 ]
