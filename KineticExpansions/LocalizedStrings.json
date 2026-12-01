@@ -474,5 +474,13 @@
   {
     "Key": "Cutthroat.OpportunistsFlowBuff.Description",
     "enGB": "The burn cost of the next infusion this creature uses is reduced."
+  },
+  {
+    "Key": "Cutthroat.ChargedSteel.Name",
+    "enGB": "Charged Steel"
+  },
+  {
+    "Key": "Cutthroat.ChargedSteel.Description",
+    "enGB": "At 1st level, a kinetic cutthroat gains the ability to channel her kinetic blasts through light weapons.\nWhile one of her blasts is active, each of her hits with a light weapon also deals the blast's {g|Encyclopedia:Damage}damage{/g}, including its {g|Encyclopedia:Bonus}bonuses{/g}. Hits with her off-hand weapon deal half the blast's {g|Encyclopedia:Dice}dice{/g}, rounded down. A simple blast costs no burn; a composite blast costs its normal burn once per {g|Encyclopedia:Combat_Round}round{/g}. Substance infusions apply to charged hits, and the blast's damage type and spell resistance apply as normal. Attacks of opportunity are not charged.\nThis ability replaces the kineticist infusion gained at 1st level."
   }
 ]

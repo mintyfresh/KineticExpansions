@@ -45,12 +45,14 @@ internal static class Cutthroat
             .Configure();
 
         CutthroatOverflow.Configure();
+        ChargedSteel.Configure();
         ConfigureArchetype();
     }
 
     /// <summary>Blueprints built from other mods' content. Runs after every mod has loaded (LoadAllJson postfix).</summary>
     public static void ConfigureLate()
     {
+        ChargedSteel.ConfigureLate();
         CutthroatInfusionExclusions.Configure();
         CutthroatRogueCompat.Configure();
     }
@@ -67,7 +69,7 @@ internal static class Cutthroat
             .AddToRemoveFeatures(3, GameRefs.ElementalOverflowBonusFeature)
             // Supercharge is part of Gather Power, which Opportunist's Flow replaces (as Kinetic Sharpshooter does).
             .AddToRemoveFeatures(11, GameRefs.Supercharge)
-            .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag, Guids.PrecisionOverflowFeature, Guids.OpportunistsFlowFeature)
+            .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag, Guids.PrecisionOverflowFeature, Guids.OpportunistsFlowFeature, Guids.ChargedSteelFeature)
             .AddToAddFeatures(10, GameRefs.AdvanceTalents);
         foreach (int level in TalentLevels)
         {
