@@ -175,7 +175,7 @@ internal static class CutthroatInfusions
             .MeleeAttack()
             .Build();
         ability.AddComponent(ours);
-        ability.Configure();
+        ElementCloner.Adopt(ability.Configure());
     }
 
     private static void OpportunistsEdge()

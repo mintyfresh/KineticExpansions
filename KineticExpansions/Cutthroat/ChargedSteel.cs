@@ -162,7 +162,7 @@ internal static class ChargedSteel
             }
             ability.AddComponent(component);
         }
-        ability.Configure();
+        ElementCloner.Adopt(ability.Configure());
     }
 
     private static IEnumerable<ContextActionDealDamage> DamageActions(Kingmaker.ElementsSystem.ActionList list) =>

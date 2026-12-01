@@ -27,7 +27,10 @@ internal static class ElementCloner
         }
         if (copy is Element element)
         {
-            element.name = null;
+            // A fresh name in the game's own form ("$Type$guid", as Element.CreateInstance makes): error reports
+            // read it through Element.AssetGuidShort, which throws on null. The owner is set by Adopt.
+            element.name = "$" + element.GetType().Name + "$" + Guid.NewGuid();
+            element.Owner = null;
         }
         foreach (var field in copy.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
         {
@@ -50,5 +53,52 @@ internal static class ElementCloner
             }
         }
         return copy;
+    }
+
+    /// <summary>
+    /// Points every action and condition in the blueprint's components at it as their owner, so the game's
+    /// error reports name this blueprint rather than the one a clone was copied from. Call after Configure.
+    /// </summary>
+    public static void Adopt(BlueprintScriptableObject blueprint)
+    {
+        foreach (var component in blueprint.ComponentsArray.Where(c => c != null))
+        {
+            AdoptFields(component, blueprint, depth: 0);
+        }
+    }
+
+    private static void AdoptFields(object holder, BlueprintScriptableObject owner, int depth)
+    {
+        if (depth > 16)
+        {
+            return;
+        }
+        foreach (var field in holder.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+        {
+            switch (field.GetValue(holder))
+            {
+                case ActionList list when list.Actions != null:
+                    foreach (var action in list.Actions.Where(a => a != null))
+                    {
+                        AdoptElement(action, owner, depth);
+                    }
+                    break;
+                case ConditionsChecker checker when checker.Conditions != null:
+                    foreach (var condition in checker.Conditions.Where(c => c != null))
+                    {
+                        AdoptElement(condition, owner, depth);
+                    }
+                    break;
+                case Element nested:
+                    AdoptElement(nested, owner, depth);
+                    break;
+            }
+        }
+    }
+
+    private static void AdoptElement(Element element, BlueprintScriptableObject owner, int depth)
+    {
+        element.Owner = owner;
+        AdoptFields(element, owner, depth + 1);
     }
 }
