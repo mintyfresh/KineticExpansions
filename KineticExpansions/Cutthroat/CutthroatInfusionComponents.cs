@@ -15,7 +15,7 @@ using Kingmaker.Utility;
 namespace KineticExpansions.Cutthroat;
 
 /// <summary>
-/// Fan of Knives: throws the wielded weapon's charge at the nearest enemies within 30 feet, one attack each,
+/// Fan of Knives: throws the wielded weapon's charge at the nearest visible enemies within 30 feet, one attack each,
 /// at most 3. WotR has no thrown light blades, so each throw is a weapon attack made at range with the
 /// weapon in hand; it never leaves the hand. Charged Steel charges each hit.
 /// </summary>
@@ -36,13 +36,15 @@ public class FanOfKnivesAttack : ContextAction
             return;
         }
         var targets = GameHelper.GetTargetsAround(caster.Position, RangeFeet.Feet())
-            .Where(u => u != caster && u.IsEnemy(caster) && !u.Descriptor.State.IsDead)
+            // Only enemies the Cutthroat could pick out itself: in line of sight and seen (not invisible).
+            .Where(u => u != caster && u.IsEnemy(caster) && !u.Descriptor.State.IsDead
+                && caster.HasLOS(u) && caster.Group.Memory.ContainsVisible(u))
             .OrderBy(u => caster.DistanceTo(u))
             .Take(MaxTargets)
             .ToList();
         foreach (var target in targets)
         {
-            Rulebook.Trigger(new RuleAttackWithWeapon(caster, target, weapon, 0) { Reason = Context, ExtraAttack = true });
+            Context.TriggerRule(new RuleAttackWithWeapon(caster, target, weapon, 0) { Reason = Context, ExtraAttack = true });
         }
     }
 }
