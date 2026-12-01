@@ -204,9 +204,11 @@ Draconic bloodline only. The dragon colour must breathe the same energy as the f
 | Fire | Fire | Brass | Line |
 | Air | Electricity | Blue, bronze | Line |
 | Water | Cold | White, silver | Cone |
+| Acid | Acid | Black, copper | Line |
+| Acid | Acid | Green | Cone |
 
 - Earth and aether can't be the first element. Neither can KEE's wood and void, which have no matching dragon.
-- Acid dragons (black, green, copper) have no matching element yet.
+- Acid comes from the Acid element ([Blasts.md](Blasts.md)), which pairs with black, green and copper dragons.
 - The bloodline energy type applies to resistances, Wyrmfire, spells and infusions below. "Bloodline-energy blasts" means every kineticist blast that deals that energy, including composites; for fire that includes Blue Flame, Magma, Steam and Plasma.
 
 ### Progression changes
@@ -266,7 +268,6 @@ All base kineticist infusions stay available. These are added, and each one impr
 
 - Prune the alchemist list after playtesting if any spell is a poor fit for a Charisma caster.
 - Draconic Release sheds the full spell level for now; playtest, and drop to half the spell level (rounded up) if burn recovery is too strong.
-- Acid colours: pair black, green and copper dragons with the new Acid element. Designed in [Blasts.md](Blasts.md).
 
 ### Changes from the original spec
 

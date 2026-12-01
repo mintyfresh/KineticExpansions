@@ -1,8 +1,8 @@
 # Kinetic Expansions
 
-A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions.
+A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions, and a new Acid element.
 
-The archetypes are complete but have not been playtested yet.
+Everything is complete but has not been playtested yet.
 
 ## Archetypes
 
@@ -37,13 +37,25 @@ A Charisma-based blaster with draconic blood that awakens as it accepts burn.
 - **Spellcasting:** a small Charisma-based spellbook of draconic bloodline spells and alchemist picks. Draconic Release sheds burn as you cast.
 - **Infusions:** Sorcerous Surge, Breath Burst, Frightful Blast and Wyrm's Mantle.
 
-Fire, air and water can be the first element. Acid dragons have no matching element yet.
+Fire, air, water and acid can be the first element.
+
+## Elements
+
+### Acid
+
+A new element for any kineticist, chosen like the base game's elements: as a first element, at 7th and 15th level, or by a Kinetic Knight.
+
+- **Acid Blast:** a simple energy blast that deals acid damage.
+- **Composite blasts:** Caustic (acid twice) strips the target's energy resistances after it hits. Sludge (with earth) entangles, Corrosive Tide (with water) pushes, plus Searing Acid (with fire) and Acid Storm (with air). With Kineticist Elements Expanded installed, Decay (with void) and Rot (with wood).
+- **Caustic Hide:** acid resistance that grows with the burn you invest, and acid damage to anyone who hits you in melee.
+- **Infusions:** Corroding stacks an AC penalty on the target; Acid Pool leaves a pool that burns creatures standing in it. Acid blasts also work with the base game's infusions, metakinesis and Kinetic Blade.
+- **Archetypes:** a Draconic Conduit can pair acid with black, green and copper dragons. A Kinetic Cutthroat can charge its blades with acid, and a Kinetic Chirurgeon gains restorative versions of Corrosive Tide and Rot.
 
 ## Requirements
 
 - Pathfinder: Wrath of the Righteous
 - [Unity Mod Manager](https://www.nexusmods.com/site/mods/21)
-- Optional: Kineticist Elements Expanded, for the Chirurgeon's wood and positive healing
+- Optional: Kineticist Elements Expanded, for the Chirurgeon's wood and positive healing and acid's void and wood composites
 
 ## Compatibility
 
@@ -62,4 +74,4 @@ mise run deploy    # build and copy into the game's Mods folder
 
 `deploy` needs Unity Mod Manager installed in the game first.
 
-The full design, including every level, burn cost and rules clarification, is in [docs/Archetypes.md](docs/Archetypes.md).
+The full design, including every level, burn cost and rules clarification, is in [docs/Archetypes.md](docs/Archetypes.md) and [docs/Blasts.md](docs/Blasts.md).

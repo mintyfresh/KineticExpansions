@@ -2,6 +2,8 @@
 
 Dec 1, 2026 · @Minty
 
+Status: Acid is built, not yet playtested (design and decisions: `docs/superpowers/specs/2026-12-01-acid-element-design.md`). Noxious, Temporal, Ascendant Element (Poison) and the remaining archetype amendments are planned.
+
 ## Overview
 
 This module adds Acid as a new Kineticist element. It ships inside the Kineticist archetypes mod (same project and DLL), not as a separate mod.
