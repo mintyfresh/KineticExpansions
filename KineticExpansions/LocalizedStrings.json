@@ -278,5 +278,37 @@
   {
     "Key": "Chirurgeon.RestorativeSubstance.Description",
     "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
+  },
+  {
+    "Key": "Conduit.Archetype.Name",
+    "enGB": "Draconic Conduit"
+  },
+  {
+    "Key": "Conduit.Archetype.Description",
+    "enGB": "Some kineticists carry the blood of dragons, and the power they draw from their element awakens it. The more a draconic conduit pushes herself, the more of the dragon shows through."
+  },
+  {
+    "Key": "Conduit.MindOverMatter.Name",
+    "enGB": "Mind Over Matter"
+  },
+  {
+    "Key": "Conduit.MindOverMatter.Description",
+    "enGB": "A draconic conduit uses her {g|Encyclopedia:Charisma}Charisma{/g} modifier instead of her {g|Encyclopedia:Constitution}Constitution{/g} modifier to determine her {g|Encyclopedia:Damage}damage{/g} with wild talents, the {g|Encyclopedia:DC}DCs{/g} of Constitution based wild talents, the duration of wild talents with a Constitution-based duration, her {g|Encyclopedia:Bonus}bonus{/g} on {g|Encyclopedia:Concentration}concentration{/g} {g|Encyclopedia:Check}checks{/g} for wild talents, and the other Constitution based effects of all her wild talents."
+  },
+  {
+    "Key": "Conduit.DraconicBurn.Name",
+    "enGB": "Draconic Burn"
+  },
+  {
+    "Key": "Conduit.DraconicBurn.Description",
+    "enGB": "At 1st level, a draconic conduit can accept burn to channel more power than normal. Her maximum burn is equal to 3 + her {g|Encyclopedia:Charisma}Charisma{/g} modifier. Burn does not deal nonlethal {g|Encyclopedia:Damage}damage{/g} to a draconic conduit. Instead, for each point of burn she accepts, she takes a –1 {g|Encyclopedia:Penalty}penalty{/g} on Will {g|Encyclopedia:Saving_Throw}saving throws{/g}. A full night's {g|Encyclopedia:Rest}rest{/g} removes all burn.\nThis ability replaces burn."
+  },
+  {
+    "Key": "Conduit.Colour.Name",
+    "enGB": "Draconic Bloodline"
+  },
+  {
+    "Key": "Conduit.Colour.Description",
+    "enGB": "At 1st level, a draconic conduit chooses the kind of dragon whose blood she carries. The dragon must breathe the same energy as her primary element's energy blast. This energy type determines her resistances and the energy of her bloodline powers, spells, and infusions."
   }
 ]

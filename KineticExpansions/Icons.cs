@@ -26,6 +26,11 @@ internal static class Icons
     public const string MetakinesisMaximizedAbility = "bb4369a9be4406147ad4f1a1f05adccf";
     public const string MetakinesisQuickenAbility = "990dd3388df6a8d4cad1429380e71853";
 
+    // Draconic Conduit
+    public const string BurnSource = "806cd859b9b942978a842b619503a2b8"; // KineticistBurn
+    public const string MindOverMatterSource = "b315c56f75f679b4a9b600fbfaf36bda"; // MentalProwessAbility (Overwhelming Soul)
+    public const string DraconicBloodlineSource = "3c2bd17e635d4afe936cd0dbbff233c8"; // BloodlineDraconicBaseFeature
+
     /// <summary>
     /// The icon of a game unit fact (ability, buff, feature). A missing source only costs the icon, never
     /// the blueprint that wanted it.

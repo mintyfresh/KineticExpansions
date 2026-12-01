@@ -183,4 +183,12 @@ internal static class Guids
     public const string RestorativeWinterLingeringMend = "8046287460ac490dac795f0746d168db";
     public const string RestorativeWinterPurgingFlow = "b924e6f811cd4aacb573d896178f1831";
     public const string RestorativeWinterSecondBreath = "c313503077514427a71844a757e529e1";
+
+    // Draconic Conduit
+    public const string ConduitArchetype = "4e2ccafab4fb4575ae6dc25066b38e12";
+    public const string ConduitBurnFeature = "7a9cf6fb927042d4bf3cdef899f75562";
+    public const string ConduitMaxBurnResource = "bb53c89084644c16bfb8aa9982e03741";
+    public const string ConduitBurnBuff = "5ec5b891b9194e7c9734bcb8bf6bc7a2";
+    public const string ConduitMindOverMatter = "f717bc6727644611a34e1d1623511717";
+    public const string ConduitColourSelection = "1ed491f689274a9786b3e65bdc27beed";
 }

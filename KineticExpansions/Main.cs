@@ -47,26 +47,47 @@ public static class Main
             try
             {
                 LocalizationTool.LoadLocalizationPacks(Path.Combine(ModEntry.Path, "LocalizedStrings.json"));
-                Log.Log("Configuring blueprints.");
-                Chirurgeon.Chirurgeon.Configure();
-                BlueprintCheck.Run();
             }
             catch (Exception e)
             {
-                Log.Error($"Failed to configure blueprints: {e}");
+                Log.Error($"Failed to load localization: {e}");
             }
+            Log.Log("Configuring blueprints.");
+            ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
+            ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
+            BlueprintCheck.Run();
+        }
+    }
+
+    // Each archetype's late step only runs if its early step succeeded, so a failure never leaves a late
+    // step working on half-built blueprints.
+    internal static bool ChirurgeonReady;
+    internal static bool ConduitReady;
+
+    private static bool Run(string what, Action configure)
+    {
+        try
+        {
+            configure();
+            return true;
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to configure {what}: {e}");
+            return false;
         }
     }
 
     /// <summary>
-    /// Integration with mods that build their blueprints after BlueprintsCache.Init. Kineticist Elements
-    /// Expanded creates its elements in this same postfix, so ours must run after it.
+    /// Steps that depend on other mods' content. Kineticist Elements Expanded and similar mods build their
+    /// blueprints in this same postfix, so ours runs last.
     /// </summary>
     [HarmonyPatch(typeof(StartGameLoader))]
     internal static class StartGameLoader_Patch
     {
         private static bool Initialized;
 
+        [HarmonyPriority(Priority.Last)]
         [HarmonyAfter("KineticistElementsExpanded")]
         [HarmonyPatch(nameof(StartGameLoader.LoadAllJson)), HarmonyPostfix]
         internal static void LoadAllJson_Postfix()
@@ -77,13 +98,13 @@ public static class Main
             }
             Initialized = true;
 
-            try
+            if (ChirurgeonReady)
             {
-                Chirurgeon.ChirurgeonKee.Configure();
+                Run("Kinetic Chirurgeon mod integrations", Chirurgeon.ChirurgeonKee.Configure);
             }
-            catch (Exception e)
+            if (ConduitReady)
             {
-                Log.Error($"Failed to configure mod integrations: {e}");
+                Run("Draconic Conduit discovery", Conduit.Conduit.ConfigureLate);
             }
         }
     }
