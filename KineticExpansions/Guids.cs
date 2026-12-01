@@ -206,4 +206,25 @@ internal static class Guids
     public const string DraconicReleaseAbility = "11cb90e5cc1049db93f08786418b9b83";
     public const string DraconicReleaseBuff = "7baeffc2d67b4e939848d9f8fd9cdc61";
     public const string TypeIdDraconicReleaseTrigger = "62ee2ab8fd454ab4accad97eaea51308";
+
+    // Conduit infusions
+    public const string SorcerousSurgeFeature = "10f2acb1540643c48eabf9a57ba087e3";
+    public const string SorcerousSurgeAbility1 = "66790a63d8a1488a84d2540f7b2c3024";
+    public const string SorcerousSurgeAbility2 = "46c76ca6236f4406b955a1dc974431fe";
+    public const string SorcerousSurgeAbility3 = "0a5e837645694f6e81f7eca11c8397dc";
+    public const string SorcerousSurgeAbility4 = "172c60ac738d4dbda6a131aca7ff3632";
+    public const string SorcerousSurgeBuff1 = "2316acb4371d4869a97abbf7c6853df3";
+    public const string SorcerousSurgeBuff2 = "cb9707c7949c486ebcf904e4ec24c17d";
+    public const string SorcerousSurgeBuff3 = "a147d800430d46bdb2644d4f2463a3c9";
+    public const string SorcerousSurgeBuff4 = "7457c148e2274e29b947c26595fedf78";
+    public const string FrightfulBlastFeature = "ee4c09c72d16458c861a4faefd604712";
+    public const string FrightfulBlastAbility = "532204c2cb5744d4840a0832636376d5";
+    public const string FrightfulBlastBuff = "61b53554d8824f94aeb4df5d05f54ca4";
+    public const string BreathBurstFeature = "8dc3d6fa66b94908b8120dd58b902e59";
+    public const string WyrmsMantleFeature = "040d0300e2a045f0a70d5ff5a3973c27";
+    public const string WyrmsMantleAbility = "c7abc326d7724186a757370ad550da3c";
+    public const string TypeIdSorcerousSurgeAction = "4ba91798eea8405b9bbaeca58891db1b";
+    public const string TypeIdConduitSlotRestriction = "14479cc3651b47219ac4dda53b881c67";
+    public const string TypeIdCasterAscendant = "f8ecad87edb04a099c1bc6e61ace8a97";
+    public const string TypeIdWyrmsMantleAction = "8aa50964907c4b618be19837516ce4e9";
 }

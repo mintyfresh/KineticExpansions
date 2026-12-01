@@ -25,6 +25,7 @@ internal static class Conduit
         DraconicCatalog.Discover();
         ConduitBloodlines.ConfigureLate();
         ConduitTiers.ConfigureLate(ConduitBloodlines.ByColourFeature.Values);
+        ConduitInfusions.ConfigureLate(ConduitBloodlines.ByColourFeature.Values.ToList());
     }
 
     internal static void ConfigureArchetype()

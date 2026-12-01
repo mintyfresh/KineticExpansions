@@ -130,6 +130,10 @@ internal static class ConduitTiers
         var blasts = DraconicCatalog.BlastBasesByEnergy.TryGetValue(b.Energy, out var list)
             ? list.Select(g => (Blueprint<BlueprintAbilityReference>)g).ToList()
             : new List<Blueprint<BlueprintAbilityReference>>();
+        if (b.Breath != null)
+        {
+            blasts.Add(ConduitInfusions.BreathBurstBase(b)); // Breath Burst is this bloodline's energy blast too.
+        }
 
         var onActivate = ActionsBuilder.New().ApplyBuffPermanentFixed(Guids.ConduitFrightfulPresenceBuff, asChild: true);
         if (b.WingsBuffGuid != null)

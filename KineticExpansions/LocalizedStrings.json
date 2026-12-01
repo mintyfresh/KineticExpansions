@@ -374,5 +374,61 @@
   {
     "Key": "Conduit.DraconicRelease.Description",
     "enGB": "At 4th level, a draconic conduit can release the power building in her blood through her spells. While this ability is active, the first time each {g|Encyclopedia:Combat_Round}round{/g} she casts a draconic conduit {g|Encyclopedia:Spell}spell{/g}, she removes a number of points of burn equal to the spell's level, starting with any burn above her maximum. This is the only way she can remove burn in combat, and removing burn can end her bloodline tiers."
+  },
+  {
+    "Key": "Conduit.SorcerousSurge.Name",
+    "enGB": "Sorcerous Surge"
+  },
+  {
+    "Key": "Conduit.SorcerousSurge.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 0\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nWhen you use this infusion, you expend one of your draconic conduit {g|Encyclopedia:Spell}spell{/g} slots of a level you choose. Your kinetic blast deals an additional {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type per level of the expended slot. While you are in draconic ascendance, these dice are d8s and the damage ignores energy resistance, but not immunity."
+  },
+  {
+    "Key": "Conduit.SorcerousSurge1.Name",
+    "enGB": "Sorcerous Surge — 1st Level"
+  },
+  {
+    "Key": "Conduit.SorcerousSurge2.Name",
+    "enGB": "Sorcerous Surge — 2nd Level"
+  },
+  {
+    "Key": "Conduit.SorcerousSurge3.Name",
+    "enGB": "Sorcerous Surge — 3rd Level"
+  },
+  {
+    "Key": "Conduit.SorcerousSurge4.Name",
+    "enGB": "Sorcerous Surge — 4th Level"
+  },
+  {
+    "Key": "Conduit.BreathBurst.Name",
+    "enGB": "Breath Burst"
+  },
+  {
+    "Key": "Conduit.BreathBurst.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: your bloodline's energy blast\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Reflex half\nYou release your energy blast in the shape of your dragon's breath. If your dragon breathes a cone, the blast fills a 20-foot-radius burst centered on a point within 60 feet. If it breathes a line, the blast fills a 120-foot line. The blast deals its normal {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type to every creature in the area. While you are in draconic ascendance, the area is 50% larger and the blast affects only your enemies."
+  },
+  {
+    "Key": "Conduit.BreathBurstAscendant.Name",
+    "enGB": "Breath Burst — Ascendant"
+  },
+  {
+    "Key": "Conduit.FrightfulBlast.Name",
+    "enGB": "Frightful Blast"
+  },
+  {
+    "Key": "Conduit.FrightfulBlast.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 5\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Will negates\nA creature damaged by your kinetic blast must succeed at a Will {g|Encyclopedia:Saving_Throw}saving throw{/g} or be {g|ConditionShaken}shaken{/g} for 1d4 {g|Encyclopedia:Combat_Round}rounds{/g}. While you are in draconic ascendance, a creature that fails its save is {g|ConditionFrightened}frightened{/g} for 1d4 rounds instead, and a creature that succeeds is shaken for 1 round."
+  },
+  {
+    "Key": "Conduit.WyrmsMantle.Name",
+    "enGB": "Wyrm's Mantle"
+  },
+  {
+    "Key": "Conduit.WyrmsMantle.Description",
+    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour kinetic blast deals no damage. Instead, it wraps an ally in draconic power. For 1 {g|Encyclopedia:Combat_Round}round{/g} per kineticist level, the ally gains a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} equal to your current draconic scales bonus and resistance 10 to your bloodline's energy type. While you are in draconic ascendance, the resistance is 20 and the ally is also immune to fear."
+  },
+  {
+    "Key": "Conduit.WyrmsMantleBuff.Description",
+    "enGB": "This creature is wrapped in draconic power, gaining a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} and resistance to the draconic conduit's bloodline energy type."
   }
 ]

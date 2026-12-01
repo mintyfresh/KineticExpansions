@@ -19,7 +19,7 @@ using Kingmaker.UnitLogic.Mechanics.Actions;
 namespace KineticExpansions.Conduit;
 
 /// <summary>A draconic bloodline found at load time, with what the Conduit needs from it.</summary>
-internal sealed record DiscoveredBloodline(string ProgressionGuid, string Energy, bool IsCone, string WingsBuffGuid, BlueprintProgression Progression);
+internal sealed record DiscoveredBloodline(string ProgressionGuid, string Energy, bool IsCone, string WingsBuffGuid, BlueprintProgression Progression, BlueprintAbility Breath);
 
 /// <summary>
 /// Discovers, from loaded blueprints, which energies each first element's blasts deal, which draconic
@@ -100,7 +100,7 @@ internal static class DraconicCatalog
             var breath = abilities.FirstOrDefault(a => a.name.Contains("Breath")) ?? abilities.FirstOrDefault(a => a.GetComponent<AbilityDeliverProjectile>() != null);
             bool isCone = breath?.GetComponent<AbilityDeliverProjectile>()?.Type != AbilityProjectileType.Line;
             var wings = facts.OfType<BlueprintActivatableAbility>().FirstOrDefault(a => a.Group == ActivatableAbilityGroup.Wings);
-            result.Add(new DiscoveredBloodline(progression.AssetGuid.ToString(), energy, isCone, wings?.Buff?.AssetGuid.ToString(), progression));
+            result.Add(new DiscoveredBloodline(progression.AssetGuid.ToString(), energy, isCone, wings?.Buff?.AssetGuid.ToString(), progression, breath));
         }
         return result;
     }
