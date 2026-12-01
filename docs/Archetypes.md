@@ -266,7 +266,7 @@ All base kineticist infusions stay available. These are added, and each one impr
 
 - Prune the alchemist list after playtesting if any spell is a poor fit for a Charisma caster.
 - Draconic Release sheds the full spell level for now; playtest, and drop to half the spell level (rounded up) if burn recovery is too strong.
-- Acid colours: pair black, green and copper dragons with an acid counterpart to water, as ice is for cold. Planned separately.
+- Acid colours: pair black, green and copper dragons with the new Acid element. Designed in [Blasts.md](Blasts.md).
 
 ### Changes from the original spec
 
