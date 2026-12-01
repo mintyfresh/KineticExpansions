@@ -48,6 +48,18 @@ internal static class ChirurgeonKee
             new FormGuids(Guids.RestorativeWinterLifeline, Guids.RestorativeWinterMendingWave, Guids.RestorativeWinterLingeringMend, Guids.RestorativeWinterPurgingFlow, Guids.RestorativeWinterSecondBreath)),
     };
 
+    /// <summary>Rot (acid + wood), built by the acid element's late step when KEE is present: heals the living.</summary>
+    private static IEnumerable<HealingBlast> AcidRot()
+    {
+        if (Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.Rot, out var rot))
+        {
+            yield return new HealingBlast("Rot", Guids.RotBlastFeature, rot.Plain.AssetGuid.ToString(), HealsWhom.Living,
+                Guids.RestorativeRotBase, Guids.RestorativeRotAbility,
+                new FormGuids(Guids.RestorativeRotLifeline, Guids.RestorativeRotMendingWave, Guids.RestorativeRotLingeringMend,
+                    Guids.RestorativeRotPurgingFlow, Guids.RestorativeRotSecondBreath));
+        }
+    }
+
     public static void Configure()
     {
         if (!BlueprintTool.TryGet<BlueprintFeature>(ElementalFocusWood, out _))
@@ -68,7 +80,7 @@ internal static class ChirurgeonKee
 
         int basesBefore = HealingBlasts.AllRestorativeBases.Count;
         int abilitiesBefore = HealingBlasts.AllRestorativeAbilities.Count;
-        var present = Blasts.Where(b => BlueprintTool.TryGet<BlueprintAbility>(b.BlastAbility, out _)).ToList();
+        var present = Blasts.Concat(AcidRot()).Where(b => BlueprintTool.TryGet<BlueprintAbility>(b.BlastAbility, out _)).ToList();
         foreach (var blast in present)
         {
             HealingBlasts.Create(blast);

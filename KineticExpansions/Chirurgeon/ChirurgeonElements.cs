@@ -18,6 +18,13 @@ internal static class ChirurgeonElements
         ProgressionConfigurator.For(GameRefs.ElementalFocusEarth)
             .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
             .Configure();
+        // Acid isn't a healing element either (its composites heal only through a healing partner).
+        if (BlueprintCore.Utils.BlueprintTool.TryGet<Kingmaker.Blueprints.Classes.BlueprintProgression>(Guids.AcidFocus, out _))
+        {
+            ProgressionConfigurator.For(Guids.AcidFocus)
+                .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
+                .Configure();
+        }
 
         // Air must lead to electric blast: a Chirurgeon may take plain air blast only once it already
         // has electric blast. Other kineticists are unaffected.

@@ -306,4 +306,24 @@ internal static class Guids
     public const string CorrodingPenaltyBuff = "bf5ca6d6f7294887a19602fd35631bf4";
     public const string AcidPoolFeature = "e5341ad8169741f08a471cda044d172e";
     public const string TypeIdRefreshBuffEndTime = "020f82b92f534278a550b198eae73820";
+    public const string DecayBlastBase = "f2777645048c47a68ef345cfec03ddbd";
+    public const string DecayBlastFeature = "4baeabbfd40c444282012a8ff04572f6";
+    public const string DecayKineticBladeFeature = "374cda306bdd43c2a4e59d528503458d";
+    public const string RotBlastBase = "7a85cb1b8b36466d8acea627996b2ca9";
+    public const string RotBlastFeature = "6fae539a456543d1ac8fa03a3c202af8";
+    public const string RotKineticBladeFeature = "1a5a41d36cfd46b9b0ae1f1860038397";
+    public const string RestorativeCorrosiveTideBase = "726300d97a7b453f9b029ea5405e667f";
+    public const string RestorativeCorrosiveTideAbility = "c9f94fcad6df47088bfa17f05b2cd27f";
+    public const string RestorativeCorrosiveTideLifeline = "cd0c2146cb3046b68788af2978ef4b8e";
+    public const string RestorativeCorrosiveTideMendingWave = "fd4e13ece6394723ab37bd1eedca9bea";
+    public const string RestorativeCorrosiveTideLingeringMend = "c76472e0e9e34e1f8f60f9f8784f97cc";
+    public const string RestorativeCorrosiveTidePurgingFlow = "10f39ecac24c435dbb6ebc4572be8744";
+    public const string RestorativeCorrosiveTideSecondBreath = "fda213f9955b412bb799841ae8d76249";
+    public const string RestorativeRotBase = "19b1942a694848f399d550d6fdf4d6c3";
+    public const string RestorativeRotAbility = "c8524223b9ad446e84da9f0264321faf";
+    public const string RestorativeRotLifeline = "5fcc7d73602045bc82c19c0aa714d632";
+    public const string RestorativeRotMendingWave = "5e419aa11413487dafd09773f801cb27";
+    public const string RestorativeRotLingeringMend = "abfedd879856439884a32bdfb11e15fa";
+    public const string RestorativeRotPurgingFlow = "053d2df3774e403bb45141854c999c20";
+    public const string RestorativeRotSecondBreath = "640fd6adbd7e498e90db5e58d42ab911";
 }

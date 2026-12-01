@@ -63,11 +63,27 @@ internal static class HealingBlasts
 
     public static void Configure()
     {
-        foreach (var blast in BaseGame)
+        var all = BaseGame.Concat(AcidHealing()).ToList();
+        foreach (var blast in all)
         {
             Create(blast);
         }
-        ConfigureFeature(BaseGame);
+        ConfigureFeature(all);
+    }
+
+    /// <summary>
+    /// The acid composite with a healing partner: Corrosive Tide (acid + water) heals the living. Only when the
+    /// acid element built it; acid itself is not a healing element.
+    /// </summary>
+    private static IEnumerable<HealingBlast> AcidHealing()
+    {
+        if (Acid.AcidBlasts.Built.TryGetValue(Acid.AcidBlastKey.CorrosiveTide, out var tide))
+        {
+            yield return new HealingBlast("CorrosiveTide", Guids.CorrosiveTideBlastFeature, tide.Plain.AssetGuid.ToString(), HealsWhom.Living,
+                Guids.RestorativeCorrosiveTideBase, Guids.RestorativeCorrosiveTideAbility,
+                new FormGuids(Guids.RestorativeCorrosiveTideLifeline, Guids.RestorativeCorrosiveTideMendingWave, Guids.RestorativeCorrosiveTideLingeringMend,
+                    Guids.RestorativeCorrosiveTidePurgingFlow, Guids.RestorativeCorrosiveTideSecondBreath));
+        }
     }
 
     /// <summary>Source-blast values a Restorative variant copies.</summary>

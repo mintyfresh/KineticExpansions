@@ -70,6 +70,47 @@ internal static class Acid
     /// <summary>Steps that need other mods' content (KEE). Runs before the archetypes' late steps.</summary>
     public static void ConfigureLate()
     {
+        // KEE's blast features (blueprints.txt, KEE 3.3.2). Decay needs a void blast, Rot the wood blast.
+        const string gravityBlast = "969553ee365642bf9389604cf52b6035";
+        const string negativeBlast = "b8d46890ceaa4b6c878d9cce68894ff4";
+        const string woodBlast = "b8d12c67c67a44c383382b5e62b4460d";
+        const string magmaBase = "8c25f52fce5113a4491229fd1265fc3c";
+        const string magmaFeature = "408b25c6d9f223b41b935e6ec550e88d";
+        bool Has(string guid) => BlueprintTool.TryGet<BlueprintFeature>(guid, out _);
+
+        var voidBlasts = new[] { gravityBlast, negativeBlast }.Where(Has).ToList();
+        if (voidBlasts.Count > 0)
+        {
+            var decay = AcidBlasts.Build(AcidBlastKey.Decay, () => AcidComposites.Physical("Decay", AcidBlastKey.Decay,
+                magmaBase, magmaFeature, Guids.DecayBlastBase, Guids.DecayBlastFeature, Guids.DecayKineticBladeFeature,
+                Kingmaker.Enums.Damage.DamageEnergyType.Fire) with
+            {
+                // Half acid, half negative energy: Magma's fire half becomes acid, its bludgeoning half negative.
+                Damage = DamageRewrite.Energy(Kingmaker.Enums.Damage.DamageEnergyType.Fire, Kingmaker.Enums.Damage.DamageEnergyType.Acid)
+                    .Then(DamageRewrite.PhysicalToEnergy(Kingmaker.Enums.Damage.DamageEnergyType.NegativeEnergy)),
+            });
+            if (decay != null)
+            {
+                // Either void blast with acid grants it; the copied conditional won't grant it twice.
+                foreach (var blast in voidBlasts)
+                {
+                    AcidComposites.AddCompositeConditional(Guids.DecayBlastFeature, Guids.AcidBlastProgression, blast);
+                }
+                BlastIntegration.Register(decay);
+            }
+        }
+        if (Has(woodBlast))
+        {
+            var rot = AcidBlasts.Build(AcidBlastKey.Rot, () => AcidComposites.Physical("Rot", AcidBlastKey.Rot,
+                magmaBase, magmaFeature, Guids.RotBlastBase, Guids.RotBlastFeature, Guids.RotKineticBladeFeature,
+                Kingmaker.Enums.Damage.DamageEnergyType.Fire));
+            if (rot != null)
+            {
+                AcidComposites.AddCompositeConditional(Guids.RotBlastFeature, Guids.AcidBlastProgression, woodBlast);
+                BlastIntegration.Register(rot);
+            }
+        }
+        Main.Log.Log($"Acid: KEE composites {(voidBlasts.Count > 0 || Has(woodBlast) ? "built" : "skipped (KEE not found)")}");
     }
 
     private static void ConfigureElement()
