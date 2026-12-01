@@ -51,6 +51,7 @@ internal static class ConduitBurn
             .AddAbilityResources(resource: BurnPerRoundResource, amount: 0, restoreAmount: false, restoreOnLevelUp: true)
             .AddKineticistBurnValueChangedTrigger(ActionsBuilder.New().ApplyBuffPermanentFixed(Guids.ConduitBurnBuff, asChild: true))
             .AddComponent(new ConduitTierController())
+            .AddComponent(new ConduitSpellBonus())
             .Configure();
 
         FeatureConfigurator.New("ConduitMindOverMatter", Guids.ConduitMindOverMatter)

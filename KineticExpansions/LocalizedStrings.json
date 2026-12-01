@@ -354,5 +354,17 @@
   {
     "Key": "Conduit.Overburn.Description",
     "enGB": "This draconic conduit has accepted burn beyond her maximum. For each point of burn above her maximum, she gains a +1 {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Charisma}Charisma{/g} and takes a –1 {g|Encyclopedia:Penalty}penalty{/g} to {g|Encyclopedia:Constitution}Constitution{/g} (or {g|Encyclopedia:Wisdom}Wisdom{/g} if she is undead), which can't reduce that score below 1. Burn above her maximum is removed when combat ends."
+  },
+  {
+    "Key": "Conduit.Spellbook.Name",
+    "enGB": "Draconic Conduit"
+  },
+  {
+    "Key": "Conduit.BloodlineSpells.Name",
+    "enGB": "Draconic Spellcasting"
+  },
+  {
+    "Key": "Conduit.BloodlineSpells.Description",
+    "enGB": "At 4th level, a draconic conduit gains the ability to cast a small number of {g|Encyclopedia:Spell}spells{/g} drawn from her dragon blood. She casts spells spontaneously, using {g|Encyclopedia:Charisma}Charisma{/g} to determine her spell {g|Encyclopedia:DC}DCs{/g} and bonus spells, and gains spell slots as a paladin of her kineticist level. Her {g|Encyclopedia:Caster_Level}caster level{/g} is equal to her kineticist level – 3.\nShe knows one spell of each spell level she can cast from the alchemist spell list, plus the draconic bloodline spell of that level: {g|SpellsMageArmor}mage armor{/g}, {g|SpellsResistEnergy}resist energy{/g}, {g|SpellsDispelMagic}dispel magic{/g}, and {g|SpellsFear}fear{/g}.\nThis ability replaces the utility wild talents gained at 4th, 8th, 12th, and 16th levels."
   }
 ]
