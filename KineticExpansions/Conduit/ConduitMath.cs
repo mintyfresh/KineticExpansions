@@ -72,17 +72,7 @@ internal static class ConduitMath
     /// A stable blueprint GUID for something generated per discovered source (a bloodline, an energy).
     /// The same prefix and source always give the same GUID, so saves keep working.
     /// </summary>
-    public static string DerivedGuid(string prefix, string source)
-    {
-        using var md5 = MD5.Create();
-        byte[] hash = md5.ComputeHash(Encoding.UTF8.GetBytes($"KineticExpansions:{prefix}:{source.ToLowerInvariant()}"));
-        var text = new StringBuilder(32);
-        foreach (byte b in hash)
-        {
-            text.Append(b.ToString("x2"));
-        }
-        return text.ToString();
-    }
+    public static string DerivedGuid(string prefix, string source) => DerivedGuids.Of(prefix, source);
 
     private static int CeilDiv(int value, int divisor) => (value + divisor - 1) / divisor;
 }

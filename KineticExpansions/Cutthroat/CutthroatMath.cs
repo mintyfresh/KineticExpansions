@@ -1,0 +1,64 @@
+using System;
+
+namespace KineticExpansions.Cutthroat;
+
+/// <summary>How an off-hand charged blast's damage-dice rank config halves the main hand's dice.</summary>
+public enum OffHandProgression
+{
+    Div2,
+    AsIs,
+    Multiply,
+}
+
+/// <summary>
+/// Game-independent rules arithmetic for the Kinetic Cutthroat. Kept free of game types so the test project
+/// can compile it directly.
+/// </summary>
+internal static class CutthroatMath
+{
+    /// <summary>Precision Overflow's sneak attack dice: 1.5 per point of burn, rounded down, capped at kineticist level.</summary>
+    public static int PrecisionDice(int burn, int kineticistLevel)
+    {
+        int b = Math.Max(0, burn);
+        return Math.Max(0, Math.Min(b + b / 2, kineticistLevel));
+    }
+
+    /// <summary>Opportunist's Flow: the next infusion costs 1 less burn, 2 less from 11th level.</summary>
+    public static int FlowDiscount(int kineticistLevel) => kineticistLevel >= 11 ? 2 : 1;
+
+    /// <summary>Death by a Thousand Cuts: -1 attack and AC per stack, at most -5.</summary>
+    public static int ThousandCutsPenalty(int stacks) => Math.Min(Math.Max(0, stacks), 5);
+
+    /// <summary>
+    /// Charged Steel works with light weapons only, never natural weapons, unarmed strikes or kinetic blades
+    /// (which already carry their blast, so charging them would add it twice).
+    /// </summary>
+    public static bool QualifiesForChargedSteel(bool isLight, bool isNatural, bool isUnarmed, bool isKineticBlast) =>
+        isLight && !isNatural && !isUnarmed && !isKineticBlast;
+
+    /// <summary>Burn a charged hit costs: the blast's burn (0 for simple blasts), once per round.</summary>
+    public static int ChargeCost(int blastBurnCost, bool alreadyPaidThisRound) =>
+        alreadyPaidThisRound ? 0 : Math.Max(0, blastBurnCost);
+
+    /// <summary>Whether the cost fits within the burn the Cutthroat may still accept this round.</summary>
+    public static bool CanCharge(int cost, int leftBurnThisRound) => cost <= leftBurnThisRound;
+
+    public static int OffHandDice(int mainHandDice) => Math.Max(0, mainHandDice) / 2;
+
+    /// <summary>
+    /// The off-hand rank config giving floor(main dice / 2), where main dice = blast rank x N:
+    /// AsIs or x1 becomes Div2, x2 becomes AsIs, other xN become xN/2 (odd N rounds down; no blast uses one).
+    /// </summary>
+    public static (OffHandProgression progression, int step) OffHandRankStep(bool multiplyByModifier, int stepLevel)
+    {
+        if (!multiplyByModifier || stepLevel <= 1)
+        {
+            return (OffHandProgression.Div2, 0);
+        }
+        if (stepLevel == 2)
+        {
+            return (OffHandProgression.AsIs, 0);
+        }
+        return (OffHandProgression.Multiply, stepLevel / 2);
+    }
+}

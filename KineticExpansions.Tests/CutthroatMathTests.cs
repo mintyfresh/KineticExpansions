@@ -1,0 +1,91 @@
+using KineticExpansions.Cutthroat;
+using static KineticExpansions.Cutthroat.CutthroatMath;
+
+namespace KineticExpansions.Tests;
+
+public class CutthroatMathTests
+{
+    [Theory]
+    [InlineData(0, 10, 0)]
+    [InlineData(1, 10, 1)]
+    [InlineData(2, 10, 3)]
+    [InlineData(5, 10, 7)]
+    [InlineData(8, 10, 10)]
+    [InlineData(8, 20, 12)]
+    public void PrecisionDice_OneAndAHalfPerBurnCappedAtLevel(int burn, int level, int expected)
+    {
+        Assert.Equal(expected, PrecisionDice(burn, level));
+    }
+
+    [Theory]
+    [InlineData(10, 1)]
+    [InlineData(11, 2)]
+    public void FlowDiscount_TwoFromEleventh(int level, int expected)
+    {
+        Assert.Equal(expected, FlowDiscount(level));
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(3, 3)]
+    [InlineData(9, 5)]
+    public void ThousandCutsPenalty_CapsAtFive(int stacks, int expected)
+    {
+        Assert.Equal(expected, ThousandCutsPenalty(stacks));
+    }
+
+    [Theory]
+    [InlineData(true, false, false, false, true)]
+    [InlineData(true, true, false, false, false)]
+    [InlineData(true, false, true, false, false)]
+    [InlineData(true, false, false, true, false)]
+    [InlineData(false, false, false, false, false)]
+    public void QualifiesForChargedSteel_LightRealWeaponsOnly(bool light, bool natural, bool unarmed, bool kineticBlast, bool expected)
+    {
+        Assert.Equal(expected, QualifiesForChargedSteel(light, natural, unarmed, kineticBlast));
+    }
+
+    [Theory]
+    [InlineData(0, false, 0)]
+    [InlineData(2, false, 2)]
+    [InlineData(2, true, 0)]
+    public void ChargeCost_OncePerRound(int blastBurn, bool paid, int expected)
+    {
+        Assert.Equal(expected, ChargeCost(blastBurn, paid));
+    }
+
+    [Theory]
+    [InlineData(2, 1, false)]
+    [InlineData(2, 2, true)]
+    [InlineData(0, 0, true)]
+    public void CanCharge_WithinRoundLimit(int cost, int left, bool expected)
+    {
+        Assert.Equal(expected, CanCharge(cost, left));
+    }
+
+    [Theory]
+    [InlineData(5, 2)]
+    [InlineData(10, 5)]
+    [InlineData(1, 0)]
+    [InlineData(0, 0)]
+    public void OffHandDice_HalfRoundedDown(int main, int expected)
+    {
+        Assert.Equal(expected, OffHandDice(main));
+    }
+
+    [Theory]
+    [InlineData(false, 0, OffHandProgression.Div2, 0)]
+    [InlineData(true, 1, OffHandProgression.Div2, 0)]
+    [InlineData(true, 2, OffHandProgression.AsIs, 0)]
+    [InlineData(true, 4, OffHandProgression.Multiply, 2)]
+    public void OffHandRankStep_HalvesMainDice(bool multiply, int step, OffHandProgression progression, int newStep)
+    {
+        Assert.Equal((progression, newStep), OffHandRankStep(multiply, step));
+    }
+
+    [Fact]
+    public void DerivedGuid_UnchangedFromConduit()
+    {
+        Assert.Equal("d3d6bae835880e3d9164f6d2acba8af1", DerivedGuids.Of("Conduit.Colour", "8c6e5b3cf12f71e43949f52c41ae70a8"));
+    }
+}
