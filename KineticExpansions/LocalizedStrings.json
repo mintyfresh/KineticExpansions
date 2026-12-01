@@ -594,5 +594,41 @@
   {
     "Key": "Dissolution.Description",
     "enGB": "This creature's resistance to every type of {g|Encyclopedia:Energy_Damage}energy damage{/g} is reduced."
+  },
+  {
+    "Key": "Sludge.Name",
+    "enGB": "Sludge Blast"
+  },
+  {
+    "Key": "Sludge.Description",
+    "enGB": "Elements: acid and earth\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: acid blast, earth blast\nBlast Type: physical\nDamage: half {g|Encyclopedia:Damage_Type}bludgeoning{/g}, half {g|Encyclopedia:Energy_Damage}acid{/g}\nYou soak earth in acid and hurl the clinging sludge at a single foe. The target must succeed at a {g|Encyclopedia:Saving_Throw}Reflex saving throw{/g} or become {g|ConditionEntangled}entangled{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
+  },
+  {
+    "Key": "Sludge.Blade.Name",
+    "enGB": "Sludge Blast — Kinetic Blade"
+  },
+  {
+    "Key": "CorrosiveTide.Name",
+    "enGB": "Corrosive Tide Blast"
+  },
+  {
+    "Key": "CorrosiveTide.Description",
+    "enGB": "Elements: acid and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: acid blast, water blast\nBlast Type: physical\nDamage: half {g|Encyclopedia:Damage_Type}bludgeoning{/g}, half {g|Encyclopedia:Energy_Damage}acid{/g}\nYou slam a single foe with a wave of acid-laced water. The target must succeed at a {g|Encyclopedia:Saving_Throw}Reflex saving throw{/g} or be pushed 5 feet away from you."
+  },
+  {
+    "Key": "CorrosiveTide.Blade.Name",
+    "enGB": "Corrosive Tide Blast — Kinetic Blade"
+  },
+  {
+    "Key": "AcidStorm.Name",
+    "enGB": "Acid Storm Blast"
+  },
+  {
+    "Key": "AcidStorm.Description",
+    "enGB": "Elements: acid and air\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: acid blast, air blast\nBlast Type: physical\nDamage: half {g|Encyclopedia:Damage_Type}piercing{/g}, half {g|Encyclopedia:Energy_Damage}acid{/g}\nYou unleash a howling wind laced with stinging droplets of acid at a single foe."
+  },
+  {
+    "Key": "AcidStorm.Blade.Name",
+    "enGB": "Acid Storm Blast — Kinetic Blade"
   }
 ]

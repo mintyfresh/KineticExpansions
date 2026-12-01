@@ -286,4 +286,13 @@ internal static class Guids
     public const string SearingAcidBlastFeature = "ed3004fb35ee4d46bea3c2c7390538ac";
     public const string SearingAcidKineticBladeFeature = "02502995f90f4be981d60ba40cb29a86";
     public const string DissolutionBuff = "469e7f4a3d7e44f89d131a87184c00e8";
+    public const string SludgeBlastBase = "e43163648ac94e4d92d8a0415e0c63d8";
+    public const string SludgeBlastFeature = "9989b48e9c4f4d67a1e9b948e09111c2";
+    public const string SludgeKineticBladeFeature = "5973bb6c3f13450dadbbcdec78ea6986";
+    public const string CorrosiveTideBlastBase = "f5348f3206b34d36939a4a9cb2827338";
+    public const string CorrosiveTideBlastFeature = "6d0e5c6309c54dab9ec184e0016b6310";
+    public const string CorrosiveTideKineticBladeFeature = "e893cb7129ef4a04afc17bc372593a97";
+    public const string AcidStormBlastBase = "fb5a56035e3e4a36be66e70a7a8dbb42";
+    public const string AcidStormBlastFeature = "19f97b25587a4514ae3a804f957efe44";
+    public const string AcidStormKineticBladeFeature = "539ffde953d949e5b28d7ca31a52e8b7";
 }

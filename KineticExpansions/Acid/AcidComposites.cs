@@ -11,6 +11,8 @@ using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Mechanics.Actions;
 using Kingmaker.UnitLogic.Mechanics.Components;
 using Kingmaker.UnitLogic.Mechanics.Conditions;
+using BlueprintCore.Actions.Builder.BasicEx;
+using BlueprintCore.Actions.Builder.ContextEx;
 using KineticExpansions.Blasts;
 
 namespace KineticExpansions.Acid;
@@ -79,6 +81,84 @@ internal static class AcidComposites
             AddCompositeConditional(Guids.SearingAcidBlastFeature, FireBlastProgression, Guids.AcidBlastProgression);
         }
     }
+
+    // Physical composite templates and their progressions.
+    private const string WaterBlastProgression = "e4027e0fec48e8048a172c6627d4eba9";
+    private const string AirBlastProgression = "6f1d86ae43adf1049834457ce5264003";
+    private const string EntanglingEffectBuff = "23ae079877c3326419d015daebf447db";
+
+    /// <summary>Sludge, Corrosive Tide and Acid Storm: half physical, half acid.</summary>
+    public static void ConfigurePhysical()
+    {
+        // Every projectile becomes acid's; lines and the Spray cone become acid's line and cone; Wall and
+        // blade effects reuse acid's tinted water ones; Deadly Earth and Cloud tint their own effect.
+        foreach (var projectile in new[] { "e3954fb66cad910408998a29a38fd926", "bc49ca6e75929ff469711761c36229b1", "76678c1d607067b4f9e035d54ec08f67" })
+        {
+            AcidVisuals.MapProjectile(projectile, Guids.AcidProjectile);
+        }
+        foreach (var line in new[] { "568fede5d2d440146b58c76645588ecd", "9f395f5ccfc3b8a44b62e2ec3a36fb52", "ab5cc0b286c3e8d4db125954b874f34a" })
+        {
+            AcidVisuals.MapProjectile(line, Guids.AcidLineProjectile);
+        }
+        AcidVisuals.MapProjectile("7c469bab1991217479dcfd9d110e48b2", Guids.AcidConeProjectile);
+        foreach (var wall in new[] { "8685f62931b2d8941bf2bfbd0dcf948c", "65aff92dafa2d7348b3df7f02c2e4bd1", "18b2fffb9234ff948b264e5482044824" })
+        {
+            AcidVisuals.Assets[wall] = AcidVisuals.Assets["098a29fefbbc4564281afa5a6887cd2c"];
+        }
+        foreach (var blade in new[] { "2491c436c44e98744b220e2a352454bc", "f04f564365ca488428a7e87ca21230b4", "6abb9f012f5eb8845855eeaf0cd651a9" })
+        {
+            AcidVisuals.Assets[blade] = AcidVisuals.Assets["98080b9ed84b7d845bc9549e99652048"];
+        }
+        AcidVisuals.TintInPlace("fc81af45e81426e4f9772ef5b4a53bb0"); // Deadly Earth (Magma)
+        AcidVisuals.TintInPlace("da2fe32ed4e64c948965127b89524ddc"); // Cloud (Blizzard)
+
+        if (AcidBlasts.Build(AcidBlastKey.Sludge, () => Physical("Sludge", AcidBlastKey.Sludge,
+                "8c25f52fce5113a4491229fd1265fc3c", MagmaFeature, Guids.SludgeBlastBase, Guids.SludgeBlastFeature, Guids.SludgeKineticBladeFeature,
+                DamageEnergyType.Fire) with { Rider = SludgeRider }) != null)
+        {
+            AddCompositeConditional(Guids.SludgeBlastFeature, EarthBlastProgression, Guids.AcidBlastProgression);
+        }
+        if (AcidBlasts.Build(AcidBlastKey.CorrosiveTide, () => Physical("CorrosiveTide", AcidBlastKey.CorrosiveTide,
+                "4e2e066dd4dc8de4d8281ed5b3f4acb6", "9b7bf2754e2012e4dac135fd6c782fac", Guids.CorrosiveTideBlastBase, Guids.CorrosiveTideBlastFeature, Guids.CorrosiveTideKineticBladeFeature,
+                DamageEnergyType.Electricity) with { Rider = CorrosiveTideRider }) != null)
+        {
+            AddCompositeConditional(Guids.CorrosiveTideBlastFeature, WaterBlastProgression, Guids.AcidBlastProgression);
+        }
+        if (AcidBlasts.Build(AcidBlastKey.AcidStorm, () => Physical("AcidStorm", AcidBlastKey.AcidStorm,
+                "16617b8c20688e4438a803effeeee8a6", "52292a32bb5d0ab45a86621bac2c4c9a", Guids.AcidStormBlastBase, Guids.AcidStormBlastFeature, Guids.AcidStormKineticBladeFeature,
+                DamageEnergyType.Cold)) != null)
+        {
+            AddCompositeConditional(Guids.AcidStormBlastFeature, AirBlastProgression, Guids.AcidBlastProgression);
+        }
+    }
+
+    /// <summary>A physical composite whose energy half (<paramref name="energy"/>) becomes acid.</summary>
+    internal static BlastSpec Physical(string key, AcidBlastKey table, string templateBase, string templateFeature,
+        string baseGuid, string featureGuid, string bladeFeatureGuid, DamageEnergyType energy) => new(
+        Key: key,
+        TemplateBase: templateBase,
+        TemplateFeature: templateFeature,
+        BaseGuid: baseGuid,
+        FeatureGuid: featureGuid,
+        BladeFeatureGuid: bladeFeatureGuid,
+        Infusions: AcidInfusionTable.For(table),
+        Damage: DamageRewrite.Energy(energy, DamageEnergyType.Acid),
+        Descriptor: SpellDescriptor.Acid,
+        Projectiles: AcidVisuals.Projectiles,
+        Assets: AcidVisuals.Assets,
+        IconSource: AcidSplashIcon);
+
+    /// <summary>Sludge: Reflex or entangled for 1 round (the Entangling infusion's effect).</summary>
+    private static ActionList SludgeRider() =>
+        BlueprintCore.Actions.Builder.ActionsBuilder.New().SavingThrow(Kingmaker.EntitySystem.Stats.SavingThrowType.Reflex,
+            onResult: BlueprintCore.Actions.Builder.ActionsBuilder.New().ConditionalSaved(
+                failed: BlueprintCore.Actions.Builder.ActionsBuilder.New().ApplyBuff(EntanglingEffectBuff, BlueprintCore.Utils.Types.ContextDuration.Fixed(1)))).Build();
+
+    /// <summary>Corrosive Tide: Reflex or pushed 5 feet.</summary>
+    private static ActionList CorrosiveTideRider() =>
+        BlueprintCore.Actions.Builder.ActionsBuilder.New().SavingThrow(Kingmaker.EntitySystem.Stats.SavingThrowType.Reflex,
+            onResult: BlueprintCore.Actions.Builder.ActionsBuilder.New().ConditionalSaved(
+                failed: BlueprintCore.Actions.Builder.ActionsBuilder.New().Push(5, provokeAttackOfOpportunity: false))).Build();
 
     /// <summary>
     /// Blue Flame's Wall spawns a different area while Pure Flame is active; acid has no Pure Flame, so the

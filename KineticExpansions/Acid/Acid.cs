@@ -33,6 +33,7 @@ internal static class Acid
         }
         ConfigureElement();
         AcidComposites.ConfigureEnergy();
+        AcidComposites.ConfigurePhysical();
         AcidComposites.ConfigureExpandedElement();
         foreach (var blast in AcidBlasts.Built.Values)
         {
