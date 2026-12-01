@@ -16,6 +16,7 @@ internal static class GameRefs
     public const string RogueTalentSelection = "c074a5d615200494b8f2a9c845799d93";
     public const string AdvanceTalents = "a33b99f95322d6741af83e9381b2391c";
     public const string SneakAttack = "9b9eac6709e1c084cb18c3a366e0ec87";
+    public const string WeaponFinesse = "90e54424d682d104ab36436bd527af09";
     public const string GatherPowerAbilitiesFeature = "71f526b1d4b50b94582b0b9cbe12b0e0";
     public const string ElementalOverflowProgression = "86beb0391653faf43aec60d5ec05b538";
     public const string ElementalOverflowBonusFeature = "2496916d8465dbb4b9ddeafdf28c67d8";

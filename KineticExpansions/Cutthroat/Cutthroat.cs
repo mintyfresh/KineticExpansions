@@ -71,6 +71,8 @@ internal static class Cutthroat
             .AddToRemoveFeatures(3, GameRefs.ElementalOverflowBonusFeature)
             // Supercharge is part of Gather Power, which Opportunist's Flow replaces (as Kinetic Sharpshooter does).
             .AddToRemoveFeatures(11, GameRefs.Supercharge)
+            // Weapon Finesse at 1st level, granted the same way the rogue progression grants it.
+            .AddToAddFeatures(1, GameRefs.WeaponFinesse)
             .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag, Guids.PrecisionOverflowFeature, Guids.OpportunistsFlowFeature, Guids.ChargedSteelFeature)
             .AddToAddFeatures(10, GameRefs.AdvanceTalents);
         foreach (int level in TalentLevels)

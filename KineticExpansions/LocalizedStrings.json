@@ -445,7 +445,7 @@
   },
   {
     "Key": "Cutthroat.Proficiencies.Description",
-    "enGB": "Kinetic cutthroats are proficient with daggers, kukris, short swords, and starknives."
+    "enGB": "Kinetic cutthroats are proficient with daggers, kukris, short swords, and starknives. They also gain Weapon Finesse as a bonus {g|Encyclopedia:Feat}feat{/g}."
   },
   {
     "Key": "Cutthroat.SneakFlag.Name",
