@@ -114,6 +114,12 @@ internal static class CutthroatRogueCompat
                     rankConfigs++;
                 }
             }
+            // On an ability, the game's AbilityData.CalculateParams special-cases this exact calculator type;
+            // replacing it there would change the DC for every caster, rogues included. Buffs are safe.
+            if (fact is Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility)
+            {
+                continue;
+            }
             var components = fact.ComponentsArray;
             for (int i = 0; i < components.Length; i++)
             {

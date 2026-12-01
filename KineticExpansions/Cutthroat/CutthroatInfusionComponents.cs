@@ -86,8 +86,8 @@ public class ThousandCutsTrigger : UnitBuffComponentDelegate, IInitiatorRulebook
 }
 
 /// <summary>
-/// Opportunist's Edge lasts until the start of the Cutthroat's next turn: this feature's round tick (at the
-/// start of its turn in turn-based mode, every round in real time) removes it.
+/// Opportunist's Edge lasts until the start of the Cutthroat's next turn. In turn-based combat this feature's round tick (at the
+/// start of its turn) removes it; in real time its 1-round duration ends it (see CutthroatMath.EdgeExpiresOnTick).
 /// </summary>
 [TypeId(Guids.TypeIdOpportunistsEdgeExpiry)]
 public class OpportunistsEdgeExpiry : UnitFactComponentDelegate, ITickEachRound
@@ -96,6 +96,10 @@ public class OpportunistsEdgeExpiry : UnitFactComponentDelegate, ITickEachRound
 
     public void OnNewRound()
     {
+        if (!CutthroatMath.EdgeExpiresOnTick(TurnBased.Controllers.CombatController.IsInTurnBasedCombat(), Owner.IsInCombat))
+        {
+            return;
+        }
         edge ??= BlueprintTool.Get<BlueprintBuff>(Guids.OpportunistsEdgeBuff);
         Owner.Buffs.RemoveFact(edge);
     }

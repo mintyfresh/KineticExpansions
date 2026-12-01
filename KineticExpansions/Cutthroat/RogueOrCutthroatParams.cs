@@ -20,13 +20,14 @@ namespace KineticExpansions.Cutthroat;
 public class RogueOrCutthroatParams : ContextAbilityParamsCalculator
 {
     public StatType StatType = StatType.Charisma;
+    public bool UseKineticistMainStat;
 
     private static BlueprintCharacterClass rogue;
     private static BlueprintCharacterClass kineticist;
     private static BlueprintFeature flag;
 
     internal static RogueOrCutthroatParams From(ContextCalculateAbilityParamsBasedOnClass original) =>
-        new() { StatType = original.StatType };
+        new() { StatType = original.StatType, UseKineticistMainStat = original.UseKineticistMainStat };
 
     public override AbilityParams Calculate(MechanicsContext context)
     {
@@ -45,7 +46,9 @@ public class RogueOrCutthroatParams : ContextAbilityParamsCalculator
         var rule = ability != null
             ? new RuleCalculateAbilityParams(caster, ability)
             : new RuleCalculateAbilityParams(caster, context.AssociatedBlueprint, null);
-        rule.ReplaceStat = StatType;
+        rule.ReplaceStat = UseKineticistMainStat
+            ? caster.Get<Kingmaker.UnitLogic.Class.Kineticist.UnitPartKineticist>()?.MainStatType ?? StatType
+            : StatType;
         rule.ReplaceCasterLevel = level;
         rule.ReplaceSpellLevel = level / 2;
         return context.TriggerRule(rule).Result;

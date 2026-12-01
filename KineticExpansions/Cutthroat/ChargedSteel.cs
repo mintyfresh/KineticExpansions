@@ -85,8 +85,8 @@ internal static class ChargedSteel
             string toggle = DerivedGuids.Of("Cutthroat.ChargedSteelToggle", source);
             string buff = DerivedGuids.Of("Cutthroat.ChargedSteelBuff", source);
 
-            ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false);
-            ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true);
+            ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false, blastBurn);
+            ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true, blastBurn);
 
             BuffConfigurator.New($"ChargedSteelBuff{blast.name}", buff)
                 .SetDisplayName("Cutthroat.ChargedSteel.Name")
@@ -97,7 +97,6 @@ internal static class ChargedSteel
                     m_Blast = blast.ToReference<BlueprintAbilityReference>(),
                     m_MainHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(main),
                     m_OffHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(off),
-                    BlastBurnCost = blastBurn,
                 })
                 .Configure();
 
@@ -126,7 +125,7 @@ internal static class ChargedSteel
     /// A copy of a blast's blade-damage ability for Charged Steel: the weapon already dealt its own damage, so
     /// the copy doesn't add the weapon's damage modifiers again; the off-hand copy rolls half the dice.
     /// </summary>
-    private static void ChargedDamage(BlueprintAbility bladeDamage, BlueprintAbility blast, string guid, string name, bool offHand)
+    private static void ChargedDamage(BlueprintAbility bladeDamage, BlueprintAbility blast, string guid, string name, bool offHand, int blastBurn)
     {
         var ability = AbilityConfigurator.New(name, guid)
             .CopyFrom(bladeDamage, (Predicate<BlueprintComponent>)(_ => false))
@@ -152,6 +151,14 @@ internal static class ChargedSteel
                     _ => ContextRankProgression.MultiplyByModifier,
                 };
                 rank.m_StepLevel = step;
+            }
+            // The copy costs what the blast costs, so the game's burn pipeline (substance infusions, composite
+            // specialization, Opportunist's Flow) prices a charged hit like the blast itself.
+            if (component is AbilityKineticist kinetic)
+            {
+                kinetic.BlastBurnCost = blastBurn;
+                kinetic.InfusionBurnCost = 0;
+                kinetic.WildTalentBurnCost = 0;
             }
             ability.AddComponent(component);
         }

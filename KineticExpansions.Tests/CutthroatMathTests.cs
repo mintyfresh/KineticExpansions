@@ -83,6 +83,16 @@ public class CutthroatMathTests
         Assert.Equal((progression, newStep), OffHandRankStep(multiply, step));
     }
 
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(false, false, false)]
+    public void EdgeExpiresOnTick_OnlyAtTurnStartInTurnBasedCombat(bool turnBased, bool inCombat, bool expected)
+    {
+        Assert.Equal(expected, EdgeExpiresOnTick(turnBased, inCombat));
+    }
+
     [Fact]
     public void DerivedGuid_UnchangedFromConduit()
     {

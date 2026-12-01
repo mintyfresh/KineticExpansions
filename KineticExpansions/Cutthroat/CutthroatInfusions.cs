@@ -27,6 +27,7 @@ internal static class CutthroatInfusions
 {
     private const string FeintAbility = "1bb6f0b196aa457ba80bdb312dc64952";
     private const string FeintBuffEnemyAC = "4cf41187a0764c51b86ce1f28df7de97";
+    private const string FeintPropertyBAB = "e7b2296d485e4c25b4c745d5a7fe42cb";
     private const string BladeFromShadowsAbility = "6f0e5b1ae2b54453b02471698c57d88d";
 
     private sealed record Infusion(string Key, string Feature, string Ability, int Level, int Burn, string Icon);
@@ -103,11 +104,20 @@ internal static class CutthroatInfusions
     /// </summary>
     private static void FeintAttack()
     {
-        var feint = BlueprintTool.Get<BlueprintAbility>(FeintAbility);
-        var check = feint.GetComponent<AbilityEffectRunAction>().Actions.Actions.OfType<ContextActionSkillCheck>().First();
-        var ourCheck = ElementCloner.Clone(check);
-        ourCheck.Success = ActionsBuilder.New().ApplyBuff(FeintBuffEnemyAC, ContextDuration.Fixed(1)).Build();
-        ourCheck.Failure = ActionsBuilder.New().Build();
+        // The game's feint check: Bluff (shown as Persuasion) against the target's feint DC. Built here rather
+        // than copied from FeintAbility, whose checks are nested in a chain of feat conditionals.
+        var ourCheck = new ContextActionSkillCheck
+        {
+            Stat = StatType.CheckBluff,
+            UseCustomDC = true,
+            CustomDC = new Kingmaker.UnitLogic.Mechanics.ContextValue
+            {
+                ValueType = Kingmaker.UnitLogic.Mechanics.ContextValueType.TargetCustomProperty,
+                m_CustomProperty = BlueprintTool.GetRef<BlueprintUnitPropertyReference>(FeintPropertyBAB),
+            },
+            Success = ActionsBuilder.New().ApplyBuff(FeintBuffEnemyAC, ContextDuration.Fixed(1)).Build(),
+            Failure = ActionsBuilder.New().Build(),
+        };
 
         Ability(Feint, AbilityRange.Weapon, UnitCommand.CommandType.Standard)
             .SetCanTargetEnemies(true)

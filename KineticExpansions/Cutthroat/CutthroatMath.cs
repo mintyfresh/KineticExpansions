@@ -46,6 +46,13 @@ internal static class CutthroatMath
     public static int OffHandDice(int mainHandDice) => Math.Max(0, mainHandDice) / 2;
 
     /// <summary>
+    /// Opportunist's Edge ends at the start of the Cutthroat's next turn. Only turn-based combat ticks at the
+    /// unit's turn start; in real time the round tick runs on a timer unrelated to when Edge was used, so
+    /// there the buff's own 1-round duration ends it instead.
+    /// </summary>
+    public static bool EdgeExpiresOnTick(bool turnBased, bool inCombat) => turnBased && inCombat;
+
+    /// <summary>
     /// The off-hand rank config giving floor(main dice / 2), where main dice = blast rank x N:
     /// AsIs or x1 becomes Div2, x2 becomes AsIs, other xN become xN/2 (odd N rounds down; no blast uses one).
     /// </summary>

@@ -24,8 +24,8 @@ namespace KineticExpansions.Cutthroat;
 /// blast's charged-damage copy is cast on the target, as Kinetic Blade does for its blade. The copy is
 /// converted from the Cutthroat's own blast, so damage type, spell resistance and substance infusions follow
 /// the blast; the weapon's own damage and sneak attack come from the weapon attack itself. The off hand uses
-/// a half-dice copy. Attacks of opportunity are charged only during Opportunist's Edge. A composite blast's
-/// burn is paid once per round; if it can't be paid, the hit simply isn't charged.
+/// a half-dice copy. Attacks of opportunity are charged only during Opportunist's Edge. The blast's burn (including
+/// active substance infusions) is paid once per round; if it can't be paid, the hit simply isn't charged.
 /// </summary>
 [TypeId(Guids.TypeIdChargedSteelStrike)]
 public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookHandler<RuleAttackWithWeapon>
@@ -33,7 +33,6 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
     public BlueprintAbilityReference m_Blast;
     public BlueprintAbilityReference m_MainHandDamage;
     public BlueprintAbilityReference m_OffHandDamage;
-    public int BlastBurnCost;
 
     private static BlueprintBuff paidBuff;
     private static BlueprintBuff edgeBuff;
@@ -61,21 +60,25 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
             return;
         }
 
+        bool offHand = weapon == Owner.Body.SecondaryHand.MaybeWeapon;
+        var damage = (offHand ? m_OffHandDamage : m_MainHandDamage).Get();
+        var data = new AbilityData(damage, Owner.Descriptor) { ConvertedFrom = blast.Data };
+
+        // Priced like the blast itself through the game's burn pipeline (blast burn, active substance
+        // infusions, reductions), and paid once per round, as Charged Ammunition and Kinetic Blade do.
         paidBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.ChargedSteelPaidBuff);
-        int cost = CutthroatMath.ChargeCost(BlastBurnCost, Owner.Buffs.HasFact(paidBuff));
+        int total = AbilityKineticist.CalculateAbilityBurnCost(data)?.Total ?? 0;
+        int cost = CutthroatMath.ChargeCost(total, Owner.Buffs.HasFact(paidBuff));
         if (cost > 0)
         {
             if (!CutthroatMath.CanCharge(cost, kineticist.LeftBurnThisRound))
             {
                 return;
             }
-            kineticist.AcceptBurn(cost, blast.Data);
+            int accepted = kineticist.AcceptBurn(cost, data);
+            EventBus.RaiseEvent(Owner, (IKineticistAcceptBurnHandler h) => h.HandleKineticistAcceptBurn(kineticist, accepted, data));
             Owner.Buffs.AddBuff(paidBuff, Context, 1.Rounds().Seconds);
         }
-
-        bool offHand = weapon == Owner.Body.SecondaryHand.MaybeWeapon;
-        var damage = (offHand ? m_OffHandDamage : m_MainHandDamage).Get();
-        var data = new AbilityData(damage, Owner.Descriptor) { ConvertedFrom = blast.Data };
         var cast = Rulebook.Trigger(new RuleCastSpell(data, evt.Target));
         if (cast.Result != null)
         {
