@@ -60,7 +60,7 @@ internal static class HealingFormInfusions
         BuffConfigurator.New("LingeringMendBuff", Guids.LingeringMendBuff)
             .SetDisplayName("Chirurgeon.LingeringMend.Name")
             .SetDescription("Chirurgeon.LingeringMendBuff.Description")
-            .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(AbilitySharedValue.Heal))
+            .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))
             .Configure();
     }
 
@@ -77,6 +77,7 @@ internal static class HealingFormInfusions
             new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Half = true },
             customize: c => c
                 .SetCanTargetPoint(true)
+                .AddAbilityCasterHasNoFacts(new() { Guids.RestorativeGreaterBuff })
                 .AddAbilityTargetsAround(radius: 20.Feet(), targetType: TargetType.Ally));
 
         Variant(blast, source, LingeringMend, blast.Forms.LingeringMend, AbilityRange.Close,

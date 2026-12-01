@@ -85,4 +85,23 @@ internal static class Guids
     public const string RestorativeThunderstormLingeringMend = "9e183b4c6e9945969393486e9efb7420";
     public const string RestorativeThunderstormPurgingFlow = "8fb27ff9720d459aa6e57a88bdae9fc2";
     public const string RestorativeThunderstormSecondBreath = "09809190d07b4b859860b9b96c5663f8";
+
+    // Healing substance infusions: feature, toggle ability and toggle buff each, plus effect buffs.
+    public const string BolsteringInfusion = "9b93c0e379554582902f915d526db1b8";
+    public const string BolsteringAbility = "d32b884a0cbc45278fc019b35c1dcf01";
+    public const string BolsteringBuff = "4a32a5a241c146fda63c5c9fcc6297a6";
+    public const string WardingInfusion = "a7c1f44a170248f5a64f8906bf4e5d76";
+    public const string WardingAbility = "f4dccb8b2b824fd8b98965fb9e227f11";
+    public const string WardingBuff = "80cf09fa3a7748bf8fe5190476c02375";
+    public const string RestorativeLesserInfusion = "639168af32fc4bbcb2d63ba4fe0de77d";
+    public const string RestorativeLesserAbility = "3c81af7864874edeabbbe66a03dffe5f";
+    public const string RestorativeLesserBuff = "a3e533f3f5494eda9bdf082c9a1f971a";
+    public const string RestorativeInfusion = "3682d0b29b4746bfb38b628559ef81c2";
+    public const string RestorativeAbility = "a5c8add72187445d93e654c2fb367b39";
+    public const string RestorativeBuff = "e91c50de91114f0b801499f8f75f5e10";
+    public const string RestorativeGreaterInfusion = "99dfb4edb67f42a9a3a4a41e28ec1af0";
+    public const string RestorativeGreaterAbility = "1287fed5513b4927adf7db7d171926e7";
+    public const string RestorativeGreaterBuff = "1a8844003b704fbebfd59b4a47e33ee7";
+    public const string WardingEffectBuff = "5087926be22f457ea7194c5a03a207de";
+    public const string BolsteringTempHpBuff = "66906370958847f9ae0ea3244c177390";
 }

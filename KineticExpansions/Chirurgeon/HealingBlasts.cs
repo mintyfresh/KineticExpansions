@@ -136,6 +136,7 @@ internal static class HealingBlasts
             onEligible.Add(heal);
         }
         extraActions?.Invoke(onEligible);
+        HealingSubstanceInfusions.AppendRestorationRiders(onEligible);
         var actions = ActionsBuilder.New().Conditional(
             ConditionsBuilder.New().Add(new RestorativeTarget { Mode = blast.Heals, TargetDead = targetDead }),
             ifTrue: onEligible);

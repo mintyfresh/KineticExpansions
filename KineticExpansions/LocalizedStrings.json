@@ -130,5 +130,53 @@
   {
     "Key": "Chirurgeon.SecondBreath.Description",
     "enGB": "Element: universal\nType: form infusion\nLevel: 13\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can only target an ally who died no more than 1 {g|Encyclopedia:Combat_Round}round{/g} ago. It returns the ally to life, as {g|SpellsBreathOfLife}breath of life{/g}."
+  },
+  {
+    "Key": "Chirurgeon.Bolstering.Name",
+    "enGB": "Bolstering Infusion"
+  },
+  {
+    "Key": "Chirurgeon.Bolstering.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains {g|Encyclopedia:Temporary_HP}temporary hit points{/g} equal to half the amount healed. These temporary hit points last for 1 minute."
+  },
+  {
+    "Key": "Chirurgeon.BolsteringEffect.Description",
+    "enGB": "This creature has {g|Encyclopedia:Temporary_HP}temporary hit points{/g}."
+  },
+  {
+    "Key": "Chirurgeon.Warding.Name",
+    "enGB": "Warding Infusion"
+  },
+  {
+    "Key": "Chirurgeon.Warding.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains a +2 resistance {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per 4 kineticist levels (minimum 1 round)."
+  },
+  {
+    "Key": "Chirurgeon.WardingEffect.Description",
+    "enGB": "This creature gains a +2 resistance {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g}."
+  },
+  {
+    "Key": "Chirurgeon.RestorativeLesser.Name",
+    "enGB": "Lesser Restorative Infusion"
+  },
+  {
+    "Key": "Chirurgeon.RestorativeLesser.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Name",
+    "enGB": "Restorative Infusion"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestoration}restoration{/g}."
+  },
+  {
+    "Key": "Chirurgeon.RestorativeGreater.Name",
+    "enGB": "Greater Restorative Infusion"
+  },
+  {
+    "Key": "Chirurgeon.RestorativeGreater.Description",
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 15\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationGreater}greater restoration{/g}.\\nThis infusion cannot be combined with the mending wave form infusion."
   }
 ]

@@ -9,7 +9,9 @@ internal static class Chirurgeon
     {
         ChirurgeonElements.Configure();
         HealingFormInfusions.ConfigureFeatures();
+        HealingSubstanceInfusions.ConfigureEffectBuffs();
         HealingBlasts.Configure();
+        HealingSubstanceInfusions.Configure();
         ConfigureArchetype();
     }
 

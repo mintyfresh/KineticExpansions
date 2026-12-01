@@ -5,6 +5,7 @@ using Kingmaker.ElementsSystem;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.RuleSystem;
 using Kingmaker.RuleSystem.Rules.Damage;
+using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Mechanics;
@@ -27,9 +28,19 @@ public class RestorativeHeal : ContextAction
     public bool Lingering;
 
     private const int LingeringRounds = 3;
+    private const int BolsteringRounds = 10;
+
+    /// <summary>Shared-value slots that pass amounts into the buffs this action applies.</summary>
+    internal const AbilitySharedValue LingeringSharedValue = AbilitySharedValue.Heal;
+    internal const AbilitySharedValue TempHpSharedValue = AbilitySharedValue.StatBonus;
 
     private static BlueprintFeature kineticBlastFeature;
+    private static BlueprintCharacterClass kineticistClass;
     private static BlueprintBuff lingeringMendBuff;
+    private static BlueprintBuff bolsteringToggle;
+    private static BlueprintBuff bolsteringTempHp;
+    private static BlueprintBuff wardingToggle;
+    private static BlueprintBuff wardingEffect;
 
     public override string GetCaption() => $"Restorative heal (x{DiceMultiplier}{(Half ? ", half" : "")}{(Lingering ? ", lingering" : "")})";
 
@@ -67,6 +78,37 @@ public class RestorativeHeal : ContextAction
         {
             Heal(caster, target, total);
         }
+        ApplySubstanceRiders(caster, target, total);
+    }
+
+    /// <summary>Bolstering and Warding, when the caster has their toggles on. Uses the rolled amount.</summary>
+    private void ApplySubstanceRiders(UnitEntityData caster, UnitEntityData target, int rolled)
+    {
+        bolsteringToggle ??= BlueprintTool.Get<BlueprintBuff>(Guids.BolsteringBuff);
+        wardingToggle ??= BlueprintTool.Get<BlueprintBuff>(Guids.WardingBuff);
+
+        if (caster.Descriptor.HasFact(bolsteringToggle) && rolled / 2 > 0)
+        {
+            bolsteringTempHp ??= BlueprintTool.Get<BlueprintBuff>(Guids.BolsteringTempHpBuff);
+            AddBuffWithValue(target, bolsteringTempHp, BolsteringRounds, TempHpSharedValue, rolled / 2);
+        }
+        if (caster.Descriptor.HasFact(wardingToggle))
+        {
+            wardingEffect ??= BlueprintTool.Get<BlueprintBuff>(Guids.WardingEffectBuff);
+            kineticistClass ??= BlueprintTool.Get<BlueprintCharacterClass>(GameRefs.KineticistClass);
+            int level = caster.Descriptor.Progression.GetClassLevel(kineticistClass);
+            target.Buffs.AddBuff(wardingEffect, Context, RestorativeMath.WardingRounds(level).Rounds().Seconds);
+        }
+    }
+
+    /// <summary>
+    /// A buff's context copies its parent's shared values when created, and components such as temporary
+    /// hit points read them on activation, so the value is set on this context before the buff is added.
+    /// </summary>
+    private void AddBuffWithValue(UnitEntityData target, BlueprintBuff buff, int rounds, AbilitySharedValue slot, int value)
+    {
+        Context[slot] = value;
+        target.Buffs.AddBuff(buff, Context, rounds.Rounds().Seconds);
     }
 
     private void Heal(UnitEntityData caster, UnitEntityData target, int amount)
@@ -81,16 +123,12 @@ public class RestorativeHeal : ContextAction
     }
 
     /// <summary>
-    /// Fast healing for the rest of a Lingering Mend. The amount is stored in the buff's own context; the
-    /// buff has no ContextCalculateSharedValue, so context recalculation never overwrites it.
+    /// Fast healing for the rest of a Lingering Mend. The buff has no ContextCalculateSharedValue, so
+    /// context recalculation never overwrites the stored amount.
     /// </summary>
     private void ApplyLingering(UnitEntityData target, int perRound)
     {
         lingeringMendBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.LingeringMendBuff);
-        var buff = target.Buffs.AddBuff(lingeringMendBuff, Context, LingeringRounds.Rounds().Seconds);
-        if (buff != null)
-        {
-            buff.Context[AbilitySharedValue.Heal] = perRound;
-        }
+        AddBuffWithValue(target, lingeringMendBuff, LingeringRounds, LingeringSharedValue, perRound);
     }
 }
