@@ -295,4 +295,9 @@ internal static class Guids
     public const string AcidStormBlastBase = "fb5a56035e3e4a36be66e70a7a8dbb42";
     public const string AcidStormBlastFeature = "19f97b25587a4514ae3a804f957efe44";
     public const string AcidStormKineticBladeFeature = "539ffde953d949e5b28d7ca31a52e8b7";
+    public const string CausticHide = "0e1550774898412f8e6b0125312aa98a";
+    public const string CausticHideAbility = "6f15b4c92ddd423a91ebed08cadcf707";
+    public const string CausticHideBuff = "378e64670f5e47b0b19a4aaf5bfffd7f";
+    public const string CausticHideEffect = "b92f8783d89a44aba9ce92d980b4b39d";
+    public const string CausticHideResource = "e9f38f18cc1c4400bf0946de8ef31a8d";
 }

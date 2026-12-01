@@ -630,5 +630,17 @@
   {
     "Key": "AcidStorm.Blade.Name",
     "enGB": "Acid Storm Blast — Kinetic Blade"
+  },
+  {
+    "Key": "CausticHide.Name",
+    "enGB": "Caustic Hide"
+  },
+  {
+    "Key": "CausticHide.Ability.Name",
+    "enGB": "Caustic Hide — Increase Resistance"
+  },
+  {
+    "Key": "CausticHide.Description",
+    "enGB": "Element: acid\nType: defense\nLevel: —\nBurn: 0\nYour skin weeps a film of caustic acid. You gain {g|Encyclopedia:Energy_Resistance}resistance{/g} 5 to acid. Whenever a creature hits you with a melee {g|Encyclopedia:Attack}attack{/g}, that creature takes 1d6 points of {g|Encyclopedia:Energy_Damage}acid damage{/g} per 4 kineticist levels you possess (minimum 1d6).\nBy accepting 1 point of burn, you can increase this resistance by 5 until the next time your burn is removed. You can increase the resistance in this way up to seven times."
   }
 ]

@@ -31,6 +31,7 @@ internal static class Acid
         {
             throw new InvalidOperationException("Acid Blast failed to build, so the acid element is skipped");
         }
+        CausticHide.Configure();
         ConfigureElement();
         AcidComposites.ConfigureEnergy();
         AcidComposites.ConfigurePhysical();
@@ -93,7 +94,8 @@ internal static class Acid
             // The fire foci also add fire's body effect (AddEquipmentEntity), which acid doesn't have.
             var focus = BlueprintCopier.Copy(BlueprintTool.Get<BlueprintProgression>(template), name, guid,
                 c => c is not Kingmaker.UnitLogic.FactLogic.AddEquipmentEntity);
-            focus.LevelEntries = new[] { Entry(1, Guids.AcidBlastProgression, Guids.AcidClassSkills) };
+            // Caustic Hide at 2nd level, 4th for Kinetic Knight, as Searing Flesh.
+            focus.LevelEntries = new[] { Entry(1, Guids.AcidBlastProgression, Guids.AcidClassSkills), Entry(guid == Guids.AcidKnightFocus ? 4 : 2, Guids.CausticHide) };
             SetText(focus, "Acid.Focus.Name", "Acid.Focus.Description");
             BlueprintCopier.Finish(focus);
         }
