@@ -19,6 +19,8 @@
     <Compile Include="../KineticExpansions/Cutthroat/CutthroatMath.cs" Link="Linked/CutthroatMath.cs" />
     <Compile Include="../KineticExpansions/Acid/AcidMath.cs" Link="Linked/AcidMath.cs" />
     <Compile Include="../KineticExpansions/Acid/AcidInfusionTable.cs" Link="Linked/AcidInfusionTable.cs" />
+    <Compile Include="../KineticExpansions/Noxious/NoxiousMath.cs" Link="Linked/NoxiousMath.cs" />
+    <Compile Include="../KineticExpansions/Noxious/NoxiousInfusionTable.cs" Link="Linked/NoxiousInfusionTable.cs" />
   </ItemGroup>
 
   <ItemGroup>
