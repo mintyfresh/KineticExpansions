@@ -20,10 +20,9 @@ internal static class ChirurgeonElements
             .Configure();
 
         // Air must lead to electric blast: a Chirurgeon may take plain air blast only once it already
-        // has electric blast. Any-group, so non-Chirurgeons pass through the first prerequisite.
+        // has electric blast. Other kineticists are unaffected.
         ProgressionConfigurator.For(GameRefs.AirBlastProgression)
-            .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass, group: Prerequisite.GroupType.Any)
-            .AddPrerequisiteFeature(GameRefs.ElectricBlastFeature, group: Prerequisite.GroupType.Any)
+            .AddComponent(PrerequisiteArchetypeNeedsFeature.Create(Guids.ChirurgeonArchetype, GameRefs.ElectricBlastFeature))
             .Configure();
     }
 }

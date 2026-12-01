@@ -1,6 +1,11 @@
 using System.Runtime.CompilerServices;
 using BlueprintCore.Utils;
+using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes.Spells;
+using Kingmaker.EntitySystem.Entities;
+using Kingmaker.PubSubSystem;
+using Kingmaker.UnitLogic;
+using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Enums.Damage;
 using Kingmaker.RuleSystem;
@@ -35,48 +40,60 @@ public class ConduitSlotRestriction : ActivatableAbilityRestriction
 }
 
 /// <summary>
-/// Sorcerous Surge: spends one Conduit slot of the toggle's level per blast, then adds 1d6 bloodline
-/// energy damage per slot level (1d8 that ignores energy resistance, not immunity, during Ascendance). The
-/// slot is paid once per cast, however many targets the blast hits; with no slot left, nothing happens.
+/// Sorcerous Surge, on the toggle's buff: when one of the listed blasts deals damage, spends one Conduit slot
+/// of the toggle's level for that cast, then adds 1d6 bloodline energy damage per slot level to each target
+/// it hits (1d8 that ignores energy resistance, not immunity, during Ascendance). It watches the blast's own
+/// damage rule, so the slot is paid once per cast however many targets are hit; with no slot left, nothing
+/// is added. Its own damage runs under the buff's context, which has no source ability, so it can't retrigger.
 /// </summary>
 [TypeId(Guids.TypeIdSorcerousSurgeAction)]
-public class SorcerousSurgeAction : ContextAction
+public class SorcerousSurgeTrigger : UnitFactComponentDelegate, IInitiatorRulebookHandler<RuleDealDamage>
 {
     public int SlotLevel;
+    public BlueprintAbilityReference[] m_Blasts = Array.Empty<BlueprintAbilityReference>();
 
-    // Casts already paid for, keyed by the ability context; entries vanish with the context.
-    private static readonly ConditionalWeakTable<object, object> paid = new();
+    // Per cast (ability context): the targets already surged. Entries vanish with the context.
+    private static readonly ConditionalWeakTable<object, HashSet<UnitEntityData>> surged = new();
 
-    public override string GetCaption() => $"Sorcerous Surge ({SlotLevel})";
-
-    public override void RunAction()
+    public void OnEventAboutToTrigger(RuleDealDamage evt)
     {
-        var caster = Context?.MaybeCaster;
-        var target = Target?.Unit;
-        var bloodline = ConduitState.Bloodline(caster);
-        if (caster == null || target == null || bloodline == null)
+    }
+
+    public void OnEventDidTrigger(RuleDealDamage evt)
+    {
+        var cast = evt.Reason?.Context?.SourceAbilityContext;
+        var target = evt.Target;
+        var bloodline = ConduitState.Bloodline(Owner);
+        if (cast == null || target == null || bloodline == null || !IsListedBlast(cast.AbilityBlueprint))
         {
             return;
         }
-        object cast = Context.SourceAbilityContext ?? (object)Context;
-        if (!paid.TryGetValue(cast, out _))
+        if (!surged.TryGetValue(cast, out var targets))
         {
-            var book = ConduitSpellSlots.Of(caster);
+            var book = ConduitSpellSlots.Of(Owner);
             if (book == null || book.GetSpontaneousSlots(SlotLevel) <= 0)
             {
                 return;
             }
             book.m_SpontaneousSlots[SlotLevel]--;
-            paid.Add(cast, null);
+            targets = new HashSet<UnitEntityData>();
+            surged.Add(cast, targets);
+        }
+        if (!targets.Add(target))
+        {
+            return;
         }
 
-        bool ascendant = ConduitState.IsAscendant(caster);
+        bool ascendant = ConduitState.IsAscendant(Owner);
         var energy = (DamageEnergyType)Enum.Parse(typeof(DamageEnergyType), bloodline.Energy);
         var damage = new DamageTypeDescription { Type = DamageType.Energy, Energy = energy }
             .CreateDamage(new DiceFormula(SlotLevel, ascendant ? DiceType.D8 : DiceType.D6), 0);
         damage.IgnoreReduction = ascendant;
-        Context.TriggerRule(new RuleDealDamage(caster, target, damage));
+        Context.TriggerRule(new RuleDealDamage(Owner, target, damage));
     }
+
+    private bool IsListedBlast(BlueprintAbility ability) =>
+        ability != null && m_Blasts.Any(b => b.Is(ability) || (ability.Parent != null && b.Is(ability.Parent)));
 }
 
 /// <summary>Whether the caster is a Conduit in Ascendance (the infusions' upgraded effects).</summary>

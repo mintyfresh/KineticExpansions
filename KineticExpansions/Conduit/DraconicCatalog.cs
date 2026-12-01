@@ -54,6 +54,17 @@ internal static class DraconicCatalog
         }
     }
 
+    /// <summary>The blast choices a first-element focus offers at 1st level (for example water or cold blast).</summary>
+    public static IEnumerable<BlueprintFeatureSelection> FirstLevelSelections(string focusGuid)
+    {
+        var focus = BlueprintTool.Get<BlueprintProgression>(focusGuid);
+        return focus.LevelEntries.Where(e => e.Level == 1).SelectMany(e => e.Features).OfType<BlueprintFeatureSelection>();
+    }
+
+    /// <summary>Energies dealt by the kineticist blasts a feature grants.</summary>
+    public static IReadOnlyCollection<string> EnergiesGrantedBy(BlueprintScriptableObject feature) =>
+        Abilities(feature, new HashSet<BlueprintScriptableObject>()).SelectMany(EnergiesDealt).Distinct().ToList();
+
     /// <summary>First-element focus GUID → energies its level-1 energy blasts deal.</summary>
     private static Dictionary<string, IReadOnlyCollection<string>> DiscoverElements()
     {

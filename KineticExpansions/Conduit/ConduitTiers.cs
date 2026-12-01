@@ -159,7 +159,7 @@ internal static class ConduitTiers
             .AddBuffDescriptorImmunity(descriptor: SpellDescriptor.Sleep | SpellDescriptor.Paralysis | SpellDescriptor.Fear | SpellDescriptor.Shaken | SpellDescriptor.Frightened)
             .AddSpellImmunityToSpellDescriptor(descriptor: SpellDescriptor.Fear | SpellDescriptor.Sleep | SpellDescriptor.Paralysis)
             .AddContextRankConfig(ContextRankConfigs.ClassLevel(new[] { GameRefs.KineticistClass }).WithDivStepProgression(4))
-            .AddKineticistInfusionDamageTrigger(actions: extraDamage, abilityList: blasts, checkSpellParent: true)
+            .AddKineticistInfusionDamageTrigger(actions: extraDamage, abilityList: blasts, checkSpellParent: true, triggerOnDirectDamage: true)
             .Configure();
     }
 

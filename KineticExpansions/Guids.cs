@@ -227,4 +227,6 @@ internal static class Guids
     public const string TypeIdConduitSlotRestriction = "14479cc3651b47219ac4dda53b881c67";
     public const string TypeIdCasterAscendant = "f8ecad87edb04a099c1bc6e61ace8a97";
     public const string TypeIdWyrmsMantleAction = "8aa50964907c4b618be19837516ce4e9";
+    public const string TypeIdAscendanceTick = "74c7188141574a02ba20f8e320509c59";
+    public const string TypeIdPrerequisiteArchetypeNeedsFeature = "0ae29da649a54b38a77e429e0182be97";
 }

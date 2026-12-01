@@ -52,6 +52,7 @@ internal static class ConduitBurn
             .AddKineticistBurnValueChangedTrigger(ActionsBuilder.New().ApplyBuffPermanentFixed(Guids.ConduitBurnBuff, asChild: true))
             .AddComponent(new ConduitTierController())
             .AddComponent(new ConduitSpellBonus())
+            .AddComponent(new AscendanceTick())
             .Configure();
 
         FeatureConfigurator.New("ConduitMindOverMatter", Guids.ConduitMindOverMatter)
@@ -75,6 +76,24 @@ internal static class ConduitBurn
         copy.name = null;
         copy.MainStat = StatType.Charisma;
         copy.m_MaxBurn = BlueprintTool.GetRef<BlueprintAbilityResourceReference>(Guids.ConduitMaxBurnResource);
+        Part = copy;
         return copy;
+    }
+
+    /// <summary>The Conduit's kineticist settings; a unit whose kineticist part uses them is a Conduit.</summary>
+    internal static AddKineticistPart Part { get; private set; }
+
+    /// <summary>
+    /// Re-copies the base blast list once every mod has added its blasts (KEE adds them after
+    /// BlueprintsCache.Init), so features that check the kineticist's blast list, such as Elemental
+    /// Overflow, also cover modded blasts.
+    /// </summary>
+    public static void ConfigureLate()
+    {
+        var source = BlueprintTool.Get<BlueprintFeature>(BurnFeature).GetComponent<AddKineticistPart>();
+        if (Part != null)
+        {
+            Part.m_Blasts = source.m_Blasts.ToArray();
+        }
     }
 }

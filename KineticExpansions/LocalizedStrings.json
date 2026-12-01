@@ -21,7 +21,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Water.Description",
-    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou wash a single ally's wounds with a stream of water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou wash a single ally's wounds with a stream of water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Cold.Name",
@@ -29,7 +29,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Cold.Description",
-    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou numb and seal a single ally's wounds with a beam of cold, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: water\nType: simple blast\nLevel: —\nBurn: 0\nYou numb and seal a single ally's wounds with a beam of cold, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Electric.Name",
@@ -37,7 +37,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Electric.Description",
-    "enGB": "Element: air\nType: simple blast\nLevel: —\nBurn: 0\nYou jolt a single undead or construct ally with an arc of electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
+    "enGB": "Element: air\nType: simple blast\nLevel: —\nBurn: 0\nYou jolt a single undead or construct ally with an arc of electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
   },
   {
     "Key": "Chirurgeon.Restorative.Ice.Name",
@@ -45,7 +45,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Ice.Description",
-    "enGB": "Element: water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (water), expanded element (water)\nYou bind a single ally's wounds in a thin sheath of ice, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (water), expanded element (water)\nYou bind a single ally's wounds in a thin sheath of ice, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Blizzard.Name",
@@ -53,7 +53,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Blizzard.Description",
-    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, cold blast\nYou wrap a single ally in a gust of freezing wind, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, cold blast\nYou wrap a single ally in a gust of freezing wind, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Steam.Name",
@@ -61,7 +61,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Steam.Description",
-    "enGB": "Elements: fire and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, water blast\nYou cleanse a single ally's wounds with a cloud of hot steam, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: fire and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, water blast\nYou cleanse a single ally's wounds with a cloud of hot steam, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Mud.Name",
@@ -69,7 +69,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Mud.Description",
-    "enGB": "Elements: earth and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, water blast\nYou pack a single ally's wounds with healing mud, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: earth and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, water blast\nYou pack a single ally's wounds with healing mud, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.ChargedWater.Name",
@@ -77,7 +77,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.ChargedWater.Description",
-    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: electric blast, water blast\nYou wash a single ally in electrically charged water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs."
+    "enGB": "Elements: air and water\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: electric blast, water blast\nYou wash a single ally in electrically charged water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs."
   },
   {
     "Key": "Chirurgeon.Restorative.Thunderstorm.Name",
@@ -85,7 +85,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Thunderstorm.Description",
-    "enGB": "Element: air\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (air), expanded element (air)\nYou surround a single undead or construct ally with a gust of air crackling with electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
+    "enGB": "Element: air\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (air), expanded element (air)\nYou surround a single undead or construct ally with a gust of air crackling with electricity, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects undead and constructs."
   },
   {
     "Key": "Chirurgeon.Lifeline.Name",
@@ -93,7 +93,7 @@
   },
   {
     "Key": "Chirurgeon.Lifeline.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can heal any ally within 120 feet."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can heal any ally within 120 feet."
   },
   {
     "Key": "Chirurgeon.MendingWave.Name",
@@ -101,7 +101,7 @@
   },
   {
     "Key": "Chirurgeon.MendingWave.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou release a wave of restorative energy that heals all allies within a 20-foot radius of the target point for half the normal amount."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYou release a wave of restorative energy that heals all allies within a 20-foot radius of the target point for half the normal amount."
   },
   {
     "Key": "Chirurgeon.LingeringMend.Name",
@@ -109,7 +109,7 @@
   },
   {
     "Key": "Chirurgeon.LingeringMend.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 7\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast heals half the normal amount immediately. The target gains {g|Encyclopedia:Fast_Healing}fast healing{/g} that restores the rest over the next 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 7\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast heals half the normal amount immediately. The target gains {g|Encyclopedia:Fast_Healing}fast healing{/g} that restores the rest over the next 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
   },
   {
     "Key": "Chirurgeon.LingeringMendBuff.Description",
@@ -121,7 +121,7 @@
   },
   {
     "Key": "Chirurgeon.PurgingFlow.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast also removes one of the following conditions from the target: {g|ConditionSickened}sickened{/g}, {g|ConditionNauseated}nauseated{/g}, {g|ConditionFatigued}fatigued{/g}, or {g|ConditionStaggered}staggered{/g}. If the target has more than one of these conditions, the first one in this list is removed."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast also removes one of the following conditions from the target: {g|ConditionSickened}sickened{/g}, {g|ConditionNauseated}nauseated{/g}, {g|ConditionFatigued}fatigued{/g}, or {g|ConditionStaggered}staggered{/g}. If the target has more than one of these conditions, the first one in this list is removed."
   },
   {
     "Key": "Chirurgeon.SecondBreath.Name",
@@ -129,7 +129,7 @@
   },
   {
     "Key": "Chirurgeon.SecondBreath.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 13\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can only target an ally who died no more than 1 {g|Encyclopedia:Combat_Round}round{/g} ago. It returns the ally to life, as {g|SpellsBreathOfLife}breath of life{/g}."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 13\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour restorative blast can only target an ally who died no more than 1 {g|Encyclopedia:Combat_Round}round{/g} ago. It returns the ally to life, as {g|SpellsBreathOfLife}breath of life{/g}."
   },
   {
     "Key": "Chirurgeon.Bolstering.Name",
@@ -137,7 +137,7 @@
   },
   {
     "Key": "Chirurgeon.Bolstering.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains {g|Encyclopedia:Temporary_HP}temporary hit points{/g} equal to half the amount healed. These temporary hit points last for 1 minute."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains {g|Encyclopedia:Temporary_HP}temporary hit points{/g} equal to half the amount healed. These temporary hit points last for 1 minute."
   },
   {
     "Key": "Chirurgeon.BolsteringEffect.Description",
@@ -149,7 +149,7 @@
   },
   {
     "Key": "Chirurgeon.Warding.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains a +2 {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per 4 kineticist levels (minimum 1 round)."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 1\nBurn: 1\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast also gains a +2 {g|Encyclopedia:Bonus}bonus{/g} on all {g|Encyclopedia:Saving_Throw}saving throws{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g} per 4 kineticist levels (minimum 1 round)."
   },
   {
     "Key": "Chirurgeon.WardingEffect.Description",
@@ -161,7 +161,7 @@
   },
   {
     "Key": "Chirurgeon.RestorativeLesser.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.Restorative.Name",
@@ -169,7 +169,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.RestorativeGreater.Name",
@@ -177,7 +177,7 @@
   },
   {
     "Key": "Chirurgeon.RestorativeGreater.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Chirurgeon.Metahealer.Description",
@@ -221,7 +221,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Wood.Description",
-    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou close a single ally's wounds with fresh green growth, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou close a single ally's wounds with fresh green growth, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Positive.Name",
@@ -229,7 +229,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Positive.Description",
-    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou bathe a single ally in positive energy, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: wood\nType: simple blast\nLevel: —\nBurn: 0\nYou bathe a single ally in positive energy, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Verdant.Name",
@@ -237,7 +237,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Verdant.Description",
-    "enGB": "Element: wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (wood), expanded element (wood)\nYou wrap a single ally in lush growth overflowing with positive energy from the First World, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Element: wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (wood), expanded element (wood)\nYou wrap a single ally in lush growth overflowing with positive energy from the First World, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Autumn.Name",
@@ -245,7 +245,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Autumn.Description",
-    "enGB": "Elements: earth and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, wood blast\nYou press a poultice of fallen leaves and rich earth onto a single ally's wounds, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: earth and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, wood blast\nYou press a poultice of fallen leaves and rich earth onto a single ally's wounds, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Spring.Name",
@@ -253,7 +253,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Spring.Description",
-    "enGB": "Elements: air and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, wood blast\nYou shower a single ally with fresh blossoms and soothing pollen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: air and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, wood blast\nYou shower a single ally with fresh blossoms and soothing pollen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Summer.Name",
@@ -261,7 +261,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Summer.Description",
-    "enGB": "Elements: fire and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, wood blast\nYou warm a single ally with summer sunlight and sun-dried herbs, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: fire and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, wood blast\nYou warm a single ally with summer sunlight and sun-dried herbs, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.Restorative.Winter.Name",
@@ -269,7 +269,7 @@
   },
   {
     "Key": "Chirurgeon.Restorative.Winter.Description",
-    "enGB": "Elements: water and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: cold blast, wood blast\nYou numb a single ally's wounds with frost-rimed evergreen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
+    "enGB": "Elements: water and wood\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: cold blast, wood blast\nYou numb a single ally's wounds with frost-rimed evergreen, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast only affects living creatures."
   },
   {
     "Key": "Chirurgeon.RestorativeSubstance.Name",
@@ -277,7 +277,7 @@
   },
   {
     "Key": "Chirurgeon.RestorativeSubstance.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 1, 2, or 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationLesser}lesser restoration{/g}, which costs 1 point of burn. At 9th level, you can instead affect it with {g|SpellsRestoration}restoration{/g} for 2 points of burn, and at 15th level with {g|SpellsRestorationGreater}greater restoration{/g} for 4 points of burn. Greater restoration cannot be combined with the mending wave form infusion."
   },
   {
     "Key": "Conduit.Archetype.Name",
@@ -381,23 +381,23 @@
   },
   {
     "Key": "Conduit.SorcerousSurge.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 0\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nWhen you use this infusion, you expend one of your draconic conduit {g|Encyclopedia:Spell}spell{/g} slots of a level you choose. Your kinetic blast deals an additional {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type per level of the expended slot. While you are in draconic ascendance, these dice are d8s and the damage ignores energy resistance, but not immunity."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 3\nBurn: 0\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nWhen you use this infusion, you expend one of your draconic conduit {g|Encyclopedia:Spell}spell{/g} slots of a level you choose. Your kinetic blast deals an additional {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type per level of the expended slot. While you are in draconic ascendance, these dice are d8s and the damage ignores energy resistance, but not immunity."
   },
   {
     "Key": "Conduit.SorcerousSurge1.Name",
-    "enGB": "Sorcerous Surge — 1st Level"
+    "enGB": "Sorcerous Surge (1st Level)"
   },
   {
     "Key": "Conduit.SorcerousSurge2.Name",
-    "enGB": "Sorcerous Surge — 2nd Level"
+    "enGB": "Sorcerous Surge (2nd Level)"
   },
   {
     "Key": "Conduit.SorcerousSurge3.Name",
-    "enGB": "Sorcerous Surge — 3rd Level"
+    "enGB": "Sorcerous Surge (3rd Level)"
   },
   {
     "Key": "Conduit.SorcerousSurge4.Name",
-    "enGB": "Sorcerous Surge — 4th Level"
+    "enGB": "Sorcerous Surge (4th Level)"
   },
   {
     "Key": "Conduit.BreathBurst.Name",
@@ -405,7 +405,7 @@
   },
   {
     "Key": "Conduit.BreathBurst.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: your bloodline's energy blast\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Reflex half\nYou release your energy blast in the shape of your dragon's breath. If your dragon breathes a cone, the blast fills a 20-foot-radius burst centered on a point within 60 feet. If it breathes a line, the blast fills a 120-foot line. The blast deals its normal {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type to every creature in the area. While you are in draconic ascendance, the area is 50% larger and the blast affects only your enemies."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 5\nBurn: 2\nAssociated Blasts: your bloodline's energy blast\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Reflex half\nYou release your energy blast in the shape of your dragon's breath. If your dragon breathes a cone, the blast fills a 20-foot-radius burst centered on a point within 60 feet. If it breathes a line, the blast fills a 120-foot line. The blast deals its normal {g|Encyclopedia:Damage}damage{/g} of your bloodline's energy type to every creature in the area. While you are in draconic ascendance, the area is 50% larger and the blast affects only your enemies."
   },
   {
     "Key": "Conduit.BreathBurstAscendant.Name",
@@ -417,7 +417,7 @@
   },
   {
     "Key": "Conduit.FrightfulBlast.Description",
-    "enGB": "Element: universal\nType: substance infusion\nLevel: 5\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Will negates\nA creature damaged by your kinetic blast must succeed at a Will {g|Encyclopedia:Saving_Throw}saving throw{/g} or be {g|ConditionShaken}shaken{/g} for 1d4 {g|Encyclopedia:Combat_Round}rounds{/g}. While you are in draconic ascendance, a creature that fails its save is {g|ConditionFrightened}frightened{/g} for 1d4 rounds instead, and a creature that succeeds is shaken for 1 round."
+    "enGB": "Element: universal\nType: substance infusion\nLevel: 5\nBurn: 1\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: Will negates\nA creature damaged by your kinetic blast must succeed at a Will {g|Encyclopedia:Saving_Throw}saving throw{/g} or be {g|ConditionShaken}shaken{/g} for 1d4 {g|Encyclopedia:Combat_Round}rounds{/g}. While you are in draconic ascendance, a creature that fails its save is {g|ConditionFrightened}frightened{/g} for 1d4 rounds instead, and a creature that succeeds is shaken for 1 round."
   },
   {
     "Key": "Conduit.WyrmsMantle.Name",
@@ -425,7 +425,7 @@
   },
   {
     "Key": "Conduit.WyrmsMantle.Description",
-    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour kinetic blast deals no damage. Instead, it wraps an ally in draconic power. For 1 {g|Encyclopedia:Combat_Round}round{/g} per kineticist level, the ally gains a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} equal to your current draconic scales bonus and resistance 10 to your bloodline's energy type. While you are in draconic ascendance, the resistance is 20 and the ally is also immune to fear."
+    "enGB": "Element: universal\nType: form infusion\nLevel: 9\nBurn: 2\nAssociated Blasts: any\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nYour kinetic blast deals no damage. Instead, it wraps an ally in draconic power. For 1 {g|Encyclopedia:Combat_Round}round{/g} per kineticist level, the ally gains a natural armor {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}AC{/g} equal to your current draconic scales bonus and resistance 10 to your bloodline's energy type. While you are in draconic ascendance, the resistance is 20 and the ally is also immune to fear."
   },
   {
     "Key": "Conduit.WyrmsMantleBuff.Description",

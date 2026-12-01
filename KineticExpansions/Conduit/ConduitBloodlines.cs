@@ -61,6 +61,25 @@ internal static class ConduitBloodlines
 
         // A first element with no colour of its energy can't start a Conduit (earth, and acid-less pairings).
         var allowed = new HashSet<string>(DraconicPairing.AllowedElements(pairings));
+
+        // Within an allowed element's 1st-level blast choice, a blast dealing none of its dragons' energies
+        // (water blast beside cold blast) needs the paired blast first, so the Conduit's first blast is the
+        // energy blast its dragon breathes. Expanded element can still add the other blast later.
+        foreach (var element in allowed)
+        {
+            var pairedEnergies = pairings.Where(p => p.Value.Contains(element)).Select(p => bloodlineEnergy[p.Key]).Distinct().ToList();
+            foreach (var selection in DraconicCatalog.FirstLevelSelections(element))
+            {
+                var optionEnergies = selection.AllFeatures.Where(f => f != null)
+                    .ToDictionary(f => f.AssetGuid.ToString(), f => DraconicCatalog.EnergiesGrantedBy(f));
+                foreach (var restricted in DraconicPairing.RestrictedOptions(optionEnergies, pairedEnergies))
+                {
+                    FeatureConfigurator.For(restricted.Key)
+                        .AddComponent(PrerequisiteArchetypeNeedsFeature.Create(Guids.ConduitArchetype, restricted.Value.ToArray()))
+                        .Configure();
+                }
+            }
+        }
         foreach (var element in DraconicCatalog.ElementEnergies.Keys.Where(e => !allowed.Contains(e)))
         {
             FeatureConfigurator.For(element)

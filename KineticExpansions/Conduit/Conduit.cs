@@ -23,6 +23,7 @@ internal static class Conduit
     public static void ConfigureLate()
     {
         DraconicCatalog.Discover();
+        ConduitBurn.ConfigureLate();
         ConduitBloodlines.ConfigureLate();
         ConduitTiers.ConfigureLate(ConduitBloodlines.ByColourFeature.Values);
         ConduitInfusions.ConfigureLate(ConduitBloodlines.ByColourFeature.Values.ToList());

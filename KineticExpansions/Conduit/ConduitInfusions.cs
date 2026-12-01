@@ -38,8 +38,6 @@ internal static class ConduitInfusions
     private const string Frightened = "f08a7239aa961f34c8301518e71d4cdf";
     private const string KineticistMainStatProperty = "f897845bbbc008d4f9c1c4a03e22357a";
 
-    /// <summary>Sorcerous Surge toggles are exclusive with each other, separate from the game's substance group.</summary>
-    private const ActivatableAbilityGroup SurgeGroup = (ActivatableAbilityGroup)0x4B44;
 
     private static readonly string[] SurgeAbilities =
         { Guids.SorcerousSurgeAbility1, Guids.SorcerousSurgeAbility2, Guids.SorcerousSurgeAbility3, Guids.SorcerousSurgeAbility4 };
@@ -100,9 +98,11 @@ internal static class ConduitInfusions
                 .SetDescription("Conduit.SorcerousSurge.Description")
                 .SetIcon(Icons.Of(Icons.SorcerousSurgeSource))
                 .SetFlags(BlueprintBuff.Flags.HiddenInUi)
-                .AddKineticistInfusionDamageTrigger(
-                    actions: ActionsBuilder.New().Add(new SorcerousSurgeAction { SlotLevel = level }),
-                    abilityList: blasts, checkSpellParent: true)
+                .AddComponent(new SorcerousSurgeTrigger
+                {
+                    SlotLevel = level,
+                    m_Blasts = blasts.Select(b => b.Reference).ToArray(),
+                })
                 .Configure();
 
             ActivatableAbilityConfigurator.New($"SorcerousSurgeAbility{level}", SurgeAbilities[level - 1])
@@ -110,7 +110,7 @@ internal static class ConduitInfusions
                 .SetDescription("Conduit.SorcerousSurge.Description")
                 .SetIcon(Icons.Of(Icons.SorcerousSurgeSource))
                 .SetBuff(SurgeBuffs[level - 1])
-                .SetGroup(SurgeGroup)
+                .SetGroup(ActivatableAbilityGroup.SubstanceInfusion)
                 .SetWeightInGroup(1)
                 .SetIsOnByDefault(false)
                 .SetDeactivateImmediately(true)
@@ -144,7 +144,7 @@ internal static class ConduitInfusions
             .AddKineticistBurnModifier(appliableTo: blasts, burnType: KineticistBurnType.Infusion, value: 1)
             .AddKineticistInfusionDamageTrigger(
                 actions: ActionsBuilder.New().SavingThrow(SavingThrowType.Will, onResult: onSave),
-                abilityList: blasts, checkSpellParent: true)
+                abilityList: blasts, checkSpellParent: true, triggerOnDirectDamage: true)
             .AddContextCalculateAbilityParamsBasedOnClass(
                 characterClass: GameRefs.KineticistClass, statType: StatType.Charisma, useKineticistMainStat: true)
             .Configure();

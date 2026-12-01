@@ -22,14 +22,29 @@ internal static class ConduitState
         {
             return null;
         }
-        foreach (var entry in ConduitBloodlines.ByColourFeature)
+        foreach (var (colour, bloodline) in Colours())
         {
-            if (BlueprintTool.TryGet<BlueprintFeature>(entry.Key, out var colour) && unit.Descriptor.HasFact(colour))
+            if (unit.Descriptor.HasFact(colour))
             {
-                return entry.Value;
+                return bloodline;
             }
         }
         return null;
+    }
+
+    private static List<(BlueprintFeature, DiscoveredBloodline)> colours;
+
+    /// <summary>Colour features resolved once (rebuilt if discovery adds more after a first call).</summary>
+    private static List<(BlueprintFeature, DiscoveredBloodline)> Colours()
+    {
+        if (colours == null || colours.Count != ConduitBloodlines.ByColourFeature.Count)
+        {
+            colours = ConduitBloodlines.ByColourFeature
+                .Select(e => (BlueprintTool.TryGet<BlueprintFeature>(e.Key, out var f) ? f : null, e.Value))
+                .Where(e => e.Item1 != null)
+                .ToList();
+        }
+        return colours;
     }
 
     public static int KineticistLevel(UnitEntityData unit)

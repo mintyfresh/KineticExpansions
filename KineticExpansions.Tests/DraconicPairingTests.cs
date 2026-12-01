@@ -56,6 +56,30 @@ public class DraconicPairingTests
     }
 
     [Fact]
+    public void BlastChoice_PhysicalOptionNeedsPairedSibling()
+    {
+        var options = new Dictionary<string, IReadOnlyCollection<string>>
+        {
+            ["waterBlast"] = Array.Empty<string>(),
+            ["coldBlast"] = new[] { "Cold" },
+        };
+        var restricted = DraconicPairing.RestrictedOptions(options, new[] { "cold" });
+        Assert.Equal(new[] { "coldBlast" }, restricted["waterBlast"]);
+        Assert.False(restricted.ContainsKey("coldBlast"));
+    }
+
+    [Fact]
+    public void BlastChoice_NoPairedOption_RestrictsNothing()
+    {
+        var options = new Dictionary<string, IReadOnlyCollection<string>>
+        {
+            ["a"] = Array.Empty<string>(),
+            ["b"] = new[] { "Fire" },
+        };
+        Assert.Empty(DraconicPairing.RestrictedOptions(options, new[] { "Cold" }));
+    }
+
+    [Fact]
     public void Energies_CompareIgnoringCase()
     {
         var elements = new Dictionary<string, IReadOnlyCollection<string>> { ["fire"] = new[] { "fire" } };

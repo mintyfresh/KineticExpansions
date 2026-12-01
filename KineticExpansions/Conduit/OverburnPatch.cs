@@ -16,10 +16,17 @@ internal static class OverburnPatch
     /// <summary>Burn an ascendant Conduit may still accept: effectively unlimited, so only the per-round cap binds.</summary>
     private const int Unlimited = 1000;
 
+    /// <summary>
+    /// Overburn only exists in combat: leaving combat removes burn above maximum, so it must not be built up
+    /// outside one. Each patch checks the kineticist settings first, so other kineticists pay nothing.
+    /// </summary>
+    private static bool OverburnActive(UnitPartKineticist part) =>
+        part.Owner.Unit.IsInCombat && ConduitState.IsAscendant(part.Owner.Unit);
+
     [HarmonyPatch(nameof(UnitPartKineticist.LeftBurn), MethodType.Getter), HarmonyPostfix]
     internal static void LeftBurn_Postfix(UnitPartKineticist __instance, ref int __result)
     {
-        if (ConduitState.IsAscendant(__instance.Owner.Unit))
+        if (__instance.m_Settings == ConduitBurn.Part && OverburnActive(__instance))
         {
             __result = Unlimited;
         }
@@ -30,7 +37,7 @@ internal static class OverburnPatch
     internal static bool AcceptBurn_Prefix(UnitPartKineticist __instance, ref int burn, AbilityData ability, ref int __result)
     {
         var unit = __instance.Owner.Unit;
-        if (!ConduitState.IsAscendant(unit))
+        if (__instance.m_Settings != ConduitBurn.Part || !OverburnActive(__instance))
         {
             return true;
         }
