@@ -17,6 +17,8 @@
     <Compile Include="../KineticExpansions/Conduit/DraconicPairing.cs" Link="Linked/DraconicPairing.cs" />
     <Compile Include="../KineticExpansions/DerivedGuids.cs" Link="Linked/DerivedGuids.cs" />
     <Compile Include="../KineticExpansions/Cutthroat/CutthroatMath.cs" Link="Linked/CutthroatMath.cs" />
+    <Compile Include="../KineticExpansions/Acid/AcidMath.cs" Link="Linked/AcidMath.cs" />
+    <Compile Include="../KineticExpansions/Acid/AcidInfusionTable.cs" Link="Linked/AcidInfusionTable.cs" />
   </ItemGroup>
 
   <ItemGroup>
