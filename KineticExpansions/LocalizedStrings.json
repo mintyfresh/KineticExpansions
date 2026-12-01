@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "Key": "Chirurgeon.Archetype.Name",
+    "enGB": "Kinetic Chirurgeon"
+  },
+  {
+    "Key": "Chirurgeon.Archetype.Description",
+    "enGB": "A kinetic chirurgeon turns her blasts into ally healing. Her first element must be water, air (taking electric blast) or, if available, wood. Every blast she knows that draws on a healing element gains a healing variant that targets only allies, and she gains Kinetic Healer as a bonus wild talent. She gives up metakinesis on damage blasts and part of her 1st-level kit in return."
+  }
+]

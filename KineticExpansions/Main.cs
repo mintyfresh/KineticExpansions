@@ -48,7 +48,8 @@ public static class Main
             {
                 LocalizationTool.LoadLocalizationPacks(Path.Combine(ModEntry.Path, "LocalizedStrings.json"));
                 Log.Log("Configuring blueprints.");
-                // Archetype Configure() calls go here.
+                Chirurgeon.Chirurgeon.Configure();
+                BlueprintCheck.Run();
             }
             catch (Exception e)
             {
