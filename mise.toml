@@ -1,0 +1,7 @@
+[tools]
+dotnet = "10.0.404"
+"dotnet:ilspycmd" = "11.2.0.10050"
+
+[env]
+WrathPath = "{{env.HOME}}/.steam/steam/steamapps/common/Pathfinder Second Adventure"
+DOTNET_CLI_TELEMETRY_OPTOUT = "1"

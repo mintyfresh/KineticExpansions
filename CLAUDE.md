@@ -17,12 +17,13 @@ Status: spec only. No code or build files exist yet. When you add build, deploy 
 
 ## Linux environment
 
-The developer runs Linux Mint, and the game runs through Steam Proton. Every workflow must work without Windows or Visual Studio. As of project start, neither `dotnet` nor `ilspycmd` is installed.
+The developer runs Linux Mint, and the game runs through Steam Proton. Every workflow must work without Windows or Visual Studio.
 
-- **Game folder:** `~/.steam/steam/steamapps/common/Pathfinder Second Adventure` (folder name confirmed). Use this as `WrathPath`. Paths are case-sensitive.
+- **Tooling:** `mise.toml` pins the .NET SDK and `ilspycmd` and sets `WrathPath`. Run `mise install` once. After that, `dotnet` and `ilspycmd` are on PATH inside the repo; in a shell without mise activated, use `mise exec -- <cmd>`. Add new tools to `mise.toml` instead of installing them globally.
+- **Game folder:** `~/.steam/steam/steamapps/common/Pathfinder Second Adventure` (folder name confirmed). mise exports it as `$WrathPath`. Paths are case-sensitive.
 - **Game assemblies:** `$WrathPath/Wrath_Data/Managed` (`Assembly-CSharp.dll`, `0Harmony.dll`, and others).
 - **Blueprints:** `$WrathPath/blueprints.zip` is the game's JSON dump of every blueprint (`.jbp` files grouped by path, for example `Classes/Kineticist/Archetypes/KineticSharpshooter/`). Read blueprints and GUIDs with `unzip -l` / `unzip -p` instead of BubblePrints, which needs Wine.
-- **Decompiling:** use `ilspycmd` on `Assembly-CSharp.dll` to check component behaviour and find Harmony patch targets.
+- **Decompiling:** `ilspycmd -l c "$WrathPath/Wrath_Data/Managed/Assembly-CSharp.dll" | grep <Name>` finds a type, and `ilspycmd -t <Full.Type.Name> "$WrathPath/Wrath_Data/Managed/Assembly-CSharp.dll"` decompiles it. For example, burn logic lives in `Kingmaker.UnitLogic.Class.Kineticist.UnitPartKineticist`.
 - **Logs and UMM settings:** inside the Proton prefix, `~/.steam/steam/steamapps/compatdata/1184370/pfx/drive_c/users/steamuser/AppData/LocalLow/Owlcat Games/`.
 - **Deploy:** copy the built mod folder into `$WrathPath/Mods` with a script. UMM is not installed yet, so that folder does not exist yet either.
 
