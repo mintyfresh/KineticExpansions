@@ -178,5 +178,29 @@
   {
     "Key": "Chirurgeon.RestorativeGreater.Description",
     "enGB": "Element: universal\nType: substance infusion\nLevel: 15\nBurn: 4\nAssociated Blasts: restorative blasts\n{g|Encyclopedia:Saving_Throw}Saving Throw{/g}: none\nThe target of your restorative blast is also affected by {g|SpellsRestorationGreater}greater restoration{/g}.\\nThis infusion cannot be combined with the mending wave form infusion."
+  },
+  {
+    "Key": "Chirurgeon.Metahealer.Description",
+    "enGB": "At 5th level, a kinetic chirurgeon gains the ability to alter her restorative blasts as if with metamagic {g|Encyclopedia:Feat}feats{/g} by accepting burn. By accepting 1 point of burn, she can empower her restorative blast (as if using {g|FeatureEmpoweredSpell}Empower Spell{/g}). At 9th level, by accepting 2 points of burn, she can maximize her restorative blast as if using {g|FeatureMaximizeSpell}Maximize Spell{/g}. At 13th level, by accepting 3 points of burn, she can quicken her restorative blast as if using {g|FeatureQuickenSpell}Quicken Spell{/g}. She cannot alter her other kinetic blasts in this way.\nThis ability replaces metakinesis."
+  },
+  {
+    "Key": "Chirurgeon.Metahealer.Empower.Name",
+    "enGB": "Metahealer — Empowered"
+  },
+  {
+    "Key": "Chirurgeon.Metahealer.Maximize.Name",
+    "enGB": "Metahealer — Maximized"
+  },
+  {
+    "Key": "Chirurgeon.Metahealer.Quicken.Name",
+    "enGB": "Metahealer — Quickened"
+  },
+  {
+    "Key": "Chirurgeon.MetahealerMaster.Name",
+    "enGB": "Metahealer Master"
+  },
+  {
+    "Key": "Chirurgeon.MetahealerMaster.Description",
+    "enGB": "At 19th level, a kinetic chirurgeon chooses one type of metahealing, such as empower or quicken. She reduces the burn cost of that metahealing by 1 point (to a minimum of 0 points).\nThis ability replaces metakinetic master."
   }
 ]

@@ -104,4 +104,25 @@ internal static class Guids
     public const string RestorativeGreaterBuff = "1a8844003b704fbebfd59b4a47e33ee7";
     public const string WardingEffectBuff = "5087926be22f457ea7194c5a03a207de";
     public const string BolsteringTempHpBuff = "66906370958847f9ae0ea3244c177390";
+
+    // Metahealer: metakinesis restricted to Restorative abilities, and its level-19 master selection.
+    public const string MetahealerEmpowerFeature = "a9f1a25b8d6b45c0bcd073071f25801a";
+    public const string MetahealerEmpowerAbility = "36015d2bb8a145c39a141a10e5ccdf86";
+    public const string MetahealerEmpowerBuff = "aa5d681599884ff5b7af44b4badc6381";
+    public const string MetahealerEmpowerCheaperAbility = "59d146b464f24f7e88b63b9b5ec9e902";
+    public const string MetahealerEmpowerCheaperBuff = "b59cff95caa4458a8ad4c95c6ed79dd8";
+    public const string MetahealerMasterEmpower = "5203fe969862441d887b844dabdfb4cc";
+    public const string MetahealerMaximizeFeature = "50c0184944224509a2446171237314db";
+    public const string MetahealerMaximizeAbility = "4917ebe85c88462a820f75417e9b5910";
+    public const string MetahealerMaximizeBuff = "67201e901bf048afbe26fbb3a91b6299";
+    public const string MetahealerMaximizeCheaperAbility = "a9d3fb70811c4cc5a655a396e535aadc";
+    public const string MetahealerMaximizeCheaperBuff = "33e9618b95d445a4b59b96be99250fcb";
+    public const string MetahealerMasterMaximize = "ae7e8b06d9d64729a9b5dd0525c29f7f";
+    public const string MetahealerQuickenFeature = "7301a0c895144afabcb9e1b1e41ccb4d";
+    public const string MetahealerQuickenAbility = "a5894fce8eaf400992afa729baf3de7f";
+    public const string MetahealerQuickenBuff = "8dfccabae1904e7ba3a2ccf841db04fe";
+    public const string MetahealerQuickenCheaperAbility = "2f67467467274779babb2149b3a4e810";
+    public const string MetahealerQuickenCheaperBuff = "af4628621b0b47c1bb1d05ac72b33969";
+    public const string MetahealerMasterQuicken = "dfcd334838324fea8e2742fe64388c7d";
+    public const string MetahealerMasterSelection = "55c9bf08eafd4e4f811782f89f58e7fe";
 }

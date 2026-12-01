@@ -11,6 +11,11 @@ internal static class GameRefs
     public const string KineticBlastFeature = "93efbde2764b5504e98e6824cab3d27c";
     public const string KineticHealerFeature = "3ef666973adfa8f40af6c0679bd98ba5";
 
+    public const string MetakinesisEmpowerFeature = "70322f5a2a294e54a9552f77ee85b0a7";
+    public const string MetakinesisMaximizedFeature = "0306bc7c6930a5c4b879c7dea78208c2";
+    public const string MetakinesisQuickenFeature = "4bb9d2328a3fdca419243d6116b337ac";
+    public const string MetakinesisMaster = "8c33002186eb2fd45a140eed1301e207";
+
     public const string ElementalFocusFire = "3d8d3d6678b901444a07984294a1bc24";
     public const string ElementalFocusEarth = "c6816ad80a3df9c4ea7d3b012b06bacd";
     public const string AirBlastProgression = "6f1d86ae43adf1049834457ce5264003";
