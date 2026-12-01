@@ -12,7 +12,7 @@
 
 **Tech Stack:** C# net472, BlueprintCore 2.8.7, Harmony, xunit (net10.0) for pure logic.
 
-**Spec:** `docs/spec.md`, section "Kinetic Cutthroat". Read the research notes with every GUID and code location first: `.superpowers/cutthroat-research.md`.
+**Spec:** `docs/Archetypes.md`, section "Kinetic Cutthroat". Read the research notes with every GUID and code location first: `.superpowers/cutthroat-research.md`.
 
 ## Global Constraints
 

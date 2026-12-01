@@ -7,7 +7,7 @@ using Kingmaker.Enums;
 
 namespace KineticExpansions.Cutthroat;
 
-/// <summary>Kinetic Cutthroat: a light-weapon striker with burn-scaled sneak attack (docs/spec.md).</summary>
+/// <summary>Kinetic Cutthroat: a light-weapon striker with burn-scaled sneak attack (docs/Archetypes.md).</summary>
 internal static class Cutthroat
 {
     /// <summary>Blueprints that don't depend on other mods' content. Runs from BlueprintsCache.Init.</summary>

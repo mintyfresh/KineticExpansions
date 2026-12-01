@@ -2,7 +2,7 @@ using BlueprintCore.Blueprints.CustomConfigurators.Classes;
 
 namespace KineticExpansions.Conduit;
 
-/// <summary>Draconic Conduit: a Charisma-based draconic blaster (docs/spec.md).</summary>
+/// <summary>Draconic Conduit: a Charisma-based draconic blaster (docs/Archetypes.md).</summary>
 internal static class Conduit
 {
     /// <summary>Blueprints that don't depend on other mods' content. Runs from BlueprintsCache.Init.</summary>

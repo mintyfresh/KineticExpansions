@@ -2,7 +2,7 @@ using BlueprintCore.Blueprints.CustomConfigurators.Classes;
 
 namespace KineticExpansions.Chirurgeon;
 
-/// <summary>Kinetic Chirurgeon: turns healing-element blasts into ally healing (docs/spec.md).</summary>
+/// <summary>Kinetic Chirurgeon: turns healing-element blasts into ally healing (docs/Archetypes.md).</summary>
 internal static class Chirurgeon
 {
     public static void Configure()

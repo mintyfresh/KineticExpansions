@@ -8,7 +8,7 @@
 
 **Tech Stack:** C# net472, BlueprintCore 2.8.7, Harmony (game's `0Harmony.dll`), xunit on net10.0 for the pure-logic tests.
 
-**Spec:** `docs/spec.md`, section "Kinetic Chirurgeon". Read it alongside this plan.
+**Spec:** `docs/Archetypes.md`, section "Kinetic Chirurgeon". Read it alongside this plan.
 
 ## Global Constraints
 

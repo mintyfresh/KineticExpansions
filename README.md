@@ -62,4 +62,4 @@ mise run deploy    # build and copy into the game's Mods folder
 
 `deploy` needs Unity Mod Manager installed in the game first.
 
-The full design, including every level, burn cost and rules clarification, is in [docs/spec.md](docs/spec.md).
+The full design, including every level, burn cost and rules clarification, is in [docs/Archetypes.md](docs/Archetypes.md).

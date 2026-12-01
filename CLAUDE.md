@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A Unity Mod Manager (UMM) mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes: Kinetic Cutthroat, Kinetic Chirurgeon and Draconic Conduit. Each comes with its own infusions. `docs/spec.md` is the source of truth for every feature, level, burn cost and rules clarification. Read the relevant section before you implement or change a feature. If code and spec disagree, ask before changing either one.
+A Unity Mod Manager (UMM) mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes: Kinetic Cutthroat, Kinetic Chirurgeon and Draconic Conduit. Each comes with its own infusions. `docs/Archetypes.md` is the source of truth for every feature, level, burn cost and rules clarification. Read the relevant section before you implement or change a feature. If code and spec disagree, ask before changing either one.
 
 ## Commands
 

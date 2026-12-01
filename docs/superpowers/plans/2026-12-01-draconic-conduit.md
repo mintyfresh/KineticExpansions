@@ -8,7 +8,7 @@
 
 **Tech Stack:** C# net472, BlueprintCore 2.8.7, Harmony, and xunit (net10.0) for the pure logic.
 
-**Spec:** `docs/spec.md`, section "Draconic Conduit". Research notes with every GUID and code location are in `.superpowers/conduit-research.md`; read them first.
+**Spec:** `docs/Archetypes.md`, section "Draconic Conduit". Research notes with every GUID and code location are in `.superpowers/conduit-research.md`; read them first.
 
 ## Global Constraints
 
