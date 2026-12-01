@@ -74,13 +74,16 @@ public class ThousandCutsTrigger : UnitBuffComponentDelegate, IInitiatorRulebook
             return;
         }
         penalty ??= BlueprintTool.Get<BlueprintBuff>(Guids.ThousandCutsPenaltyBuff);
-        var existing = evt.Target.Buffs.GetBuff(penalty);
-        if (existing != null && existing.Rank >= CutthroatMath.ThousandCutsPenalty(int.MaxValue))
-        {
-            return;
-        }
-        evt.Target.Buffs.AddBuff(penalty, Context, 2.Rounds().Seconds);
+        var duration = PenaltyRounds.Rounds().Seconds;
+        // Re-applying a rank-stacking buff only adds a rank (capped at the blueprint's 5) and keeps the first
+        // application's end time, so every qualifying hit also pushes the whole stack's end time out again:
+        // the penalty always lasts until the end of the caster's next turn after its latest hit.
+        var buff = evt.Target.Buffs.AddBuff(penalty, Context, duration);
+        buff?.SetEndTime(Kingmaker.Game.Instance.TimeController.GameTime + duration);
     }
+
+    /// <summary>Until the end of the caster's next turn.</summary>
+    private const int PenaltyRounds = 2;
 
     public override void OnDeactivate() => hits.Clear();
 }
