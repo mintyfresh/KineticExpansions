@@ -59,7 +59,7 @@ internal static class TimeBlasts
     /// <summary>Energy <paramref name="from"/> splits into an energy half (keeping its bonus) and a direct half (dice only).</summary>
     public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> SplitDirect(DamageEnergyType from, DamageEnergyType energy) =>
         action => IsEnergy(action, from)
-            ? new[] { Halved(DamageRewrite.WithEnergy(action, energy)), Halved(Direct(action)) }
+            ? (action.Half ? new[] { DamageRewrite.WithEnergy(action, energy) } : new[] { Halved(DamageRewrite.WithEnergy(action, energy)), Halved(Direct(action)) })
             : new[] { action };
 
     private static bool IsEnergy(ContextActionDealDamage action, DamageEnergyType energy) =>

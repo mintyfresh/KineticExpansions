@@ -40,7 +40,7 @@ internal static class TimeTalents
         BonusFeats();
         FocusEntries();
         var talents = new[] { Guids.Foresight, Guids.Accelerate, Guids.Rewind, Guids.SpatialRewind,
-            Guids.TimeBonusFeat, Guids.TimeBonusFeat1, Guids.TimeBonusFeat2, Guids.TimeBonusFeat3 }
+            Guids.TimeBonusFeat, Guids.TimeBonusFeat2 }
             .Select(g => (Blueprint<BlueprintFeatureReference>)g).ToArray();
         Time.MakeSelectable.Add(() =>
         {
@@ -116,26 +116,39 @@ internal static class TimeTalents
             .Configure();
     }
 
-    /// <summary>Kineticist Bonus Feat — Time: fire's four upgrade-swapping selections with Time's feats.</summary>
+    private const string Dodge = "97e216dbb46ae3c4faef90cf6bbe6fd5";
+    private const string Mobility = "2a6091b97ad940943b46262600eaeaeb";
+    private const string CombatReflexes = "0f8939ae6f220984e8fb568abbdfba95";
+    private const string LightningReflexes = "15e7da6645a7f3d41bdad7c8c4b9de1e";
+    private const string ImprovedInitiative = "797f25d709f559546b29e7bcb181cc74";
+
+    /// <summary>
+    /// Kineticist Bonus Feat — Time. Its only upgrade chain is Dodge → Mobility, so it is fire's first and
+    /// third selections (without and with fire's first feat), split on Dodge: without it, Dodge is offered;
+    /// with it, Mobility. Both offer Combat Reflexes, Lightning Reflexes and Improved Initiative. Fire's second
+    /// chain (Dazzling Display → Dreadful Carnage) has no counterpart, so its prerequisites are dropped.
+    /// </summary>
     private static void BonusFeats()
     {
         var map = FireToTime();
-        map["175d1577bb6c9a04baf88eec99c66334"] = "97e216dbb46ae3c4faef90cf6bbe6fd5"; // Iron Will -> Dodge
-        map["3ea2215150a1c8a4a9bfed9d9023903e"] = "2a6091b97ad940943b46262600eaeaeb"; // Improved Iron Will -> Mobility
-        map["bcbd674ec70ff6f4894bb5f07b6f4095"] = "0f8939ae6f220984e8fb568abbdfba95"; // Dazzling Display -> Combat Reflexes
-        map["fc37b70e3d064a147a3a99db4a86ee12"] = "15e7da6645a7f3d41bdad7c8c4b9de1e"; // Dreadful Carnage -> Lightning Reflexes
-        map["86d93a5891d299d4983bdc6ef3987afd"] = "797f25d709f559546b29e7bcb181cc74"; // Persuasive -> Improved Initiative
-        foreach (var (fire, time) in new[]
+        map["175d1577bb6c9a04baf88eec99c66334"] = Dodge; // Iron Will
+        map["3ea2215150a1c8a4a9bfed9d9023903e"] = Mobility; // Improved Iron Will
+        const string DazzlingDisplay = "bcbd674ec70ff6f4894bb5f07b6f4095";
+        foreach (var (fire, time, chainFeat) in new[]
         {
-            ("4d14baf0ee4da2a4cb05fb4312921ee4", Guids.TimeBonusFeat),
-            ("0e0207491a09a9e428409c4a1b2871a3", Guids.TimeBonusFeat1),
-            ("cd107bf355f84b64f9f472ca288c208b", Guids.TimeBonusFeat2),
-            ("0213c0c9062203540bd0365cbde44b99", Guids.TimeBonusFeat3),
+            ("4d14baf0ee4da2a4cb05fb4312921ee4", Guids.TimeBonusFeat, Dodge),
+            ("cd107bf355f84b64f9f472ca288c208b", Guids.TimeBonusFeat2, Mobility),
         })
         {
             var source = BlueprintTool.Get<BlueprintFeatureSelection>(fire);
-            var copy = BlueprintCopier.Copy(source, source.name.Replace("Fire", "Time"), time);
+            var copy = BlueprintCopier.Copy(source, source.name.Replace("Fire", "Time"), time,
+                c => !(c is Kingmaker.Blueprints.Classes.Prerequisites.PrerequisiteFeature f && f.m_Feature?.deserializedGuid.ToString() == DazzlingDisplay)
+                    && !(c is Kingmaker.Blueprints.Classes.Prerequisites.PrerequisiteNoFeature n && n.m_Feature?.deserializedGuid.ToString() == DazzlingDisplay));
             BlueprintCopier.Repoint(copy, map, new Dictionary<string, string>());
+            var feats = new[] { chainFeat, CombatReflexes, LightningReflexes, ImprovedInitiative }
+                .Select(g => BlueprintTool.GetRef<BlueprintFeatureReference>(g)).ToArray();
+            copy.m_AllFeatures = feats;
+            copy.m_Features = feats;
             Time.SetText(copy, "Time.BonusFeat.Name", "Time.BonusFeat.Description");
             BlueprintCopier.Finish(copy);
         }

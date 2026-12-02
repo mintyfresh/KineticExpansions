@@ -23,6 +23,7 @@ public class RewindRecordData
     [JsonProperty] public float X;
     [JsonProperty] public float Y;
     [JsonProperty] public float Z;
+    [JsonProperty] public string Area;
     [JsonIgnore] public int DamageBefore;
 }
 
@@ -61,7 +62,10 @@ public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITarget
         Data.Recorded = TimeMath.AfterTurnEnd;
         var position = Owner.Position;
         (Data.X, Data.Y, Data.Z, Data.HasPosition) = (position.x, position.y, position.z, true);
+        Data.Area = CurrentArea();
     }
+
+    private static string CurrentArea() => Kingmaker.Game.Instance.CurrentlyLoadedArea?.AssetGuid.ToString();
 
     /// <summary>Rewind's use: heal what was recorded (never more than missing), clear it, and with Spatial Rewind go back.</summary>
     internal void Use(Kingmaker.UnitLogic.Mechanics.MechanicsContext context, bool spatial)
@@ -72,11 +76,14 @@ public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITarget
             context.TriggerRule(new RuleHealDamage(Owner, Owner, DiceFormula.Zero, heal));
         }
         Data.Recorded = TimeMath.AfterUse;
-        if (spatial && Data.HasPosition)
+        // A position recorded in another area (before a load or transition) is meaningless here.
+        if (spatial && Data.HasPosition && Data.Area == CurrentArea())
         {
-            // The game's own teleport (no attacks of opportunity), onto the nearest walkable point.
-            var target = Kingmaker.View.ObstacleAnalyzer.GetNearestNode(new Vector3(Data.X, Data.Y, Data.Z)).position;
-            Owner.Translocate(target, null);
+            // The nearest walkable point, moved off any creature standing there (as Dimension Door does), then
+            // the game's own teleport (no attacks of opportunity).
+            var points = new[] { Kingmaker.View.ObstacleAnalyzer.GetNearestNode(new Vector3(Data.X, Data.Y, Data.Z)).position };
+            Kingmaker.View.FreePlaceSelector.RelaxPoints(points, new[] { Owner.View != null ? Owner.View.Corpulence : Owner.Corpulence }, 1);
+            Owner.Translocate(points[0], null);
         }
     }
 }

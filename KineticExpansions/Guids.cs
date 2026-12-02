@@ -393,9 +393,7 @@ internal static class Guids
     public const string SpatialRewind = "96483cab1f1840e28757c54f5ad6f202";
     public const string TimeSkilledBuff = "8b06cb5fc901499b98be969c17c7c6ff";
     public const string TimeBonusFeat = "f513acda548d4f3090a6d4d971384087";
-    public const string TimeBonusFeat1 = "9a5e83ea4cc84600ba2d2a21178514c5";
     public const string TimeBonusFeat2 = "8c7efffa0244466ea5d9fc0aafd0d2bc";
-    public const string TimeBonusFeat3 = "5d8fce6f7bc84af38570b40a15f503d4";
     public const string TimeGatherPowerBuff = "691c2f56263a435894b8a3a748df5c30";
     public const string TimeGatherPowerBuffEmpowered = "43939669b8124b7ea6aa11a354fd1754";
     public const string TypeIdRewindRecord = "50b888faa495421495db0f826b32901a";

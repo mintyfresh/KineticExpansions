@@ -861,7 +861,7 @@
   },
   {
     "Key": "Foresight.Description",
-    "enGB": "Element: time\nType: utility\nBurn: 0\nYou glimpse each moment an instant before it arrives. You gain a +2 insight {g|Encyclopedia:Bonus}bonus{/g} on {g|Encyclopedia:Initiative}initiative{/g} checks and to {g|Encyclopedia:Armor_Class}AC{/g} against {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g}."
+    "enGB": "Element: time\nType: utility\nBurn: 0\nYou glimpse each moment an instant before it arrives. You gain a +2 insight {g|Encyclopedia:Bonus}bonus{/g} on {g|Encyclopedia:Initiative}initiative{/g} checks and a +2 bonus to {g|Encyclopedia:Armor_Class}AC{/g} against {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g}."
   },
   {
     "Key": "Accelerate.Name",

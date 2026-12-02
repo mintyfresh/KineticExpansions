@@ -67,9 +67,12 @@ internal static class DamageRewrite
     /// <paramref name="second"/>: an energy composite with two energy types, built from a whole-damage template
     /// such as Blue Flame.
     /// </summary>
+    // A template action already halved (Kinetic Ricochet's bounce, Exploding Arrows' splash) stays one action, on
+    // the first damage type, as the base game's Magma keeps only its fire half there: two halved actions would add
+    // back up to full damage.
     public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> Split(DamageEnergyType from, DamageEnergyType first, DamageEnergyType second) =>
         action => IsEnergy(action, from)
-            ? new[] { Halved(WithEnergy(action, first)), Halved(WithEnergy(action, second)) }
+            ? (action.Half ? new[] { WithEnergy(action, first) } : new[] { Halved(WithEnergy(action, first)), Halved(WithEnergy(action, second)) })
             : new[] { action };
 
     /// <summary>
@@ -79,7 +82,7 @@ internal static class DamageRewrite
     /// </summary>
     public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> SplitPhysical(DamageEnergyType from, DamageEnergyType energy, Kingmaker.Enums.Damage.PhysicalDamageForm form) =>
         action => IsEnergy(action, from)
-            ? new[] { Halved(WithEnergy(action, energy)), Halved(WithPhysical(action, form)) }
+            ? (action.Half ? new[] { WithEnergy(action, energy) } : new[] { Halved(WithEnergy(action, energy)), Halved(WithPhysical(action, form)) })
             : new[] { action };
 
     /// <summary>A copy of the action dealing physical damage of this form. The original is never changed.</summary>
