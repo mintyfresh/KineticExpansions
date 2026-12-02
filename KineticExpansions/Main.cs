@@ -58,6 +58,7 @@ public static class Main
             // Acid first: the archetypes discover blasts and elements, so acid must already be in place.
             AcidReady = Run("Acid element", Acid.Acid.Configure);
             NoxiousReady = Run("Noxious blast", Noxious.Noxious.Configure);
+            TimeReady = Run("Time element", Time.Time.Configure);
             ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
             ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
             CutthroatReady = Run("Kinetic Cutthroat", Cutthroat.Cutthroat.Configure);
@@ -69,6 +70,7 @@ public static class Main
     // step working on half-built blueprints.
     internal static bool AcidReady;
     internal static bool NoxiousReady;
+    internal static bool TimeReady;
     internal static bool ChirurgeonReady;
     internal static bool ConduitReady;
     internal static bool CutthroatReady;
@@ -110,6 +112,10 @@ public static class Main
             if (AcidReady)
             {
                 Run("Acid element mod integrations", Acid.Acid.ConfigureLate);
+            }
+            if (TimeReady)
+            {
+                Run("Time element mod integrations", Time.Time.ConfigureLate);
             }
             if (ChirurgeonReady)
             {

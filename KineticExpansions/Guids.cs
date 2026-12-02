@@ -353,4 +353,17 @@ internal static class Guids
     public const string VenomBlastFeature = "f45b2225411f4013a6624ddbc3aaed43";
     public const string VenomKineticBladeFeature = "84b54124b4c448df96f04b41713f1f8b";
     public const string AscendantElementPoison = "5c09f5fd15794fdc82620c65b74d2c02";
+
+    // Time element
+    public const string TimeFocus = "a973603e93f74527b963c5fbdf6a079c";
+    public const string TimeKnightFocus = "3e1dae81081f41ed8c8a281e42f8e9db";
+    public const string TimeClassSkills = "81a2657e9c8645978b628ca149aee92b";
+    public const string TemporalBlastProgression = "17ab975b6b84426fb6131d136d6c5b94";
+    public const string TemporalBlastFeature = "3f502ce48aa84e8ca15a10497072fc86";
+    public const string TemporalBlastBase = "5ece5e732f5940a28b73a54e470a43f7";
+    public const string TemporalKineticBladeFeature = "8cb539abbf774316854ec3765dc94d6d";
+    public const string TimeSecondaryElement = "90ff0abd4c2e4ef5812e73aa2d1d4d34";
+    public const string TimeThirdElement = "9de901e05bb14f23b4ee340ab2f2f203";
+    public const string TimeProjectile = "c6217a90cf9748a8aeabf8637b51a3c9";
+    public const string TimeLineProjectile = "be00c2c4bb2e410bb9cfff74a107f2f0";
 }

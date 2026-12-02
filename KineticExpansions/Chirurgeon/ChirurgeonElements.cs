@@ -18,10 +18,10 @@ internal static class ChirurgeonElements
         ProgressionConfigurator.For(GameRefs.ElementalFocusEarth)
             .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
             .Configure();
-        // Acid isn't a healing element either (its composites heal only through a healing partner).
-        if (BlueprintCore.Utils.BlueprintTool.TryGet<Kingmaker.Blueprints.Classes.BlueprintProgression>(Guids.AcidFocus, out _))
+        // Acid and Time aren't healing elements either (acid's composites heal only through a healing partner).
+        foreach (var focus in new[] { Guids.AcidFocus, Guids.TimeFocus }.Where(f => BlueprintCore.Utils.BlueprintTool.TryGet<Kingmaker.Blueprints.Classes.BlueprintProgression>(f, out _)))
         {
-            ProgressionConfigurator.For(Guids.AcidFocus)
+            ProgressionConfigurator.For(focus)
                 .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
                 .Configure();
         }

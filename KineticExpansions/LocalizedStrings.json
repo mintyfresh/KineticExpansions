@@ -770,5 +770,29 @@
   {
     "Key": "AscendantPoison.Description",
     "enGB": "You've mastered a certain element to a spectacular level.\nBenefit: Poison effects you create can no longer be prevented by immunity to poison. This doesn't let them affect creatures immune to {g|Encyclopedia:AbilityDamage}ability damage{/g}."
+  },
+  {
+    "Key": "Temporal.Name",
+    "enGB": "Temporal Blast"
+  },
+  {
+    "Key": "Temporal.Description",
+    "enGB": "Element: time\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: energy\nDamage: untyped\nYou unravel a moment of a single foe's time. This blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} or {g|Encyclopedia:Damage_Reduction}damage reduction{/g}, but it doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionSlowed}slowed{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
+  },
+  {
+    "Key": "Temporal.Blade.Name",
+    "enGB": "Temporal Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Time.Focus.Name",
+    "enGB": "Time"
+  },
+  {
+    "Key": "Time.Focus.Description",
+    "enGB": "Kineticists who focus on the element of time are called chronokineticists. Chronokineticists pull at the threads of moments, slowing their foes and turning back their own wounds."
+  },
+  {
+    "Key": "Time.ClassSkills.Description",
+    "enGB": "A chronokineticist adds {g|Encyclopedia:Knowledge_Arcana}Knowledge (arcana){/g} to her list of class {g|Encyclopedia:Skills}skills{/g}."
   }
 ]
