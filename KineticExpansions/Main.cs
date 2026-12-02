@@ -28,6 +28,8 @@ public static class Main
         }
         // Session-wide rules that react to combat events for every unit.
         Kingmaker.PubSubSystem.EventBus.Subscribe(new Conduit.ConduitCombat());
+        // Every creature's recent harm, for Temporal healing and the Rewind talent.
+        Kingmaker.PubSubSystem.EventBus.Subscribe(new Time.RecentHarmListener());
         return true;
     }
 

@@ -18,56 +18,23 @@ namespace KineticExpansions.Time;
 /// <summary>What Rewind remembers since the end of the unit's last turn (saved with the game).</summary>
 public class RewindRecordData
 {
-    [JsonProperty] public int Recorded;
+    /// <summary>Game-time ticks of the end of the unit's last turn (or the last round boundary); 0 before the first.</summary>
+    [JsonProperty] public long Since;
     [JsonProperty] public bool HasPosition;
     [JsonProperty] public float X;
     [JsonProperty] public float Y;
     [JsonProperty] public float Z;
     [JsonProperty] public string Area;
-    // One frame per damage rule still in progress, so a hit nested inside another (an effect that
-    // damages the creature again while the first hit resolves) is counted once, by itself, not again by the outer hit.
-    [JsonIgnore] public Stack<DamageFrame> Frames = new();
-}
-
-/// <summary>One damage rule in progress: HP damage before it, and the HP lost to rules nested inside it.</summary>
-public class DamageFrame
-{
-    public int Before;
-    public int Nested;
 }
 
 /// <summary>
-/// On the Rewind talent: counts the HP its owner loses (temporary HP excluded) since the end of its last
-/// turn, and where it stood then. Turn-based: reset at the end of each of its turns. Real time: at each round
-/// tick, the round boundary.
+/// On the Rewind talent: marks the end of its owner's last turn, and where it stood then. The HP lost since comes
+/// from the shared recent-harm log (RecentHarm). Turn-based: marked at the end of each of its turns. Real time:
+/// at each round tick, the round boundary.
 /// </summary>
 [TypeId(Guids.TypeIdRewindRecord)]
-public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITargetRulebookHandler<RuleDealDamage>,
-    ITurnBasedUnitTurnEndedHandler, ITickEachRound
+public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITurnBasedUnitTurnEndedHandler, ITickEachRound
 {
-    public void OnEventAboutToTrigger(RuleDealDamage evt) => Data.Frames.Push(new DamageFrame { Before = Owner.Damage });
-
-    public void OnEventDidTrigger(RuleDealDamage evt) => RecordFrame();
-
-    /// <summary>
-    /// This rule's own HP loss: the change since it started, less what rules nested inside it lost (already
-    /// recorded by them). The whole change counts as nested for the rule enclosing this one, if any.
-    /// </summary>
-    private void RecordFrame()
-    {
-        if (Data.Frames.Count == 0)
-        {
-            return;
-        }
-        var frame = Data.Frames.Pop();
-        int total = Owner.Damage - frame.Before;
-        Data.Recorded = TimeMath.AfterDamage(Data.Recorded, total - frame.Nested);
-        if (Data.Frames.Count > 0)
-        {
-            Data.Frames.Peek().Nested += total;
-        }
-    }
-
     public void HandleUnitTurnEnded(UnitEntityData unit)
     {
         if (unit == Owner)
@@ -88,7 +55,7 @@ public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITarget
 
     private void Reset()
     {
-        Data.Recorded = TimeMath.AfterTurnEnd;
+        Data.Since = RecentHarm.Now;
         var position = Owner.Position;
         (Data.X, Data.Y, Data.Z, Data.HasPosition) = (position.x, position.y, position.z, true);
         Data.Area = CurrentArea();
@@ -96,15 +63,18 @@ public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITarget
 
     private static string CurrentArea() => Kingmaker.Game.Instance.CurrentlyLoadedArea?.AssetGuid.ToString();
 
-    /// <summary>Rewind's use: heal what was recorded (never more than missing), clear it, and with Spatial Rewind go back.</summary>
+    /// <summary>
+    /// Rewind's use: heal the HP lost since the mark (never more than missing; the heal spends it from the shared
+    /// log), and with Spatial Rewind go back. Before the first mark (a save from before this log), the last two rounds.
+    /// </summary>
     internal void Use(Kingmaker.UnitLogic.Mechanics.MechanicsContext context, bool spatial)
     {
-        int heal = TimeMath.Heal(Data.Recorded, Owner.Damage);
+        long since = Data.Since > 0 ? Data.Since : RecentHarm.Now - HarmLogMath.RealTimeWindowTicks;
+        int heal = RecentHarm.Rewindable(Owner, since);
         if (heal > 0)
         {
             context.TriggerRule(new RuleHealDamage(Owner, Owner, DiceFormula.Zero, heal));
         }
-        Data.Recorded = TimeMath.AfterUse;
         // A position recorded in another area (before a load or transition) is meaningless here.
         if (spatial && Data.HasPosition && Data.Area == CurrentArea())
         {
