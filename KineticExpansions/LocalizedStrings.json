@@ -854,5 +854,45 @@
   {
     "Key": "Entropic.Blade.Name",
     "enGB": "Entropic Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Foresight.Name",
+    "enGB": "Foresight"
+  },
+  {
+    "Key": "Foresight.Description",
+    "enGB": "Element: time\nType: utility\nBurn: 0\nYou glimpse each moment an instant before it arrives. You gain a +2 insight {g|Encyclopedia:Bonus}bonus{/g} on {g|Encyclopedia:Initiative}initiative{/g} checks and to {g|Encyclopedia:Armor_Class}AC{/g} against {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g}."
+  },
+  {
+    "Key": "Accelerate.Name",
+    "enGB": "Accelerate"
+  },
+  {
+    "Key": "Accelerate.Description",
+    "enGB": "Element: time\nType: utility\nLevel: 6\nBurn: 1\nYou quicken your own flow of time. This acts as {g|SpellsHaste}haste{/g} on yourself, lasting 1 {g|Encyclopedia:Combat_Round}round{/g} per kineticist level you possess."
+  },
+  {
+    "Key": "Rewind.Name",
+    "enGB": "Rewind"
+  },
+  {
+    "Key": "Rewind.Description",
+    "enGB": "Element: time\nType: utility\nLevel: 8\nBurn: 2\nAs a swift action, you turn back your own wounds. You regain all the hit points you have lost since the end of your last turn. You can use this ability once per {g|Encyclopedia:Combat_Round}round{/g}."
+  },
+  {
+    "Key": "SpatialRewind.Name",
+    "enGB": "Spatial Rewind"
+  },
+  {
+    "Key": "SpatialRewind.Description",
+    "enGB": "Element: time\nType: utility\nLevel: 10\nBurn: 0\nPrerequisites: rewind\nWhen you use rewind, you also return to the place where you stood at the end of your last turn. This movement doesn't provoke {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g}."
+  },
+  {
+    "Key": "Time.BonusFeat.Name",
+    "enGB": "Kineticist Bonus Feat — Time"
+  },
+  {
+    "Key": "Time.BonusFeat.Description",
+    "enGB": "A character that selects this talent gains a bonus {g|Encyclopedia:Feat}feat{/g}. These feats must be taken from the following list: Dodge, Mobility, Combat Reflexes, Lightning Reflexes, Improved Initiative."
   }
 ]

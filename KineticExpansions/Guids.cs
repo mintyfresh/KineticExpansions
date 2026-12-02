@@ -384,4 +384,20 @@ internal static class Guids
     public const string EntropicBlastFeature = "1587f92bfe86449ca5c722a101d3628f";
     public const string EntropicKineticBladeFeature = "bc321cb054fd403d9b8a6f77cc05999f";
     public const string TypeIdIgnoreReductionForBlast = "a3cfc5692adf4743ab13941db559118a";
+    public const string Foresight = "69a5d12e9009496090286ecd8265fd33";
+    public const string Accelerate = "d0558dbb47ca497cb90a61c37fa4aa3a";
+    public const string AccelerateAbility = "fe0170d7fdc04d4181325917a2236f34";
+    public const string Rewind = "7ccb7a0eeb5d41eb9e8883824e4f1179";
+    public const string RewindAbility = "094d9b58241c4e8e8c9b9552e651a2c5";
+    public const string RewindCooldownBuff = "b6a92c89be7745e3bce28b645358af5c";
+    public const string SpatialRewind = "96483cab1f1840e28757c54f5ad6f202";
+    public const string TimeSkilledBuff = "8b06cb5fc901499b98be969c17c7c6ff";
+    public const string TimeBonusFeat = "f513acda548d4f3090a6d4d971384087";
+    public const string TimeBonusFeat1 = "9a5e83ea4cc84600ba2d2a21178514c5";
+    public const string TimeBonusFeat2 = "8c7efffa0244466ea5d9fc0aafd0d2bc";
+    public const string TimeBonusFeat3 = "5d8fce6f7bc84af38570b40a15f503d4";
+    public const string TimeGatherPowerBuff = "691c2f56263a435894b8a3a748df5c30";
+    public const string TimeGatherPowerBuffEmpowered = "43939669b8124b7ea6aa11a354fd1754";
+    public const string TypeIdRewindRecord = "50b888faa495421495db0f826b32901a";
+    public const string TypeIdRewindAction = "a326d4a080de4d4ca1b4ed53d738400f";
 }
