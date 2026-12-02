@@ -1,6 +1,6 @@
 # Kinetic Expansions
 
-A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions, and a new Acid element.
+A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions, a new Acid element and a new earth blast, Noxious.
 
 Everything is complete but has not been playtested yet.
 
@@ -49,7 +49,17 @@ A new element for any kineticist, chosen like the base game's elements: as a fir
 - **Composite blasts:** Caustic (acid twice) strips the target's energy resistances after it hits. Sludge (with earth) entangles, Corrosive Tide (with water) pushes, plus Searing Acid (with fire) and Acid Storm (with air). With Kineticist Elements Expanded installed, Decay (with void) and Rot (with wood).
 - **Caustic Hide:** acid resistance that grows with the burn you invest, and acid damage to anyone who hits you in melee.
 - **Infusions:** Corroding stacks an AC penalty on the target; Acid Pool leaves a pool that burns creatures standing in it. Acid blasts also work with the base game's infusions, metakinesis and Kinetic Blade.
+- **Bonus feat:** Kineticist Bonus Feat — Acid offers Improved and Greater Dirty Trick, Improved and Greater Sunder, and Toughness.
 - **Archetypes:** a Draconic Conduit can pair acid with black, green and copper dragons. A Kinetic Cutthroat can charge its blades with acid, and a Kinetic Chirurgeon gains restorative versions of Corrosive Tide and Rot.
+
+### Noxious
+
+Earth's second simple blast. An earth kineticist chooses Earth Blast or Noxious when taking earth, and can take the other by choosing earth again at 7th or 15th level.
+
+- **Noxious Blast:** piercing damage on the energy blasts' scale, with a poison: a Fortitude save or 1 Constitution damage a round for 3 rounds. A save ends it, and another hit resets it instead of stacking.
+- **Composite blasts:** Miasma (with air) poisons the target and every enemy next to it. Venom (with acid) is an energy blast whose poison is harder to resist.
+- **Infusions:** the base game's infusions that any blast can use, plus Deadly Earth, which leaves a patch of poisoned ground.
+- **Ascendant Element (Poison):** a new mythic option that lets your poison get past immunity to poison.
 
 ## Requirements
 

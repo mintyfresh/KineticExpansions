@@ -2,7 +2,7 @@
 
 Dec 1, 2026 · @Minty
 
-Status: Acid is built, not yet playtested (design and decisions: `docs/superpowers/specs/2026-12-01-acid-element-design.md`). Noxious, Temporal, Ascendant Element (Poison) and the remaining archetype amendments are planned.
+Status: Acid and Noxious (with Ascendant Element (Poison)) are built, not yet playtested (design and decisions: `docs/superpowers/specs/2026-12-01-acid-element-design.md`, `docs/superpowers/specs/2026-12-01-noxious-poison-design.md`). Temporal and the remaining archetype amendments are planned.
 
 ## Overview
 
