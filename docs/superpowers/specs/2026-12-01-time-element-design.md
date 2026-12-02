@@ -42,6 +42,7 @@ Add Temporal Blast, an untyped blast with a slow rider, its three time utility t
 - **Temporal Blast:** simple energy blast, ranged touch, untyped damage at the simple energy scale with dice only (no ½ Con). Rider: Will negates, otherwise slowed for 1 round; repeat hits refresh the duration and don't stack.
 - **Accelerate** (burn 1, standard action): haste on yourself for 1 round per kineticist level.
 - **Rewind** (burn 2, swift action, once per round): regain the HP you lost since the end of your last turn; the record then resets.
+- **Spatial Rewind** (added by the user; 10th level, requires Rewind, no extra burn): upgrades Rewind so it also returns you to where you stood at the end of your previous turn, as a teleport (no attacks of opportunity; nearest free point if that spot is blocked). In real time the position is the one at the last round boundary.
 - **Foresight** (0 burn, passive): +2 insight bonus on initiative and on AC against attacks of opportunity. It does not scale (the spec's open question, settled at no scaling).
 - **Composites** (standard composite burn and damage for their type; they require Temporal Blast):
 

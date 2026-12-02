@@ -18,6 +18,7 @@
 - Untyped damage is `DamageType.Direct`. Temporal: energy blast, touch AC, simple energy dice only (no Con). Paradox: composite dice, no Con. Withering: ½ fire, ½ direct. Erosion: physical bludgeoning, ignores damage reduction. Entropic (KEE): ½ negative energy, ½ direct, ignores energy resistance.
 - Riders (Will/Fortitude at the standard kineticist DC, refreshing, not stacking): Temporal — Will or slowed (`Buffs/Slowed` 488e53ede2802ff4da9372c6a494fb66) 1 round; Paradox — Will or staggered (`Buffs/Staggered` df3950af5a783bd4d91ab73eb8fa0fd3) 1 round; Withering — Fortitude or fatigued (`Buffs/Fatigued` e6f2fc5d73d88064583cb828801212f4) 3 rounds.
 - Temporal Blur: 2nd level (4th for Kinetic Knight); miss chance 10% + 5% per burn invested, burn capped at 7 (max 45%).
+- Spatial Rewind (10th, requires Rewind, no extra burn): Rewind also teleports its user back to where it stood at the end of its previous turn (no attacks of opportunity; nearest free point if blocked; real time: position at the last round boundary).
 - Talents need Temporal Blast: Foresight (no level requirement, passive, +2 insight on initiative and on AC against attacks of opportunity); Accelerate (6th, burn 1, standard action, haste on self for 1 round per kineticist level, using `Spells/Level3/HasteBuff` 03464790f40c3c24aa684b57155f3280); Rewind (8th, burn 2, swift action, once per round, heals HP lost since the end of the user's last turn, then clears the record).
 - Class skill Knowledge (Arcana); Skilled Kineticist gets a Time buff on Knowledge (Arcana).
 - Bonus-feat talent: Improved Initiative (797f25d709f559546b29e7bcb181cc74), Combat Reflexes (0f8939ae6f220984e8fb568abbdfba95), Dodge (97e216dbb46ae3c4faef90cf6bbe6fd5), Mobility (2a6091b97ad940943b46262600eaeaeb), Lightning Reflexes (15e7da6645a7f3d41bdad7c8c4b9de1e).
@@ -27,7 +28,7 @@
 ## Review Focus
 
 1. **Direct damage end to end:** every variant, area, ricochet branch and blade damage of Temporal and Paradox deals direct damage with no Con bonus; Withering's direct half likewise; tooltips (cached damage info) agree.
-2. **Rewind's record:** damage from any source between the end of the user's turn and its use is counted once; healing is capped at missing HP; using Rewind clears it; a new turn end resets it; temporary HP loss and non-HP damage (ability damage) are not counted.
+2. **Rewind's record** (HP and, for Spatial Rewind, position): damage from any source between the end of the user's turn and its use is counted once; healing is capped at missing HP; using Rewind clears it; a new turn end resets it; temporary HP loss and non-HP damage (ability damage) are not counted.
 3. **Riders refresh, never stack:** slowed/staggered/fatigued from repeated hits refresh duration without stacking.
 4. **Expanded Element (Time):** only a Time-first (or Kinetic Knight Time) kineticist gets Paradox; a Time-second kineticist gets Temporal Blast only.
 5. **Erosion ignores damage reduction but not energy resistance; Entropic ignores energy resistance on its negative half but nothing else.**
@@ -87,6 +88,7 @@
 - [ ] **Step 1: Foresight:** a wild talent feature (prerequisite Temporal Blast, no level) with +2 insight to initiative and an AC bonus against attacks of opportunity (`ACBonusAgainstAttackOfOpportunity`); added to `WildTalentSelection` and DLC5 `ExtraWildTalentSelection`.
 - [ ] **Step 2: Accelerate:** a wild talent (6th, prerequisite Temporal Blast) granting a self-targeted ability: standard action, `AbilityKineticist` wild talent burn 1, applies the haste buff for 1 round per kineticist level.
 - [ ] **Step 3: Rewind:** a wild talent (8th, prerequisite Temporal Blast) granting a feature with a `RewindRecord` component that adds HP damage taken (`RuleDealDamage` on the owner as target, HP actually lost, temporary HP excluded) through `TimeMath.AfterDamage`, resets at the end of the owner's turn (turn-based: turn end; real time: the round tick), and a swift-action ability (burn 2, once per round via a 1-round cooldown buff) that heals `TimeMath.Heal(record, missing HP)` and clears the record.
+- [ ] **Step 3b: Spatial Rewind:** a wild talent (10th, prerequisite the Rewind talent) that makes Rewind also teleport its user to the position recorded at the end of its previous turn (recorded alongside the HP record and reset with it: turn end in turn-based, round tick in real time). Use the game's teleport (as Blade from the Shadows / Dimension Door: no attacks of opportunity); if the spot is blocked, the nearest free point. Rewind's ability checks for this talent and moves only then.
 - [ ] **Step 4: Bonus feats:** "Kineticist Bonus Feat — Time", copies of fire's four selections (as `AcidBonusFeats`) mapped Iron Will → Dodge, Improved Iron Will → Mobility, Dazzling Display → Combat Reflexes, Dreadful Carnage → Lightning Reflexes, Persuasive → Improved Initiative; added to the wild talent selections last.
 - [ ] **Step 5: Skilled Kineticist:** a Time buff (Knowledge (Arcana)) copied from `SkilledKineticistAirBuff` (50d6b5b795c1e59418d3ad720a0e4004) with the skill changed, and focus entries mapping Time foci to it; Gather Power and Elemental Engine entries as acid (`BlastIntegration.RegisterFocus`), gather power using tinted copies of air's (633f147eb1567274e9ed4d4150d79d78, 0ddc64a1dc3bbf84c8d6aa33cf2b8607).
 - [ ] **Step 6: Build, test, commit** — `git commit -m "Add Time talents and bonus feats"`
@@ -102,6 +104,6 @@
 - Time as first element, at 7 and 15, and for Kinetic Knight; Time twice grants Paradox.
 - Temporal and Paradox damage ignores resistance; slowed/staggered/fatigued riders; Erosion ignores DR; Withering half fire.
 - Temporal Blur miss chance rises with invested burn.
-- Accelerate hastes for 1 round per level; Rewind restores this round's lost HP and only once per round; Foresight bonuses.
+- Accelerate hastes for 1 round per level; Rewind restores this round's lost HP and only once per round; with Spatial Rewind it also returns you to last turn's end position; Foresight bonuses.
 - Bonus feat talent offers its five feats; Skilled Kineticist gives Knowledge (Arcana).
 - The Conduit can't take Time; the Chirurgeon can't take Time first; with and without KEE.
