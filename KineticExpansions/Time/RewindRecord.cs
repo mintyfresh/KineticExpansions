@@ -78,7 +78,9 @@ public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITarget
 
     public void OnNewRound()
     {
-        if (!TurnBased.Controllers.CombatController.IsInTurnBasedCombat())
+        // Real time, or a creature outside the turn-based fight (it gets real-time ticks but never a turn):
+        // the round boundary is its turn end.
+        if (!TurnBased.Controllers.CombatController.IsInTurnBasedCombat() || !Owner.IsInCombat)
         {
             Reset();
         }
