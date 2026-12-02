@@ -111,6 +111,14 @@ Once per round, the first sneak attack hit counts as gathering power. Once that 
 
 Opportunist's Edge lasts until the start of your next turn so it covers enemy turns, where most attacks of opportunity happen. In real-time combat it lasts one round. It is meant to pair with teamwork feats such as Outflank and Paired Opportunists.
 
+### Feat
+
+| Feat | Prerequisite | Benefit |
+| --- | --- | --- |
+| Kinetic Misdirection | Feint (Cutthroat infusion) | Bonus equal to current burn on all Persuasion checks; current burn + 2 with 10 or more ranks in Persuasion |
+
+- A general feat, so it's taken at character feat levels. The bonus is untyped, follows burn as it changes, and covers feinting, which is a Persuasion (bluff) check.
+
 ### Rules clarifications
 
 - Precision Overflow stacks with sneak attack from other classes and feats.

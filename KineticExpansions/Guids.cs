@@ -248,6 +248,8 @@ internal static class Guids
     public const string TypeIdChargedSteelStrike = "27f0346be63f4e6ab3d74826ee17b8f2";
     public const string TypeIdQualifyingWeaponRestriction = "19be602a4fcb4153b340211eb3fe897b";
     public const string TypeIdChargedSteelToggleGrants = "7ab94a95f05449c898c2e1d6df24fe9a";
+    public const string KineticMisdirectionFeat = "37280d4af64c425bb7aac1339e9da90a";
+    public const string TypeIdKineticMisdirectionBonus = "a1821ed467d74b7db002f6cf72d8ccf7";
 
     // Cutthroat infusions
     public const string CutthroatFeintInfusion = "cadfde554a664350b0ae183e68c230c4";

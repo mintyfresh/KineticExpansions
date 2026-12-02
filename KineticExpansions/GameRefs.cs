@@ -20,6 +20,7 @@ internal static class GameRefs
     public const string GatherPowerAbilitiesFeature = "71f526b1d4b50b94582b0b9cbe12b0e0";
     public const string GatherPowerBuffI = "e6b8b31e1f8c524458dc62e8a763cfb1";
     public const string GatherPowerBuffII = "3a2bfdc8bf74c5c4aafb97591f6e4282";
+    public const string BasicFeatSelection = "247a4068296e8be42890143f451b4b45";
     public const string ElementalOverflowProgression = "86beb0391653faf43aec60d5ec05b538";
     public const string ElementalOverflowBonusFeature = "2496916d8465dbb4b9ddeafdf28c67d8";
     public const string Supercharge = "5a13756fb4be25f46951bc3f16448276";

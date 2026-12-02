@@ -484,6 +484,14 @@
     "enGB": "At 1st level, a kinetic cutthroat gains the ability to channel her kinetic blasts through light weapons.\nWhile one of her blasts is active, her sneak attack {g|Encyclopedia:Dice}dice{/g} with a light weapon in either hand deal the {g|Encyclopedia:Damage}damage{/g} of that blast instead of precision damage, including sneak attack dice from other classes and {g|Encyclopedia:Feat}feats{/g}. This damage gains no {g|Encyclopedia:Bonus}bonuses{/g} and isn't multiplied on a {g|Encyclopedia:Critical}critical{/g} hit, but metakinesis applies to it, and it has the {g|Encyclopedia:Damage_Type}damage type{/g}, effects and spell resistance of the blast. Substance infusions apply only to the first sneak attack of each {g|Encyclopedia:Attack}attack{/g} action. The blast's burn cost, including metakinesis, is paid once per {g|Encyclopedia:Combat_Round}round{/g}; a simple blast costs 0 points of burn. If she can't accept the burn, the sneak attack deals precision damage as normal. Her {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g} are not charged.\nThis ability replaces the kineticist infusion gained at 1st level."
   },
   {
+    "Key": "Cutthroat.KineticMisdirection.Name",
+    "enGB": "Kinetic Misdirection"
+  },
+  {
+    "Key": "Cutthroat.KineticMisdirection.Description",
+    "enGB": "You get a {g|Encyclopedia:Bonus}bonus{/g} equal to your current burn on all {g|Encyclopedia:Persuasion}Persuasion{/g} {g|Encyclopedia:Skills}skill{/g} {g|Encyclopedia:Check}checks{/g}. If you have 10 or more ranks in that skill, the bonus increases to your current burn + 2."
+  },
+  {
     "Key": "Cutthroat.Feint.Name",
     "enGB": "Feint"
   },

@@ -127,4 +127,15 @@ public class CutthroatMathTests
     public void ChargeDue_GatheredPowerLowersWhatThisHitStillOwes(int blast, int infusion, int metakinesis, bool substance,
         int gathered, int paid, int owed, int due) =>
         Assert.Equal((owed, due), ChargeDue(blast, infusion, metakinesis, substance, gathered, paid));
+
+    // Kinetic Misdirection: current burn on Persuasion checks, burn + 2 with 10 or more ranks.
+    [Theory]
+    [InlineData(0, 0, 0)]
+    [InlineData(3, 4, 3)]
+    [InlineData(3, 9, 3)]
+    [InlineData(3, 10, 5)]
+    [InlineData(0, 12, 2)]
+    [InlineData(-1, 0, 0)]
+    public void MisdirectionBonus_BurnPlusTwoFromTenRanks(int burn, int ranks, int expected) =>
+        Assert.Equal(expected, MisdirectionBonus(burn, ranks));
 }

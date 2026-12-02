@@ -47,6 +47,7 @@ internal static class Cutthroat
         CutthroatOverflow.Configure();
         ChargedSteel.Configure();
         CutthroatInfusions.Configure();
+        KineticMisdirection.Configure();
         ConfigureArchetype();
     }
 

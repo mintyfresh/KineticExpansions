@@ -54,6 +54,10 @@ internal static class CutthroatMath
         return (owed, Math.Max(0, owed - Math.Max(0, gathered)));
     }
 
+    /// <summary>Kinetic Misdirection's Persuasion bonus: current burn, plus 2 with 10 or more ranks in Persuasion.</summary>
+    public static int MisdirectionBonus(int burn, int persuasionRanks) =>
+        Math.Max(0, burn) + (persuasionRanks >= 10 ? 2 : 0);
+
     /// <summary>Whether the cost fits within the burn the Cutthroat may still accept this round.</summary>
     public static bool CanCharge(int cost, int leftBurnThisRound) => cost <= leftBurnThisRound;
 

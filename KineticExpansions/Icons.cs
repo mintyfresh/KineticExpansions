@@ -42,6 +42,7 @@ internal static class Icons
     public const string PrecisionOverflowSource = "9b9eac6709e1c084cb18c3a366e0ec87"; // SneakAttack
     public const string OpportunistsFlowSource = "0601925a028b788469365d5f8f39e14a"; // GatherPowerFeature (GatherPowerAbilitiesFeature has no icon)
     public const string ChargedSteelSource = "9ff81732daddb174aa8138ad1297c787"; // KineticBladeInfusion
+    public const string KineticMisdirectionSource = "86d93a5891d299d4983bdc6ef3987afd"; // Persuasive
     public const string OpportunistsEdgeSource = "5bb6dc5ce00550441880a6ff8ad4c968"; // Rogue Opportunist talent
     public const string FanOfKnivesSource = "8896ac251d394dceaf650793aa85e177"; // ClusterArrowsInfusion
     public const string WhirlingSteelSource = "80f10dc9181a0f64f97a9f7ac9f47d65"; // BladeWhirlwindAbility
