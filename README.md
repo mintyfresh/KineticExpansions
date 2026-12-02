@@ -10,12 +10,13 @@ Everything is complete but has not been playtested yet.
 
 A light-weapon striker that channels its blasts through blades held in both hands.
 
-- **Charged Steel:** hits with light weapons also deal the active blast's damage. Off-hand hits deal half the dice.
-- **Precision Overflow:** sneak attack dice grow with burn, up to your kineticist level.
-- **Opportunist's Flow:** your first sneak attack each round makes your next infusion cheaper.
+- **Charged Steel:** sneak attacks with light weapons deal their sneak dice as the active blast's damage, with its damage type and riders, instead of precision damage. Every sneak die converts, in either hand, including dice from feats and other classes.
+- **Precision Overflow:** sneak attack dice equal your current burn, up to what a rogue of your kineticist level would have.
+- **Opportunist's Flow:** your first sneak attack each round gathers power, lowering the next burn you pay.
 - **Rogue talents** in place of half the utility wild talents. Cutthroats qualify for feats, talents and mythic options that require sneak attack.
 - **Weapons:** proficiency with daggers, kukris, short swords and starknives, plus Weapon Finesse.
-- **Infusions:** Feint, Fan of Knives, Shadowstep Strike, Opportunist's Edge, Whirling Steel and Death by a Thousand Cuts. Kinetic Blade, Extended Range and the infusions built on them aren't available.
+- **Infusions:** Feint (a bonus infusion at 1st level), Fan of Knives, Shadowstep Strike, Opportunist's Edge, Whirling Steel and Death by a Thousand Cuts. Kinetic Blade, Extended Range and the infusions built on them aren't available.
+- **Kinetic Misdirection:** a feat that adds your current burn to Persuasion checks, including feints (burn + 2 with 10 ranks in Persuasion).
 
 ### Kinetic Chirurgeon
 
