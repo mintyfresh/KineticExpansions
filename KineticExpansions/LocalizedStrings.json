@@ -885,7 +885,7 @@
   },
   {
     "Key": "Rewind.Description",
-    "enGB": "Element: time\nType: utility\nLevel: 8\nBurn: 2\nAs a swift action, you turn back your own wounds. You regain all the hit points you have lost since the end of your last turn. You can use this ability once per {g|Encyclopedia:Combat_Round}round{/g}."
+    "enGB": "Element: time\nType: utility\nLevel: 8\nBurn: 2\nAs a swift action, you turn back your own wounds. You regain the hit points you have lost since the end of your last turn, except those already restored by other healing. You can use this ability once per {g|Encyclopedia:Combat_Round}round{/g}."
   },
   {
     "Key": "SpatialRewind.Name",

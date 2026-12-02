@@ -159,8 +159,10 @@ Only healing-element blasts get a Restorative version. A composite blast counts 
 | Air (electric blast) | Electric, Thunderstorm | Undead and constructs only (Galvanic) | Base game |
 | Water and air | Charged Water | Living creatures, undead and constructs | Base game |
 | Wood / positive | Wood, Positive, Verdant, Autumn, Spring, Summer, Winter | Living creatures | Only when KEE is installed |
+| Time | Temporal, Paradox, Erosion, Withering, Entropic | Any creature, never more than it lost recently (below) | Base mod; Entropic only when KEE is installed |
 
 - The first element must be one of these. An air Chirurgeon must take electric blast first; plain air blast needs electric blast already. Expanded Element is unrestricted.
+- **Time rewinds harm:** a Temporal Restorative heals at most the HP the target lost since the start of the Chirurgeon's previous turn (in real time, since the start of the previous round; never more than three rounds back). Any healing, from any source, spends that record, newest losses first, so it never reaches older damage. Empower and Maximize apply before the cap; Mending Wave caps each ally separately; Lingering Mend spends its whole capped amount when cast; Bolstering uses the capped amount. Full rules: `docs/Blasts.md`, "Temporal healing".
 - Fire, earth, plain air and composites with no healing element (for example Plasma, Magma, Sandstorm) get no Restorative version.
 - A Lich-path Chirurgeon takes water first and air at 7 to heal both living and undead allies.
 - Restorative blasts only heal. They never damage anything and have no effect on a creature they can't heal, so a Lich player character is never hurt by water or wood healing.
@@ -208,6 +210,7 @@ Restorative is a single infusion whose tiers appear as separate options as they 
 - **Metakinetic Master** at 19 is replaced by Metahealing Master, because the base feature would make damage metakinesis cheaper.
 - **Warding's** save bonus stacks with other bonuses.
 - **Healing Buffer** shows its remaining points beside the burn counter, since the game has no display for it.
+- **Time is a healing element** (an amendment from `docs/Blasts.md`), whose Restorative blasts rewind recent harm on any creature type.
 
 ## Draconic Conduit
 

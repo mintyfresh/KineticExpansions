@@ -11,7 +11,7 @@ This module adds new kineticist elements and blasts. It ships inside the Kinetic
 | Acid element | One simple blast, a defense, two element infusions, a bonus-feat talent and seven composites (two only with KEE) | Built, not yet playtested |
 | Noxious | A second earth blast, two composites, and Ascendant Element (Poison) | Built, not yet playtested |
 | Time element | One simple blast, a defense, four utility talents, a bonus-feat talent and four composites (one only with KEE) | Built, not yet playtested |
-| Archetype amendments | The rules in "Amendments to the archetypes spec" not yet handled by discovery | Planned |
+| Archetype amendments | Temporal healing for the Kinetic Chirurgeon; at most one rider save per round | Temporal healing built, not yet playtested; rider saves planned |
 
 - **Why acid:** acid is the only energy type kineticists lack among WotR's ten dragon colours. Adding it unlocks black, green and copper for the Draconic Conduit, completing all ten, and gives kineticists more element variety.
 - **Optional dependency:** Kineticist Elements Expanded (KEE), for the Void and Wood pairings.
@@ -133,15 +133,15 @@ Temporal is its own element, Time, not an air blast. Time is chosen like a base-
 | Temporal Blur | Elemental defense | 2 (Kinetic Knight 4) | Invested | — | Attacks against you have a 10% miss chance, +5% per burn invested (at most 7 burn, so 45%) |
 | Foresight | Utility | — | 0 (passive) | — | +2 insight bonus on initiative and +2 bonus to AC against attacks of opportunity |
 | Accelerate | Utility | 6 | 1 | Standard | Haste on yourself for 1 round per kineticist level |
-| Rewind | Utility | 8 | 2 | Swift, once per round | Regain the HP you lost since the end of your last turn; the record then resets |
+| Rewind | Utility | 8 | 2 | Swift, once per round | Regain the HP you lost since the end of your last turn and haven't recovered since |
 | Spatial Rewind | Utility | 10 (requires Rewind) | 0 | — | Rewind also returns you to where you stood at the end of your last turn, as a teleport (no attacks of opportunity; the nearest free point if that spot is taken) |
 | Kineticist Bonus Feat — Time | Utility | — | 0 | — | A bonus feat from Dodge (then Mobility), Combat Reflexes, Lightning Reflexes and Improved Initiative |
 
 - The utility talents need Temporal Blast (Spatial Rewind needs Rewind) and are taken as normal wild talents, so Foresight can be the first one at 2nd level.
-- **Rewind's record** counts HP actually lost, not temporary HP or ability damage. In turn-based combat it covers the time since the end of your last turn; in real time, and for a creature outside a turn-based fight, it covers the time since the last round boundary.
+- **Rewind's record** counts HP actually lost, not temporary HP or ability damage. In turn-based combat it covers the time since the end of your last turn; in real time, and for a creature outside a turn-based fight, it covers the time since the last round boundary. It is the same record of recent harm that the Chirurgeon's Temporal healing uses: any healing in that time, from any source, spends it, newest losses first, so lost HP is never restored twice.
 - Skilled Kineticist gives a chronokineticist its bonus on Knowledge (Arcana).
 - **Visuals:** violet-tinted copies of air's effects.
-- Time is not a healing element yet (see the amendments) and pairs with no dragon in the Draconic Conduit.
+- Time is a healing element for the Kinetic Chirurgeon (see the amendments) and pairs with no dragon in the Draconic Conduit.
 
 ### Temporal composites
 
@@ -185,21 +185,30 @@ These amendments apply on top of `docs/Archetypes.md` and take precedence where 
 
 - **Draconic Conduit:** the Acid element pairs with black, green and copper dragons. Every acid composite counts as a bloodline-energy blast for an acid Conduit; Searing Acid also counts for a fire Conduit. Time deals no energy damage, so it pairs with no dragon.
 - **Kinetic Cutthroat:** every new blast has a blade version, so each gets a Charged Steel toggle.
-- **Kinetic Chirurgeon:** a composite qualifies if either blast is a healing element, so Corrosive Tide (acid + water) and Rot (acid + wood, KEE) have Restorative versions that heal living creatures. Acid and Time can't be a Chirurgeon's first element.
+- **Kinetic Chirurgeon:** a composite qualifies if either blast is a healing element, so Corrosive Tide (acid + water) and Rot (acid + wood, KEE) have Restorative versions that heal living creatures. Acid can't be a Chirurgeon's first element; Noxious is an earth blast, and earth can't be either.
+
+### Temporal healing (built)
+
+Time is a healing element for the Kinetic Chirurgeon, and can be its first element. Temporal Blast, Paradox, Erosion, Withering and (with KEE) Entropic gain Restorative versions, named like the others (Restorative Temporal Blast, and so on).
+
+- **Rewinds harm:** it heals any creature type (living, undead, construct), but never more than the HP the target lost since the start of the Chirurgeon's previous turn (in real time, since the start of the previous round). The window never reaches back more than three rounds.
+- **The record is spent:** every creature keeps a short record of the HP it lost recently. Any healing, from any source, spends that record, newest losses first, and a Temporal heal can only restore what is left of it. So a second Temporal heal, or one after a Cure spell, can't reach older damage. The Rewind talent uses the same record.
+- Only real HP counts, not temporary HP or ability damage.
+- **With the Chirurgeon's other features:** Empower and Maximize apply to the roll before the cap. Mending Wave caps each ally by its own record. Lingering Mend spends its whole capped amount when cast, and its later healing doesn't spend it again. Bolstering's temporary HP is half the capped amount. Warding, Purging Flow, the Restorative infusion, Second Breath (uncapped), Healing Buffer and Metahealing work as for every element.
+- The air rule is unchanged: plain air blast still needs electric blast first. Time is its own element, so it doesn't affect it.
+- Design: `docs/superpowers/specs/2026-12-02-temporal-healing-design.md`.
+
+#### Changes from the original spec
+
+- **Named Restorative Temporal Blast,** not Rewind, which is now a Time utility talent.
+- **Time is a first element in its own right,** not an air blast an air Chirurgeon takes first.
+- **Healing spends the record,** and outside healing does too, so Temporal healing only ever undoes recent harm.
 
 ### Rule changes (planned)
 
 | Archetype | Amendment |
 | --- | --- |
-| Kinetic Chirurgeon | Temporal is a healing element. Its Restorative version rewinds harm: it heals any creature type (living, undead, construct) but never more than the HP the target lost since the start of the Chirurgeon's previous turn. Composites containing Temporal (Paradox, Erosion, Withering, Entropic) get the same version with the same cap. It works with Metahealing and the healing infusions |
-| Kinetic Chirurgeon | Time may be a Chirurgeon's first element (the original said an air Chirurgeon may take Temporal, written when Temporal was an air blast) |
-| Kinetic Chirurgeon | Acid and Noxious are not healing elements; their composites qualify only through a healing partner, as above |
 | All | A target saves against a given blast rider (slow, poison, entangle, push, stagger, fatigue) at most once per round from the same source. Without this, a Cutthroat's many charged hits or Whirling Steel give the target several chances per round to be slowed |
-
-### Open questions
-
-- The Chirurgeon's Temporal healing was called "Rewind" in the original, which now clashes with the Time utility talent of the same name; it needs another name.
-- How the Chirurgeon's air restriction ("plain air blast needs electric first") interacts with Time now that Temporal isn't an air blast.
 
 ## Implementation notes
 

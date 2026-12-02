@@ -20,9 +20,9 @@ A light-weapon striker that channels its blasts through blades held in both hand
 
 ### Kinetic Chirurgeon
 
-A healer whose water, cold and electric blasts gain ally-only restorative versions.
+A healer whose water, cold, electric and time blasts gain ally-only restorative versions.
 
-- **Restorative Blast:** water and cold heal the living. Electric heals undead and constructs, so a Lich party can be healed too.
+- **Restorative Blast:** water and cold heal the living. Electric heals undead and constructs, so a Lich party can be healed too. Time heals anyone, but only rewinds harm: never more than the target lost since the start of your previous turn, and no damage that other healing has already restored.
 - **Metahealing:** empower, maximize and quicken restorative blasts, in place of metakinesis.
 - **Healing Buffer:** a pool of burn that pays only for healing, shown beside the burn counter.
 - **Infusions:** Lifeline, Mending Wave, Lingering Mend, Purging Flow, Second Breath, Bolstering, Warding and Restorative.
@@ -71,7 +71,7 @@ A new element whose kineticists, chronokineticists, bend the flow of time. Chose
 - **Temporal Blur:** attacks against you can miss, more often as you invest burn.
 - **Utility talents:** Foresight (bonus on initiative and AC against attacks of opportunity), Accelerate (haste yourself), Rewind (regain the hit points you lost since your last turn) and Spatial Rewind (Rewind also returns you to where you stood).
 - **Bonus feat:** Kineticist Bonus Feat — Time offers Dodge, Mobility, Combat Reflexes, Lightning Reflexes and Improved Initiative.
-- **Archetypes:** a Kinetic Cutthroat can charge its blades with time. Time deals no energy damage, so it pairs with no dragon for a Draconic Conduit, and it isn't a healing element for a Kinetic Chirurgeon.
+- **Archetypes:** a Kinetic Cutthroat can charge its blades with time. A Kinetic Chirurgeon can take time as a healing element (see above). Time deals no energy damage, so it pairs with no dragon for a Draconic Conduit.
 
 ## Requirements
 
