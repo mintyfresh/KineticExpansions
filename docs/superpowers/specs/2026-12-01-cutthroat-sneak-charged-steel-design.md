@@ -19,6 +19,10 @@ attack is ordinary precision damage.
 - The converted dice are blast damage, **not precision**. Critical hits don't multiply them, and
   precision-only effects don't apply to them. Creatures immune to sneak attack still take none, because no
   sneak attack happens.
+- **Extra sneak dice** from feats and other classes apply, and they're converted too. The rogue-level cap
+  limits only Precision Overflow's own dice. This covers dice added to the sneak attack stat (such as
+  Accomplished Sneak Attacker or rogue levels) and separate sneak damage blocks added by other features.
+  Flat per-die sneak bonuses aren't dice and are dropped, like the blast's flat bonus.
 - **Off hand:** full sneak dice, converted the same way. The half-dice off-hand copy goes away.
 - **Substance infusions** apply to the first charged sneak attack of each attack action, meaning once per
   full attack and once for a single attack or a charge.

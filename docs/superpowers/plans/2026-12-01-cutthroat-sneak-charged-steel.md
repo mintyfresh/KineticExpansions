@@ -12,7 +12,8 @@
 
 ## Global Constraints
 
-- Sneak dice = burn, capped at ⌈kineticist level ÷ 2⌉ (rogue progression: 1 at 1st, 2 at 3rd, 10 at 19th).
+- Sneak dice = burn, capped at ⌈kineticist level ÷ 2⌉ (rogue progression: 1 at 1st, 2 at 3rd, 10 at 19th). The cap limits only Precision Overflow's own dice.
+- Extra sneak dice from feats and other classes apply, and all of them are converted. That covers dice added to the SneakAttack stat (for example Accomplished Sneak Attacker or rogue levels) and separate sneak damage blocks added by `AdditionalSneakDamageOnHit`.
 - Converted dice are blast damage, **not precision**: crits don't multiply them, and the blast's flat damage bonus isn't added. A composite doesn't double them.
 - Off hand: full sneak dice, converted like the main hand.
 - Substance infusions: first charged sneak attack of each attack action only. A charged attack of opportunity (Opportunist's Edge) never uses them.
@@ -27,7 +28,7 @@
 2. **Burn can't be paid** (a composite blast at 1st level with 1 burn left): the sneak dice must stay as precision damage, not vanish. Covered by Task 2 step 6d.
 3. **Non-qualifying weapon** (rapier, kinetic blade, unarmed) with a sneak attack: no conversion. Covered by step 6e.
 4. **Several sneak hits in one full attack with a substance infusion on:** only the first gets the substance effect, and its burn is paid once. Covered by Task 1's `UseSubstance` tests and step 6c.
-5. **Sneak attack against a creature immune to precision damage:** the game sets no sneak attack, so nothing converts. No test; the game rule handles it.
+5. **Extra sneak dice from a feat or another class:** they must be converted too, and a separate sneak damage block must not survive as precision damage beside the blast. Covered by Task 2 step 6g.
 
 ---
 
@@ -109,7 +110,7 @@ Remove the `OnEventDidTrigger(RuleAttackWithWeapon)` charging logic and the off-
   1. `bool substance = CutthroatMath.UseSubstance(attack.IsAttackOfOpportunity, substanceUsed)`, where `attack` is the weapon attack found above.
   2. `var data = new AbilityData(m_Damage.Get(), Owner.Descriptor) { ConvertedFrom = substance ? blast.Data : null }`.
   3. Cost: `var burn = AbilityKineticist.CalculateAbilityBurnCost(data)`, `total = burn?.Total ?? 0`. When not `substance`, `total = CutthroatMath.PlainCost(total, infusion part)`, where the infusion part is `InfusionBase + InfusionIncrease` (the same fields `OpportunistsFlowDiscount` reads). Apply `ChargeCost`/`CanCharge` and the paid-this-round buff as today. If it can't be paid, `Skip` and return, leaving the sneak dice as precision damage.
-  4. Read `dice` = the sneak damage's `Dice.Rolls`, then remove it with `ParentRule.DamageBundle.Remove(d => d.Sneak)`. Always cast d6 dice; a changed sneak die size (Knife Master) isn't carried over.
+  4. Read `dice` = the **sum** of `Dice.Rolls` over **every** damage chunk with `Sneak == true`. The game's main sneak chunk already includes extra dice that feats and other classes add to the SneakAttack stat, and features such as `AdditionalSneakDamageOnHit` add their own separate chunks. Then remove them all with `ParentRule.DamageBundle.Remove(d => d.Sneak)`. Always cast d6 dice; a changed sneak die size (Knife Master) isn't carried over.
   5. `var cast = new RuleCastSpell(data, evt.Target)`, then `cast.Context[AbilityRankType.DamageDice] = dice`, then `Rulebook.Trigger(cast)`. Afterwards set `cast.Result.Context.AttackRoll = attack.AttackRoll` as today.
   6. If `substance`, set `substanceUsed = true`. Log one line: `charged {n}d6 sneak … (substance yes/no, burn {cost})`.
 
@@ -137,6 +138,7 @@ c. Substance infusion on, full attack with two sneak hits: only the first log li
 d. A composite blast at 1st level with only 1 burn allowed per round: `Skip … burn 2 can't be paid`, and the sneak dice stay as precision damage.
 e. Rapier sneak attack: no conversion (`Skip … not a light weapon`).
 f. Maximize metakinesis on: the converted dice deal the maximum (6 per die).
+g. Accomplished Sneak Attacker (or a rogue level) added through Toybox, 2 burn: the log line says `charged 3d6`, and no precision sneak damage remains on the weapon hit.
 
 - [ ] **Step 7: Commit**
 
