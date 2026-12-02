@@ -26,6 +26,7 @@ internal static class Noxious
         ConfigureProgression();
         EarthChoice.Configure();
         NoxiousComposites.Configure();
+        AscendantPoison.Configure();
     }
 
     /// <summary>Noxious's blast progression, copied from Earth Blast's, as acid's is from fire's.</summary>

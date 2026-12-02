@@ -762,5 +762,13 @@
   {
     "Key": "Venom.Blade.Name",
     "enGB": "Venom Blast — Kinetic Blade"
+  },
+  {
+    "Key": "AscendantPoison.Name",
+    "enGB": "Ascendant Element (Poison)"
+  },
+  {
+    "Key": "AscendantPoison.Description",
+    "enGB": "You've mastered a certain element to a spectacular level.\nBenefit: Poison effects you create can no longer be prevented by immunity to poison. This doesn't let them affect creatures immune to {g|Encyclopedia:AbilityDamage}ability damage{/g}."
   }
 ]

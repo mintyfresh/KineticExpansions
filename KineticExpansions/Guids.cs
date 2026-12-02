@@ -352,4 +352,5 @@ internal static class Guids
     public const string VenomBlastBase = "7df99cab7d0b43c499aad6dec42b4e3c";
     public const string VenomBlastFeature = "f45b2225411f4013a6624ddbc3aaed43";
     public const string VenomKineticBladeFeature = "84b54124b4c448df96f04b41713f1f8b";
+    public const string AscendantElementPoison = "5c09f5fd15794fdc82620c65b74d2c02";
 }
