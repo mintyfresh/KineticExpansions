@@ -27,6 +27,9 @@ public class RestorativeHeal : ContextAction
     public bool Half;
     public bool Lingering;
 
+    /// <summary>Time: heals at most the HP the target lost since the start of the caster's previous turn, and spends it.</summary>
+    public bool Temporal;
+
     private const int LingeringRounds = 3;
     private const int BolsteringRounds = 10;
 

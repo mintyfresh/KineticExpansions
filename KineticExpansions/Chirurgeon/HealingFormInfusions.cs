@@ -72,20 +72,20 @@ internal static class HealingFormInfusions
     public static void CreateVariants(HealingBlast blast, HealingBlasts.SourceBlast source)
     {
         // A fresh action per variant: game elements belong to the blueprint that holds them.
-        RestorativeHeal Heal() => new() { DiceMultiplier = source.DiceMultiplier };
+        RestorativeHeal Heal() => new() { DiceMultiplier = source.DiceMultiplier, Temporal = blast.Temporal };
 
         Variant(blast, source, Lifeline, blast.Forms.Lifeline, AbilityRange.Custom, Heal(),
             customize: c => c.SetCustomRange(120.Feet()));
 
         Variant(blast, source, MendingWave, blast.Forms.MendingWave, AbilityRange.Close,
-            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Half = true },
+            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Half = true, Temporal = blast.Temporal },
             customize: c => c
                 .SetCanTargetPoint(true)
                 .AddAbilityCasterHasNoFacts(new() { Guids.RestorativeGreaterBuff })
                 .AddAbilityTargetsAround(radius: 20.Feet(), targetType: TargetType.Ally));
 
         Variant(blast, source, LingeringMend, blast.Forms.LingeringMend, AbilityRange.Close,
-            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Lingering = true });
+            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Lingering = true, Temporal = blast.Temporal });
 
         Variant(blast, source, PurgingFlow, blast.Forms.PurgingFlow, AbilityRange.Close, Heal(),
             extraActions: RemoveFirstCondition);

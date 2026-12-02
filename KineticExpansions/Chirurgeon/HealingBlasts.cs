@@ -22,7 +22,8 @@ internal sealed record HealingBlast(
     HealsWhom Heals,
     string BaseGuid,
     string AbilityGuid,
-    FormGuids Forms);
+    FormGuids Forms,
+    bool Temporal = false);
 
 /// <summary>
 /// Restorative Blast: each healing-element blast gets its own Restorative base ability, separate from the
@@ -63,7 +64,7 @@ internal static class HealingBlasts
 
     public static void Configure()
     {
-        var all = BaseGame.Concat(AcidHealing()).ToList();
+        var all = BaseGame.Concat(AcidHealing()).Concat(TimeHealing()).ToList();
         foreach (var blast in all)
         {
             Create(blast);
@@ -85,6 +86,51 @@ internal static class HealingBlasts
                 new FormGuids(Guids.RestorativeCorrosiveTideLifeline, Guids.RestorativeCorrosiveTideMendingWave, Guids.RestorativeCorrosiveTideLingeringMend,
                     Guids.RestorativeCorrosiveTidePurgingFlow, Guids.RestorativeCorrosiveTideSecondBreath));
         }
+    }
+
+    /// <summary>
+    /// Time is a healing element: Temporal Blast and its composites rewind harm, healing any creature type but
+    /// never more than it lost recently. Only the blasts the Time element built, once it finished setting up.
+    /// Entropic (KEE) is built in Time's late step and added in ChirurgeonKee.
+    /// </summary>
+    private static IEnumerable<HealingBlast> TimeHealing()
+    {
+        if (!Main.TimeReady)
+        {
+            yield break;
+        }
+        foreach (var (key, name, guids) in new[]
+        {
+            (Time.TimeBlastKey.Temporal, "Temporal", TimeGuids.Temporal),
+            (Time.TimeBlastKey.Paradox, "Paradox", TimeGuids.Paradox),
+            (Time.TimeBlastKey.Erosion, "Erosion", TimeGuids.Erosion),
+            (Time.TimeBlastKey.Withering, "Withering", TimeGuids.Withering),
+        })
+        {
+            if (Time.TimeBlasts.Built.TryGetValue(key, out var built))
+            {
+                yield return TimeHealingBlast(name, built, guids);
+            }
+        }
+    }
+
+    internal static HealingBlast TimeHealingBlast(string name, Blasts.BuiltBlast built, (string Base, string Ability, FormGuids Forms) guids) =>
+        new(name, built.Feature.AssetGuid.ToString(), built.Plain.AssetGuid.ToString(), HealsWhom.Both,
+            guids.Base, guids.Ability, guids.Forms, Temporal: true);
+
+    /// <summary>The Restorative GUIDs of each Time blast.</summary>
+    internal static class TimeGuids
+    {
+        public static readonly (string, string, FormGuids) Temporal = (Guids.RestorativeTemporalBase, Guids.RestorativeTemporalAbility,
+            new FormGuids(Guids.RestorativeTemporalLifeline, Guids.RestorativeTemporalMendingWave, Guids.RestorativeTemporalLingeringMend, Guids.RestorativeTemporalPurgingFlow, Guids.RestorativeTemporalSecondBreath));
+        public static readonly (string, string, FormGuids) Paradox = (Guids.RestorativeParadoxBase, Guids.RestorativeParadoxAbility,
+            new FormGuids(Guids.RestorativeParadoxLifeline, Guids.RestorativeParadoxMendingWave, Guids.RestorativeParadoxLingeringMend, Guids.RestorativeParadoxPurgingFlow, Guids.RestorativeParadoxSecondBreath));
+        public static readonly (string, string, FormGuids) Erosion = (Guids.RestorativeErosionBase, Guids.RestorativeErosionAbility,
+            new FormGuids(Guids.RestorativeErosionLifeline, Guids.RestorativeErosionMendingWave, Guids.RestorativeErosionLingeringMend, Guids.RestorativeErosionPurgingFlow, Guids.RestorativeErosionSecondBreath));
+        public static readonly (string, string, FormGuids) Withering = (Guids.RestorativeWitheringBase, Guids.RestorativeWitheringAbility,
+            new FormGuids(Guids.RestorativeWitheringLifeline, Guids.RestorativeWitheringMendingWave, Guids.RestorativeWitheringLingeringMend, Guids.RestorativeWitheringPurgingFlow, Guids.RestorativeWitheringSecondBreath));
+        public static readonly (string, string, FormGuids) Entropic = (Guids.RestorativeEntropicBase, Guids.RestorativeEntropicAbility,
+            new FormGuids(Guids.RestorativeEntropicLifeline, Guids.RestorativeEntropicMendingWave, Guids.RestorativeEntropicLingeringMend, Guids.RestorativeEntropicPurgingFlow, Guids.RestorativeEntropicSecondBreath));
     }
 
     /// <summary>Source-blast values a Restorative variant copies.</summary>
@@ -133,7 +179,7 @@ internal static class HealingBlasts
 
         CreateVariant(blast, source, blast.AbilityGuid, $"Restorative{blast.Name}BlastAbility", nameKey,
             descriptionKey, infusionBurn: 0, AbilityRange.Close,
-            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier });
+            new RestorativeHeal { DiceMultiplier = source.DiceMultiplier, Temporal = blast.Temporal });
         HealingFormInfusions.CreateVariants(blast, source);
     }
 

@@ -13,7 +13,7 @@
   },
   {
     "Key": "Chirurgeon.RestorativeBlast.Description",
-    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, and electric blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater and cold blasts heal living creatures. Electric blasts heal only undead and constructs. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
+    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, electric, and temporal blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater and cold blasts heal living creatures. Electric blasts heal only undead and constructs. Temporal blasts heal any creature, but never more {g|Encyclopedia:HP}hit points{/g} than it lost since the start of the kinetic chirurgeon's previous turn. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
   },
   {
     "Key": "Chirurgeon.Restorative.Water.Name",
@@ -213,7 +213,7 @@
   },
   {
     "Key": "Chirurgeon.RestorativeBlast.DescriptionKee",
-    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, electric, wood, and positive blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater, cold, wood, and positive blasts heal living creatures. Electric blasts heal only undead and constructs. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
+    "enGB": "At 1st level, a kinetic chirurgeon gains the ability to use her kinetic blasts to {g|Encyclopedia:Healing}heal{/g} her allies.\nEach water, cold, electric, temporal, wood, and positive blast she knows, and each composite blast that includes one of them, gains a restorative version that can only target allies. A restorative blast heals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage, without adding the kinetic chirurgeon's Constitution modifier, and costs the same burn as the blast.\nWater, cold, wood, and positive blasts heal living creatures. Electric blasts heal only undead and constructs. Temporal blasts heal any creature, but never more {g|Encyclopedia:HP}hit points{/g} than it lost since the start of the kinetic chirurgeon's previous turn. A restorative blast has no effect on a creature it cannot heal.\nThis ability replaces the kineticist infusion gained at 1st level."
   },
   {
     "Key": "Chirurgeon.Restorative.Wood.Name",
@@ -902,5 +902,45 @@
   {
     "Key": "Time.BonusFeat.Description",
     "enGB": "A character that selects this talent gains a bonus {g|Encyclopedia:Feat}feat{/g}. These feats must be taken from the following list: Dodge, Mobility, Combat Reflexes, Lightning Reflexes, Improved Initiative."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Temporal.Name",
+    "enGB": "Restorative Temporal Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Temporal.Description",
+    "enGB": "Element: time\nType: simple blast\nLevel: —\nBurn: 0\nYou turn back a moment of a single ally's time, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs, but it can't heal more {g|Encyclopedia:HP}hit points{/g} than the target lost since the start of your previous turn."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Paradox.Name",
+    "enGB": "Restorative Paradox Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Paradox.Description",
+    "enGB": "Element: time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (time), expanded element (time)\nYou fold a single ally's wounds back into a moment that never happened, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs, but it can't heal more {g|Encyclopedia:HP}hit points{/g} than the target lost since the start of your previous turn."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Erosion.Name",
+    "enGB": "Restorative Erosion Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Erosion.Description",
+    "enGB": "Elements: earth and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, temporal blast\nYou wear a single ally's wounds away like stone under ages of wind and water, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs, but it can't heal more {g|Encyclopedia:HP}hit points{/g} than the target lost since the start of your previous turn."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Withering.Name",
+    "enGB": "Restorative Withering Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Withering.Description",
+    "enGB": "Elements: fire and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, temporal blast\nYou burn away the last moments of a single ally's wounds, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs, but it can't heal more {g|Encyclopedia:HP}hit points{/g} than the target lost since the start of your previous turn."
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Entropic.Name",
+    "enGB": "Restorative Entropic Blast"
+  },
+  {
+    "Key": "Chirurgeon.Restorative.Entropic.Description",
+    "enGB": "Elements: time and void\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: temporal blast, gravity blast or negative blast\nYou unravel the harm done to a single ally, healing {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Damage}damage{/g} for every die of the blast's damage. This blast affects living creatures, undead, and constructs, but it can't heal more {g|Encyclopedia:HP}hit points{/g} than the target lost since the start of your previous turn."
   }
 ]

@@ -48,6 +48,15 @@ internal static class ChirurgeonKee
             new FormGuids(Guids.RestorativeWinterLifeline, Guids.RestorativeWinterMendingWave, Guids.RestorativeWinterLingeringMend, Guids.RestorativeWinterPurgingFlow, Guids.RestorativeWinterSecondBreath)),
     };
 
+    /// <summary>Entropic (time + void), built by the Time element's late step when KEE is present: rewinds any creature's harm.</summary>
+    private static IEnumerable<HealingBlast> TimeEntropic()
+    {
+        if (Main.TimeReady && Time.TimeBlasts.Built.TryGetValue(Time.TimeBlastKey.Entropic, out var entropic))
+        {
+            yield return HealingBlasts.TimeHealingBlast("Entropic", entropic, HealingBlasts.TimeGuids.Entropic);
+        }
+    }
+
     /// <summary>Rot (acid + wood), built by the acid element's late step when KEE is present: heals the living.</summary>
     private static IEnumerable<HealingBlast> AcidRot()
     {
@@ -80,7 +89,7 @@ internal static class ChirurgeonKee
 
         int basesBefore = HealingBlasts.AllRestorativeBases.Count;
         int abilitiesBefore = HealingBlasts.AllRestorativeAbilities.Count;
-        var present = Blasts.Concat(AcidRot()).Where(b => BlueprintTool.TryGet<BlueprintAbility>(b.BlastAbility, out _)).ToList();
+        var present = Blasts.Concat(AcidRot()).Concat(TimeEntropic()).Where(b => BlueprintTool.TryGet<BlueprintAbility>(b.BlastAbility, out _)).ToList();
         foreach (var blast in present)
         {
             HealingBlasts.Create(blast);

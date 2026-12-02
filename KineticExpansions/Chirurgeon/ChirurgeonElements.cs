@@ -4,7 +4,7 @@ using Kingmaker.Blueprints.Classes.Prerequisites;
 namespace KineticExpansions.Chirurgeon;
 
 /// <summary>
-/// First element must heal: water or air (and KEE wood, added later). The shared ElementalFocusSelection
+/// First element must heal: water, air or time (and KEE wood, added later). The shared ElementalFocusSelection
 /// is kept because base infusions and blast visibility require it; Fire and Earth are excluded with
 /// prerequisites instead, the same way Kinetic Sharpshooter excludes infusions.
 /// </summary>
@@ -18,8 +18,8 @@ internal static class ChirurgeonElements
         ProgressionConfigurator.For(GameRefs.ElementalFocusEarth)
             .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
             .Configure();
-        // Acid and Time aren't healing elements either (acid's composites heal only through a healing partner).
-        foreach (var focus in new[] { Guids.AcidFocus, Guids.TimeFocus }.Where(f => BlueprintCore.Utils.BlueprintTool.TryGet<Kingmaker.Blueprints.Classes.BlueprintProgression>(f, out _)))
+        // Acid isn't a healing element either (its composites heal only through a healing partner). Time is.
+        foreach (var focus in new[] { Guids.AcidFocus }.Where(f => BlueprintCore.Utils.BlueprintTool.TryGet<Kingmaker.Blueprints.Classes.BlueprintProgression>(f, out _)))
         {
             ProgressionConfigurator.For(focus)
                 .AddPrerequisiteNoArchetype(Guids.ChirurgeonArchetype, GameRefs.KineticistClass)
