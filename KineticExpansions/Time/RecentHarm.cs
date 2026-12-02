@@ -22,6 +22,9 @@ public class UnitPartRecentHarm : UnitPart
     /// <summary>Game-time ticks of a Chirurgeon's last two turn starts (turn-based), or -1.</summary>
     [JsonProperty] public long PreviousTurnStart = -1;
     [JsonProperty] public long CurrentTurnStart = -1;
+
+    // A loaded record is swept like any other, so it can't outlive its history.
+    public override void OnPostLoad() => RecentHarm.Track(Owner);
 }
 
 /// <summary>One damage or heal rule in progress: HP damage before it, and the HP change of rules nested inside it.</summary>
@@ -93,6 +96,7 @@ internal static class RecentHarm
         }
         long now = Now;
         var part = target.Ensure<UnitPartRecentHarm>();
+        Track(target);
         part.Log.Prune(now - HarmLogMath.HistoryTicks);
         part.Log.Add(now, amount);
     }
@@ -105,6 +109,7 @@ internal static class RecentHarm
             return;
         }
         var part = unit.Ensure<UnitPartRecentHarm>();
+        Track(unit);
         part.PreviousTurnStart = part.CurrentTurnStart;
         part.CurrentTurnStart = Now;
     }
@@ -112,9 +117,46 @@ internal static class RecentHarm
     /// <summary>Removes the part once it holds nothing worth keeping.</summary>
     private static void Tidy(UnitEntityData unit, UnitPartRecentHarm part, long now)
     {
-        if (part.Log.IsEmpty && part.CurrentTurnStart < now - HarmLogMath.HistoryTicks)
+        if (HarmLogMath.Expired(part.Log, part.CurrentTurnStart, now))
         {
             unit.Remove<UnitPartRecentHarm>();
+            tracked.Remove(unit);
+        }
+    }
+
+    // Every creature holding a record, so a sweep can drop the stale ones: a creature that is only ever damaged
+    // (an enemy) or healed outside a heal rule (resting) is otherwise never tidied.
+    private static readonly HashSet<UnitEntityData> tracked = new();
+    private static long lastSweep = long.MinValue;
+
+    internal static void Track(UnitEntityData unit)
+    {
+        if (unit != null)
+        {
+            tracked.Add(unit);
+        }
+    }
+
+    /// <summary>Drops every record with nothing worth keeping. Before each save, and at most once a round otherwise.</summary>
+    internal static void Sweep(bool force = false)
+    {
+        long now = Now;
+        if (!force && now - lastSweep < HarmLogMath.RoundTicks)
+        {
+            return;
+        }
+        lastSweep = now;
+        foreach (var unit in tracked.ToList())
+        {
+            var part = unit.Get<UnitPartRecentHarm>();
+            if (part == null)
+            {
+                tracked.Remove(unit);
+            }
+            else
+            {
+                Tidy(unit, part, now);
+            }
         }
     }
 }
@@ -123,7 +165,8 @@ internal static class RecentHarm
 /// Records every creature's HP losses and spends them on healing, and a Chirurgeon's turn starts. Subscribed once
 /// for the session. A rule nested inside another on the same creature counts once, by itself.
 /// </summary>
-internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage>, IGlobalRulebookHandler<RuleHealDamage>, ITurnBasedModeHandler
+internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage>, IGlobalRulebookHandler<RuleHealDamage>, ITurnBasedModeHandler,
+    IUnitNewCombatRoundHandler, IUnitCombatHandler
 {
     // Frames per creature for rules in progress; an entry is removed as soon as its stack empties.
     private readonly Dictionary<UnitEntityData, Stack<DamageFrame>> frames = new();
@@ -203,5 +246,35 @@ internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage
 
     public void HandleUnitNotSurprised(UnitEntityData unit, RuleSkillCheck perceptionCheck)
     {
+    }
+
+    // Sweeps: once a round during combat (any unit's new round), and when units leave combat.
+    public void HandleNewCombatRound(UnitEntityData unit) => RecentHarm.Sweep();
+
+    public void HandleUnitJoinCombat(UnitEntityData unit)
+    {
+    }
+
+    public void HandleUnitLeaveCombat(UnitEntityData unit) => RecentHarm.Sweep();
+}
+
+/// <summary>
+/// Before every save, drop records with nothing worth keeping, so a save only carries the recent harm of creatures
+/// hurt in the last few rounds. Runs when the save routine is created, before it walks any entity's parts.
+/// </summary>
+[HarmonyLib.HarmonyPatch(typeof(Kingmaker.EntitySystem.Persistence.SaveManager), nameof(Kingmaker.EntitySystem.Persistence.SaveManager.SaveRoutine))]
+internal static class RecentHarmSavePatch
+{
+    [HarmonyLib.HarmonyPrefix]
+    internal static void Prefix()
+    {
+        try
+        {
+            RecentHarm.Sweep(force: true);
+        }
+        catch (Exception e)
+        {
+            Main.Log.Error($"Recent harm sweep before save failed: {e}");
+        }
     }
 }

@@ -1,22 +1,24 @@
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace KineticExpansions.Time;
 
 /// <summary>One HP loss: when it happened (game-time ticks) and how much is still unspent.</summary>
 public struct HarmEntry
 {
-    public long Stamp;
-    public int Amount;
+    [JsonProperty] public long Stamp;
+    [JsonProperty] public int Amount;
 }
 
 /// <summary>
 /// A creature's recent HP losses, oldest first. Healing spends the newest losses first, so whatever is left is
-/// always the oldest harm. Game-independent so the test project can compile it.
+/// always the oldest harm. Game-independent so the test project can compile it. Saved with the game, whose
+/// serializer is opt-in: every saved member needs [JsonProperty].
 /// </summary>
 public sealed class HarmLog
 {
-    public List<HarmEntry> Entries = new();
+    [JsonProperty] public List<HarmEntry> Entries = new();
 
     public bool IsEmpty => Entries.Count == 0;
 
@@ -75,4 +77,17 @@ internal static class HarmLogMath
 
     /// <summary>Real time: since the start of the previous round, two rounds at most.</summary>
     public const long RealTimeWindowTicks = 12 * TimeSpan.TicksPerSecond;
+
+    /// <summary>One round of game time.</summary>
+    public const long RoundTicks = 6 * TimeSpan.TicksPerSecond;
+
+    /// <summary>
+    /// Prunes the log to the kept history and says whether the record holds nothing worth keeping: no recent loss,
+    /// and no turn start (a Chirurgeon's) within the kept history.
+    /// </summary>
+    public static bool Expired(HarmLog log, long currentTurnStart, long now)
+    {
+        log.Prune(now - HistoryTicks);
+        return log.IsEmpty && currentTurnStart < now - HistoryTicks;
+    }
 }

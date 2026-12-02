@@ -74,4 +74,45 @@ public class HarmLogTests
         log.Spend(System.Math.Min(15, log.SumSince(100, 50)));
         Assert.Equal(5, log.SumSince(100, 35));
     }
+
+    // The game saves with an opt-in contract (only [JsonProperty] members), so the log must mark what it saves.
+    private sealed class OptInResolver : Newtonsoft.Json.Serialization.DefaultContractResolver
+    {
+        protected override System.Collections.Generic.IList<Newtonsoft.Json.Serialization.JsonProperty> CreateProperties(
+            System.Type type, Newtonsoft.Json.MemberSerialization memberSerialization) =>
+            base.CreateProperties(type, Newtonsoft.Json.MemberSerialization.OptIn);
+    }
+
+    [Fact]
+    public void Log_survives_a_save_with_the_games_opt_in_contract()
+    {
+        var log = new HarmLog();
+        log.Add(10, 5);
+        log.Add(20, 7);
+        var settings = new Newtonsoft.Json.JsonSerializerSettings { ContractResolver = new OptInResolver() };
+        var loaded = Newtonsoft.Json.JsonConvert.DeserializeObject<HarmLog>(Newtonsoft.Json.JsonConvert.SerializeObject(log, settings), settings);
+        Assert.Equal(7, loaded.SumSince(20, 100));
+        Assert.Equal(12, loaded.SumSince(0, 100));
+    }
+
+    // A creature's record is dropped once its losses and turn stamps are older than the kept history.
+    [Fact]
+    public void Expired_prunes_and_reports_a_record_with_nothing_worth_keeping()
+    {
+        long now = 100 * HarmLogMath.HistoryTicks;
+        var log = new HarmLog();
+        log.Add(now - HarmLogMath.HistoryTicks - 1, 5);
+        Assert.True(HarmLogMath.Expired(log, currentTurnStart: -1, now));
+        Assert.True(log.IsEmpty);
+    }
+
+    [Fact]
+    public void Expired_keeps_a_record_with_a_recent_loss_or_turn_start()
+    {
+        long now = 100 * HarmLogMath.HistoryTicks;
+        var recentLoss = new HarmLog();
+        recentLoss.Add(now - 1, 5);
+        Assert.False(HarmLogMath.Expired(recentLoss, currentTurnStart: -1, now));
+        Assert.False(HarmLogMath.Expired(new HarmLog(), currentTurnStart: now - 1, now));
+    }
 }
