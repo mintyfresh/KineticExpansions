@@ -31,10 +31,12 @@ internal static class TimeComposites
         AcidComposites.DropPureFlame(paradox);
         ConfigureExpandedElement();
 
-        // Withering (with fire): half fire (with its Con/2), half untyped (dice only); Fortitude or fatigued.
+        // Withering (with fire): half fire (with its Con/2), half untyped (dice only); Fortitude or fatigued. Tagged
+        // fire, as Magma and Steam are, so Fire's Fury and Elemental Focus (Fire) apply; fire immunity is energy
+        // immunity, so a fire-immune creature still takes the untyped half.
         var withering = TimeBlasts.Build(TimeBlastKey.Withering, () => Spec("Withering", TimeBlastKey.Withering, BlueFlameBase, BlueFlameFeature,
             Guids.WitheringBlastBase, Guids.WitheringBlastFeature, Guids.WitheringKineticBladeFeature,
-            TimeBlasts.SplitDirect(DamageEnergyType.Fire, DamageEnergyType.Fire), TimeVisuals.Projectiles, TimeVisuals.Assets) with { Rider = TimeRiders.Fatigue },
+            TimeBlasts.SplitDirect(DamageEnergyType.Fire, DamageEnergyType.Fire), TimeVisuals.Projectiles, TimeVisuals.Assets) with { Rider = TimeRiders.Fatigue, Descriptor = Kingmaker.Blueprints.Classes.Spells.SpellDescriptor.Fire },
             (Guids.TemporalBlastProgression, FireBlastProgression));
         AcidComposites.DropPureFlame(withering);
 
