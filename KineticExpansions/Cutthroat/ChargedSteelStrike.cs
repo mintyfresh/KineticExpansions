@@ -123,10 +123,16 @@ public class ChargedSteelStrike
         {
             if (evt.ParentRule.SourceAbility == m_Damage.Get() && Data.PendingDamage != null && evt.Target == Data.PendingTarget)
             {
-                foreach (var piece in Data.PendingDamage)
+                // The combat log names each piece by its source, and names the first piece of weapon-tagged
+                // damage after the weapon: the blast's dice are sourced to the blast, and the weapon's pieces go
+                // first, so each part of the line names where it came from.
+                var blastFact = Owner.Descriptor.GetFact(m_Blast.Get());
+                var chunks = evt.ParentRule.m_DamageBundle.m_Chunks;
+                foreach (var piece in chunks.Where(c => c.SourceFact == null))
                 {
-                    evt.Add(piece);
+                    piece.SourceFact = blastFact;
                 }
+                chunks.InsertRange(0, Data.PendingDamage);
                 Data.PendingDamage = null;
                 Data.PendingTarget = null;
             }
