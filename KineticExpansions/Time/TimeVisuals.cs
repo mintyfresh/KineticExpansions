@@ -35,5 +35,12 @@ internal static class TimeVisuals
         Assets["fafefd27475150f499b5c7275a851f2f"] = blade; // Blue Flame blade
         Assets["d45354c34bdaa254bb597ce5222f2973"] = precast;
         Assets["16e01c58cc00371448191803fc1e9368"] = cast;
+
+        // Magma (Erosion, Entropic).
+        Projectiles["e3954fb66cad910408998a29a38fd926"] = Guids.TimeProjectile; // Kinetic_Magma00_Projectile
+        Projectiles["568fede5d2d440146b58c76645588ecd"] = Guids.TimeLineProjectile; // Kinetic_MagmaLine00
+        Assets["8685f62931b2d8941bf2bfbd0dcf948c"] = wall; // Magma Wall
+        Assets["2491c436c44e98744b220e2a352454bc"] = blade; // Magma blade
+        Assets["fc81af45e81426e4f9772ef5b4a53bb0"] = FxRecolor.Tinted("fc81af45e81426e4f9772ef5b4a53bb0", Hue); // Deadly Earth (Magma)
     }
 }

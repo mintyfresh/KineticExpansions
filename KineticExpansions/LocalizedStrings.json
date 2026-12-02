@@ -806,5 +806,53 @@
   {
     "Key": "TemporalBlur.Description",
     "enGB": "Element: time\nType: defense\nLevel: —\nBurn: 0\nYou slip slightly out of step with time, so that blows aimed at you land where you were a moment ago. Attacks against you have a 10% miss chance.\nBy accepting 1 point of burn, you can increase this miss chance by 5% until the next time your burn is removed. You can increase the miss chance in this way up to seven times."
+  },
+  {
+    "Key": "Paradox.Name",
+    "enGB": "Paradox Blast"
+  },
+  {
+    "Key": "Paradox.Description",
+    "enGB": "Element: time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (time), expanded element (time)\nBlast Type: energy\nDamage: untyped\nYou strike a single foe with a moment that contradicts itself. This blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} or {g|Encyclopedia:Damage_Reduction}damage reduction{/g}, but it doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionStaggered}staggered{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
+  },
+  {
+    "Key": "Paradox.Blade.Name",
+    "enGB": "Paradox Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Withering.Name",
+    "enGB": "Withering Blast"
+  },
+  {
+    "Key": "Withering.Description",
+    "enGB": "Elements: fire and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, temporal blast\nBlast Type: energy\nDamage: half {g|Encyclopedia:Energy_Damage}fire{/g}, half untyped\nYou age a single foe in an instant with years of heat. The untyped half of this blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} and doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be {g|ConditionFatigued}fatigued{/g} for 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
+  },
+  {
+    "Key": "Withering.Blade.Name",
+    "enGB": "Withering Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Erosion.Name",
+    "enGB": "Erosion Blast"
+  },
+  {
+    "Key": "Erosion.Description",
+    "enGB": "Elements: earth and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: earth blast, temporal blast\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}bludgeoning{/g}\nYou hurl stone worn by ages of wind and water at a single foe. This blast ignores {g|Encyclopedia:Damage_Reduction}damage reduction{/g}."
+  },
+  {
+    "Key": "Erosion.Blade.Name",
+    "enGB": "Erosion Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Entropic.Name",
+    "enGB": "Entropic Blast"
+  },
+  {
+    "Key": "Entropic.Description",
+    "enGB": "Elements: time and void\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: temporal blast, gravity blast or negative blast\nBlast Type: physical\nDamage: half {g|Encyclopedia:Energy_Damage}negative energy{/g}, half untyped\nYou unravel a single foe toward its end. This blast's damage ignores {g|Encyclopedia:Energy_Resistance}resistance{/g}."
+  },
+  {
+    "Key": "Entropic.Blade.Name",
+    "enGB": "Entropic Blast — Kinetic Blade"
   }
 ]

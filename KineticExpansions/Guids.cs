@@ -371,4 +371,17 @@ internal static class Guids
     public const string TemporalBlurBuff = "45902c2573f847f89e817ae8d964e81a";
     public const string TemporalBlurEffect = "659b6adfd3084f9eb240c09b2b27791b";
     public const string TemporalBlurResource = "204bd86cbe50410e9fdbd84179b8abe5";
+    public const string ParadoxBlastBase = "2f7dcc25caa14ed2b87cca24442b0318";
+    public const string ParadoxBlastFeature = "1898aac52d2d475e9ad30196d2c63480";
+    public const string ParadoxKineticBladeFeature = "18db05d1bf274c0f9dd2ae588c115149";
+    public const string WitheringBlastBase = "621957b27223436a8bb0a16de6bdff3c";
+    public const string WitheringBlastFeature = "daec0b203e3b4f3baa8bfd1f81f8e796";
+    public const string WitheringKineticBladeFeature = "d0a4107c8a8748b98151de53d063d706";
+    public const string ErosionBlastBase = "b6aa35ff608f4f4c9ce522ad87c9934a";
+    public const string ErosionBlastFeature = "47bce2a6aeae4c30b33c831925449b10";
+    public const string ErosionKineticBladeFeature = "323a20b1cae94594bc2cac8586f43500";
+    public const string EntropicBlastBase = "642ee132c1094ac5b022def308b3907c";
+    public const string EntropicBlastFeature = "1587f92bfe86449ca5c722a101d3628f";
+    public const string EntropicKineticBladeFeature = "bc321cb054fd403d9b8a6f77cc05999f";
+    public const string TypeIdIgnoreReductionForBlast = "a3cfc5692adf4743ab13941db559118a";
 }
