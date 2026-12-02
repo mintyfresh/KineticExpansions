@@ -23,6 +23,7 @@
     <Compile Include="../KineticExpansions/Noxious/NoxiousInfusionTable.cs" Link="Linked/NoxiousInfusionTable.cs" />
     <Compile Include="../KineticExpansions/Time/TimeMath.cs" Link="Linked/TimeMath.cs" />
     <Compile Include="../KineticExpansions/Time/TimeInfusionTable.cs" Link="Linked/TimeInfusionTable.cs" />
+    <Compile Include="../KineticExpansions/Time/HarmLog.cs" Link="Linked/HarmLog.cs" />
   </ItemGroup>
 
   <ItemGroup>
