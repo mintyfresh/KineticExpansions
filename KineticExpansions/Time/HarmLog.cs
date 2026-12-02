@@ -91,3 +91,47 @@ internal static class HarmLogMath
         return log.IsEmpty && currentTurnStart < now - HistoryTicks;
     }
 }
+
+/// <summary>
+/// One creature's damage and heal rules still in progress, outermost first. A rule nested inside another counts
+/// once, by itself. A heal nested inside a hit (a reaction to being hit) doesn't touch the log by itself: it is
+/// netted into that hit, which logs its damage less the healing, or spends the excess if the healing was bigger.
+/// </summary>
+public sealed class HarmFrames
+{
+    private sealed class Frame
+    {
+        public int Before;
+        public bool Heal;
+        public int Nested;
+    }
+
+    private readonly Stack<Frame> frames = new();
+
+    public bool IsEmpty => frames.Count == 0;
+
+    /// <summary>A rule starts: the creature's HP damage now, and whether the rule is a heal.</summary>
+    public void Push(int damageBefore, bool heal) => frames.Push(new Frame { Before = damageBefore, Heal = heal });
+
+    /// <summary>A rule ends: the HP loss to log and the healing to spend, from this rule's own change.</summary>
+    public (int Loss, int Spend) Pop(int damageAfter)
+    {
+        if (frames.Count == 0)
+        {
+            return (0, 0);
+        }
+        var frame = frames.Pop();
+        int total = damageAfter - frame.Before;
+        if (frames.Count > 0)
+        {
+            if (frame.Heal && !frames.Peek().Heal)
+            {
+                // Netted into the enclosing hit: its total includes this heal, and it isn't counted as nested.
+                return (0, 0);
+            }
+            frames.Peek().Nested += total;
+        }
+        int own = total - frame.Nested;
+        return own > 0 ? (own, 0) : (0, -own);
+    }
+}

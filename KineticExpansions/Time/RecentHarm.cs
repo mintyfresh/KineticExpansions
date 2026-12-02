@@ -27,12 +27,6 @@ public class UnitPartRecentHarm : UnitPart
     public override void OnPostLoad() => RecentHarm.Track(Owner);
 }
 
-/// <summary>One damage or heal rule in progress: HP damage before it, and the HP change of rules nested inside it.</summary>
-internal sealed class DamageFrame
-{
-    public int Before;
-    public int Nested;
-}
 
 /// <summary>Reading and spending recent harm (Temporal healing and the Rewind talent).</summary>
 internal static class RecentHarm
@@ -185,29 +179,20 @@ internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage
     IUnitNewCombatRoundHandler, IUnitCombatHandler, IAreaHandler
 {
     // Frames per creature for rules in progress; an entry is removed as soon as its stack empties.
-    private readonly Dictionary<UnitEntityData, Stack<DamageFrame>> frames = new();
+    // Rules in progress per creature (HarmFrames); an entry is removed as soon as it empties.
+    private readonly Dictionary<UnitEntityData, HarmFrames> frames = new();
 
-    public void OnEventAboutToTrigger(RuleDealDamage evt) => Push(evt.Target);
+    public void OnEventAboutToTrigger(RuleDealDamage evt) => Push(evt.Target, heal: false);
 
-    public void OnEventDidTrigger(RuleDealDamage evt)
-    {
-        int own = Pop(evt.Target);
-        RecentHarm.AddLoss(evt.Target, own);
-    }
+    public void OnEventDidTrigger(RuleDealDamage evt) => Pop(evt.Target, spends: true);
 
-    public void OnEventAboutToTrigger(RuleHealDamage evt) => Push(evt.Target);
+    public void OnEventAboutToTrigger(RuleHealDamage evt) => Push(evt.Target, heal: true);
 
-    public void OnEventDidTrigger(RuleHealDamage evt)
-    {
-        // Pop gives the HP change (damage after minus before), so a heal is negative.
-        int healed = -Pop(evt.Target);
-        if (healed > 0 && !(evt.SourceFact?.Blueprint is BlueprintBuff buff && RecentHarm.NonSpendingHealSources.Contains(buff)))
-        {
-            RecentHarm.Spend(evt.Target, healed);
-        }
-    }
+    // Temporal Lingering Mend's ticks were paid for at cast, so they don't spend the record again.
+    public void OnEventDidTrigger(RuleHealDamage evt) =>
+        Pop(evt.Target, spends: !(evt.SourceFact?.Blueprint is BlueprintBuff buff && RecentHarm.NonSpendingHealSources.Contains(buff)));
 
-    private void Push(UnitEntityData target)
+    private void Push(UnitEntityData target, bool heal)
     {
         if (target == null)
         {
@@ -215,29 +200,28 @@ internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage
         }
         if (!frames.TryGetValue(target, out var stack))
         {
-            frames[target] = stack = new Stack<DamageFrame>();
+            frames[target] = stack = new HarmFrames();
         }
-        stack.Push(new DamageFrame { Before = target.Damage });
+        stack.Push(target.Damage, heal);
     }
 
-    /// <summary>This rule's own HP change, excluding rules nested in it; its whole change passes up to the enclosing rule.</summary>
-    private int Pop(UnitEntityData target)
+    /// <summary>Logs this rule's own loss, or spends its own healing (HarmFrames nets a heal into the hit around it).</summary>
+    private void Pop(UnitEntityData target, bool spends)
     {
-        if (target == null || !frames.TryGetValue(target, out var stack) || stack.Count == 0)
+        if (target == null || !frames.TryGetValue(target, out var stack))
         {
-            return 0;
+            return;
         }
-        var frame = stack.Pop();
-        int total = target.Damage - frame.Before;
-        if (stack.Count > 0)
-        {
-            stack.Peek().Nested += total;
-        }
-        else
+        var (loss, spend) = stack.Pop(target.Damage);
+        if (stack.IsEmpty)
         {
             frames.Remove(target);
         }
-        return total - frame.Nested;
+        RecentHarm.AddLoss(target, loss);
+        if (spends)
+        {
+            RecentHarm.Spend(target, spend);
+        }
     }
 
     public void HandleTurnStarted(UnitEntityData unit)
