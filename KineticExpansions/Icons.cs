@@ -40,7 +40,7 @@ internal static class Icons
     // Kinetic Cutthroat
     public const string CutthroatProficiencySource = "a7e822a8507e44b0a981ca55586dfad9"; // KukriProficiency
     public const string PrecisionOverflowSource = "9b9eac6709e1c084cb18c3a366e0ec87"; // SneakAttack
-    public const string OpportunistsFlowSource = "71f526b1d4b50b94582b0b9cbe12b0e0"; // GatherPowerAbilitiesFeature
+    public const string OpportunistsFlowSource = "0601925a028b788469365d5f8f39e14a"; // GatherPowerFeature (GatherPowerAbilitiesFeature has no icon)
     public const string ChargedSteelSource = "9ff81732daddb174aa8138ad1297c787"; // KineticBladeInfusion
     public const string OpportunistsEdgeSource = "5bb6dc5ce00550441880a6ff8ad4c968"; // Rogue Opportunist talent
     public const string FanOfKnivesSource = "8896ac251d394dceaf650793aa85e177"; // ClusterArrowsInfusion
