@@ -31,11 +31,10 @@ internal static class CutthroatOverflow
             .AddComponent(new PrecisionOverflowBonus())
             .Configure();
 
+        // Retired: Opportunist's Flow now grants the game's own gathered power. Kept, hidden and inert, because
+        // saves may still hold it.
         BuffConfigurator.New("OpportunistsFlowBuff", Guids.OpportunistsFlowBuff)
-            .SetDisplayName("Cutthroat.OpportunistsFlow.Name")
-            .SetDescription("Cutthroat.OpportunistsFlowBuff.Description")
-            .SetIcon(Icons.Of(Icons.OpportunistsFlowSource))
-            .AddComponent(new OpportunistsFlowDiscount())
+            .SetFlags(Kingmaker.UnitLogic.Buffs.Blueprints.BlueprintBuff.Flags.HiddenInUi)
             .Configure();
 
         FeatureConfigurator.New("OpportunistsFlowFeature", Guids.OpportunistsFlowFeature)
@@ -44,6 +43,7 @@ internal static class CutthroatOverflow
             .SetIcon(Icons.Of(Icons.OpportunistsFlowSource))
             .SetIsClassFeature(true)
             .AddComponent(new OpportunistsFlowTrigger())
+            .AddComponent(new OpportunistsFlowGatheredPower())
             .Configure();
     }
 
@@ -89,12 +89,14 @@ public class PrecisionOverflowBonus : UnitFactComponentDelegate, IKineticistBurn
 }
 
 /// <summary>
-/// Opportunist's Flow: the first sneak attack hit each round counts as gathering power, making the next
-/// infusion cheaper. The once-per-round flag is saved with the game and cleared each round.
+/// Opportunist's Flow: the first sneak attack hit each round counts as gathering power. Once the hit has
+/// resolved (so the hit that earned it doesn't spend it), the Cutthroat gains the game's own gathered power:
+/// rank I, or rank II from 11th level. The game shows it, gives it its elemental glow, and clears it whenever
+/// burn is accepted. The once-per-round flag is saved with the game and cleared each round.
 /// </summary>
 [TypeId(Guids.TypeIdOpportunistsFlowTrigger)]
 public class OpportunistsFlowTrigger
-    : UnitFactComponentDelegate<OpportunistsFlowTrigger.ComponentData>, IInitiatorRulebookHandler<RuleAttackRoll>, ITickEachRound
+    : UnitFactComponentDelegate<OpportunistsFlowTrigger.ComponentData>, IInitiatorRulebookHandler<RuleAttackWithWeapon>, ITickEachRound
 {
     public class ComponentData
     {
@@ -102,48 +104,40 @@ public class OpportunistsFlowTrigger
         public bool UsedThisRound;
     }
 
-    private static BlueprintBuff flowBuff;
-
     public void OnNewRound() => Data.UsedThisRound = false;
 
-    public void OnEventAboutToTrigger(RuleAttackRoll evt)
+    public void OnEventAboutToTrigger(RuleAttackWithWeapon evt)
     {
     }
 
-    public void OnEventDidTrigger(RuleAttackRoll evt)
+    public void OnEventDidTrigger(RuleAttackWithWeapon evt)
     {
-        if (!evt.IsSneakAttack || Data.UsedThisRound)
+        var roll = evt.AttackRoll;
+        if (roll == null || !roll.IsHit || !roll.IsSneakAttack || Data.UsedThisRound)
         {
             return;
         }
-        flowBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.OpportunistsFlowBuff);
-        Owner.Buffs.AddBuff(flowBuff, Context, null);
+        bool improved = CutthroatMath.FlowDiscount(CutthroatOverflow.KineticistLevel(Owner)) > 1;
+        var gathered = BlueprintTool.Get<BlueprintBuff>(improved ? GameRefs.GatherPowerBuffII : GameRefs.GatherPowerBuffI);
+        Owner.Buffs.AddBuff(gathered, Context, null);
         Data.UsedThisRound = true;
     }
 }
 
 /// <summary>
-/// The gathered power: lowers the infusion part of the next kineticist ability's burn by 1 (2 from 11th
-/// level), and is used up only by an ability that actually had infusion burn to discount.
+/// What the gathered power is worth to a Cutthroat. The game only applies gathered power for characters with the
+/// Gather Power ability, which the Cutthroat gives up, so this feeds the same gather-power pool into its
+/// kineticist burn costs while it holds gathered power: 1, or 2 from 11th level. The game spends the pool on
+/// blast, then infusion, then metakinesis burn, as it does for Gather Power.
 /// </summary>
-[TypeId(Guids.TypeIdOpportunistsFlowDiscount)]
-public class OpportunistsFlowDiscount
-    : UnitBuffComponentDelegate, IKineticistCalculateAbilityCostHandler, IKineticistAcceptBurnHandler
+[TypeId(Guids.TypeIdOpportunistsFlowGatheredPower)]
+public class OpportunistsFlowGatheredPower : UnitFactComponentDelegate, IKineticistCalculateAbilityCostHandler
 {
     public void HandleKineticistCalculateAbilityCost(UnitDescriptor caster, Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility abilityBlueprint, ref KineticistAbilityBurnCost cost)
     {
-        if (caster == Owner.Descriptor)
+        if (caster == Owner.Descriptor && Owner.Get<UnitPartKineticist>()?.GatherPowerRank > 0)
         {
-            cost.Decrease(CutthroatMath.FlowDiscount(CutthroatOverflow.KineticistLevel(Owner)), KineticistBurnType.Infusion);
-        }
-    }
-
-    public void HandleKineticistAcceptBurn(UnitPartKineticist kineticist, int burn, AbilityData ability)
-    {
-        var cost = AbilityKineticist.CalculateAbilityBurnCost(ability);
-        if (cost.HasValue && cost.Value.InfusionBase + cost.Value.InfusionIncrease > 0)
-        {
-            (Fact as Buff)?.Remove();
+            cost.IncreaseGatherPower(CutthroatMath.FlowDiscount(CutthroatOverflow.KineticistLevel(Owner)));
         }
     }
 }

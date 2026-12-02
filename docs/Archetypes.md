@@ -92,7 +92,7 @@ Sneak attack dice equal current burn, capped at what a rogue of the Cutthroat's 
 
 ### Opportunist's Flow
 
-Once per round, the first sneak attack hit counts as gathering power: the next infusion's burn cost drops by 1 (by 2 from level 11). The reduction is only used up by an ability that actually costs infusion burn. The tension with Precision Overflow (cheaper burn means fewer dice) is intended, like Gather Power versus Elemental Overflow in the base class.
+Once per round, the first sneak attack hit counts as gathering power. Once that hit has resolved, the Cutthroat gains the game's own gathered power (rank I, rank II from level 11). It lowers the next burn cost it pays by 1 (by 2 from level 11), spent on blast burn, then infusion burn, then metakinesis burn, as Gather Power is. That includes a Feint or other infusion and a Charged Steel hit's composite, substance infusion or metakinesis burn. Gathered power lasts until the Cutthroat next accepts burn, which spends it, as with Gather Power. At full burn this is what lets the Cutthroat use a 1-burn infusion. The tension with Precision Overflow (cheaper burn means fewer dice) is intended, like Gather Power versus Elemental Overflow in the base class.
 
 ### Infusion list
 
@@ -125,6 +125,7 @@ Opportunist's Edge lasts until the start of your next turn so it covers enemy tu
 - **Weapon Finesse** added at 1st level as a bonus feat, the same way rogues get it.
 - **Supercharge** is removed at 11 along with Gather Power, as Kinetic Sharpshooter does. Elemental Overflow's 3rd-level bonus is removed too, since Precision Overflow replaces Elemental Overflow at every level.
 - **Charged Steel converts sneak attack dice** instead of adding the blast to every light-weapon hit (play-test feedback, 2026-12-01: the old version was overpowered and its fantasy vague). The off hand no longer halves the blast; converted dice aren't precision and aren't multiplied by crits. Design: `docs/superpowers/specs/2026-12-01-cutthroat-sneak-charged-steel-design.md`.
+- **Opportunist's Flow** grants the game's gathered power after the hit that earns it, instead of a custom discount on the next infusion's burn. It also lowers blast, substance and metakinesis burn, including Charged Steel's, and the hit that earns it doesn't spend it (play-test feedback, 2026-12-02).
 - **Feint** is granted at 1st level as a bonus infusion, so the Cutthroat has a burn source from 1st level. Its sneak dice come only from burn; without Feint, nothing gave burn before the 3rd-level infusion (play-test feedback, 2026-12-02).
 - **Precision Overflow** gives 1 sneak die per burn, capped at rogue dice for kineticist level (was 1.5 per burn, capped at kineticist level), as part of the same rework.
 - **Charged Steel burn** includes active metakinesis and, once per attack action, substance infusions, priced through the game's burn rules. The original spec only named composite burn. Composite burn is paid once per round, not per hit.

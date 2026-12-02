@@ -241,6 +241,7 @@ internal static class Guids
     public const string OpportunistsFlowBuff = "426c9a553c30401ebd40d261c93fe763";
     public const string TypeIdOpportunistsFlowTrigger = "e152c09c5b984536ad0907120fecb962";
     public const string TypeIdOpportunistsFlowDiscount = "189725667c4843f8b965245a29107cd8";
+    public const string TypeIdOpportunistsFlowGatheredPower = "1f5cb977042949da96015adaa0a49de8";
     public const string ChargedSteelFeature = "410695c7c9ed4d4499aa4c853506368a";
     public const string ChargedSteelPaidBuff = "97ddb2fb0e284e38b6ef2b962e544ef4";
     public const string OpportunistsEdgeBuff = "81365cc81fa14c3ea89869116562aa6d";

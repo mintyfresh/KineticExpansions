@@ -78,13 +78,6 @@ public class CutthroatMathTests
         Assert.Equal(expected, UseSubstance(aoo, used));
 
     [Theory]
-    [InlineData(3, 1, 2)]
-    [InlineData(2, 0, 2)]
-    [InlineData(1, 2, 0)]
-    public void PlainCost_DropsInfusionBurn(int total, int infusion, int expected) =>
-        Assert.Equal(expected, PlainCost(total, infusion));
-
-    [Theory]
     [InlineData(false, 0, OffHandProgression.Div2, 0)]
     [InlineData(true, 1, OffHandProgression.Div2, 0)]
     [InlineData(true, 2, OffHandProgression.AsIs, 0)]
@@ -120,4 +113,18 @@ public class CutthroatMathTests
     {
         Assert.Equal("d3d6bae835880e3d9164f6d2acba8af1", DerivedGuids.Of("Conduit.Colour", "8c6e5b3cf12f71e43949f52c41ae70a8"));
     }
+
+    // (blast, infusion, metakinesis, substance, gathered, paid) -> (owed before gathered power, due after it)
+    [Theory]
+    [InlineData(0, 0, 0, true, 0, 0, 0, 0)]   // simple blast, nothing active: free, no gathered power spent
+    [InlineData(2, 0, 0, true, 0, 0, 2, 2)]   // composite: its 2 burn
+    [InlineData(2, 0, 0, true, 2, 0, 2, 0)]   // gathered power 2 covers a composite's burn
+    [InlineData(0, 1, 0, true, 1, 0, 1, 0)]   // 1-burn substance infusion, gathered power 1: free
+    [InlineData(0, 1, 0, false, 1, 0, 0, 0)]  // the same infusion not carried this hit: nothing owed, power kept
+    [InlineData(0, 1, 2, true, 1, 0, 3, 2)]   // substance and Maximize, gathered power 1
+    [InlineData(0, 0, 2, true, 0, 2, 0, 0)]   // Maximize already paid this round
+    [InlineData(0, 1, 2, true, 1, 2, 1, 0)]   // turning a substance on after paying for Maximize: power covers it
+    public void ChargeDue_GatheredPowerLowersWhatThisHitStillOwes(int blast, int infusion, int metakinesis, bool substance,
+        int gathered, int paid, int owed, int due) =>
+        Assert.Equal((owed, due), ChargeDue(blast, infusion, metakinesis, substance, gathered, paid));
 }

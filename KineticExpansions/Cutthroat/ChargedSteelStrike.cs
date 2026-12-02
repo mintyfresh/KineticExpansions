@@ -169,19 +169,18 @@ public class ChargedSteelStrike
         bool substance = CutthroatMath.UseSubstance(attack.IsAttackOfOpportunity, Data.SubstanceUsed);
         var data = new AbilityData(m_Damage.Get(), Owner.Descriptor) { ConvertedFrom = substance ? blast.Data : null };
 
-        // Priced through the game's burn pipeline (blast burn, metakinesis, substance infusions, reductions);
-        // a cast without substance infusions doesn't pay for them. A round pays for its priciest cast once: the
-        // paid buff's rank holds what this round has paid.
+        // Priced through the game's burn pipeline (blast burn, metakinesis, substance infusions, reductions); a
+        // cast without substance infusions doesn't pay for them. A round pays for its priciest cast once: the paid
+        // buff's rank holds what this round has paid. Gathered power (Opportunist's Flow) lowers what is owed.
         var burn = AbilityKineticist.CalculateAbilityBurnCost(data);
-        int total = burn?.Total ?? 0;
-        if (!substance && burn.HasValue)
-        {
-            var b = burn.Value;
-            total = CutthroatMath.PlainCost(total, Math.Max(0, b.InfusionBase + b.InfusionIncrease - b.InfusionDecrease));
-        }
+        var b = burn ?? default;
         paidBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.ChargedSteelPaidBuff);
         var paid = Owner.Buffs.GetBuff(paidBuff);
-        int cost = CutthroatMath.ChargeCost(total, paid?.Rank ?? 0);
+        var (owed, cost) = CutthroatMath.ChargeDue(
+            b.BlastBase + b.BlastIncrease - b.BlastDecrease,
+            b.InfusionBase + b.InfusionIncrease - b.InfusionDecrease,
+            b.MetakinesisBase + b.MetakinesisIncrease - b.MetakinesisDecrease,
+            substance, b.GatherPower, paid?.Rank ?? 0);
         if (cost > 0 && !CutthroatMath.CanCharge(cost, kineticist.LeftBurnThisRound))
         {
             Skip(attack, $"burn {cost} can't be paid ({kineticist.LeftBurnThisRound} left this round)");
@@ -210,18 +209,20 @@ public class ChargedSteelStrike
         // is kept out of the combat log.
         bundle.Remove(_ => true);
         evt.ParentRule.DisableBattleLogSelf = true;
-        if (cost > 0)
+        if (owed > 0)
         {
+            // Accepted even when gathered power brought it to 0: accepting burn is what spends gathered power,
+            // as it is for any kineticist ability. The round counts as paid for the full price.
             int accepted = kineticist.AcceptBurn(cost, data);
             EventBus.RaiseEvent(Owner, (IKineticistAcceptBurnHandler h) => h.HandleKineticistAcceptBurn(kineticist, accepted, data));
             if (paid == null)
             {
                 paid = Owner.Buffs.AddBuff(paidBuff, Context, 1.Rounds().Seconds);
-                paid?.SetRank(cost);
+                paid?.SetRank(owed);
             }
             else
             {
-                paid.SetRank(paid.Rank + cost);
+                paid.SetRank(paid.Rank + owed);
             }
         }
         if (substance)

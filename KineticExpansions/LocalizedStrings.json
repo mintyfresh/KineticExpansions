@@ -469,7 +469,7 @@
   },
   {
     "Key": "Cutthroat.OpportunistsFlow.Description",
-    "enGB": "At 1st level, once per {g|Encyclopedia:Combat_Round}round{/g}, when a kinetic cutthroat hits with a sneak attack, she gathers power from the opening: the burn cost of the next infusion she uses is reduced by 1. At 11th level, the reduction increases to 2.\nThis ability replaces gather power and supercharge."
+    "enGB": "At 1st level, once per {g|Encyclopedia:Combat_Round}round{/g}, when a kinetic cutthroat hits with a sneak attack, she gathers power from the opening, as if she had used gather power. The burn cost of the next kineticist ability or charged sneak attack she uses is reduced by 1. At 11th level, the reduction increases to 2. The gathered power is spent the next time she accepts burn.\nThis ability replaces gather power and supercharge."
   },
   {
     "Key": "Cutthroat.OpportunistsFlowBuff.Description",

@@ -94,9 +94,9 @@ internal static class CutthroatInfusions
             .SetType(AbilityType.Special)
             .SetRange(range)
             .SetActionType(action)
-            // A weapon flourish, as the game's combat maneuvers (Dirty Trick) play, not the default cast motion.
+            // A weapon flourish, as the game's combat maneuvers (Dirty Trick, Vital Strike) play, not the default
+            // cast motion.
             .SetAnimation(Kingmaker.Visual.Animation.Kingmaker.Actions.UnitAnimationActionCastSpell.CastAnimationStyle.Special)
-            .OnConfigure(bp => bp.AnimationStyle = Kingmaker.View.Animation.CastAnimationStyle.CastActionSpecialAttack)
             .AddAbilityKineticist(amount: 1, blastBurnCost: 0, infusionBurnCost: infusion.Burn, wildTalentBurnCost: 0)
             .AddComponent(new QualifyingWeaponRestriction());
 

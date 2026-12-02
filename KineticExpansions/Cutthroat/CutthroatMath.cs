@@ -43,6 +43,17 @@ internal static class CutthroatMath
     /// </summary>
     public static int ChargeCost(int total, int paidThisRound) => Math.Max(0, total - Math.Max(0, paidThisRound));
 
+    /// <summary>
+    /// A charged sneak attack's price. Owed: its burn (blast, metakinesis, and substance infusions when this hit
+    /// carries them) less what this round already paid. Due: what is left after gathered power, which the game
+    /// spends whenever burn is accepted, so it is used up exactly when something was owed.
+    /// </summary>
+    public static (int owed, int due) ChargeDue(int blast, int infusion, int metakinesis, bool substance, int gathered, int paidThisRound)
+    {
+        int owed = ChargeCost(Math.Max(0, blast) + (substance ? Math.Max(0, infusion) : 0) + Math.Max(0, metakinesis), paidThisRound);
+        return (owed, Math.Max(0, owed - Math.Max(0, gathered)));
+    }
+
     /// <summary>Whether the cost fits within the burn the Cutthroat may still accept this round.</summary>
     public static bool CanCharge(int cost, int leftBurnThisRound) => cost <= leftBurnThisRound;
 
@@ -53,8 +64,6 @@ internal static class CutthroatMath
     public static bool UseSubstance(bool isAttackOfOpportunity, bool substanceUsedThisAction) =>
         !isAttackOfOpportunity && !substanceUsedThisAction;
 
-    /// <summary>The burn of a charged sneak attack without substance infusions: the total less its infusion part.</summary>
-    public static int PlainCost(int total, int infusionPart) => Math.Max(0, total - infusionPart);
 
     /// <summary>
     /// A rogue-level rank config's value for a Kinetic Cutthroat, whose kineticist levels count as rogue levels.
