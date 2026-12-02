@@ -57,6 +57,7 @@ public static class Main
             Log.Log("Configuring blueprints.");
             // Acid first: the archetypes discover blasts and elements, so acid must already be in place.
             AcidReady = Run("Acid element", Acid.Acid.Configure);
+            NoxiousReady = Run("Noxious blast", Noxious.Noxious.Configure);
             ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
             ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
             CutthroatReady = Run("Kinetic Cutthroat", Cutthroat.Cutthroat.Configure);
@@ -67,6 +68,7 @@ public static class Main
     // Each archetype's late step only runs if its early step succeeded, so a failure never leaves a late
     // step working on half-built blueprints.
     internal static bool AcidReady;
+    internal static bool NoxiousReady;
     internal static bool ChirurgeonReady;
     internal static bool ConduitReady;
     internal static bool CutthroatReady;

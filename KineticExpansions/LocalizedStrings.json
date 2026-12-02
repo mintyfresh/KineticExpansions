@@ -718,5 +718,17 @@
   {
     "Key": "Noxious.Poison.Description",
     "enGB": "Injury; {g|Encyclopedia:Saving_Throw}Save{/g}: Fortitude\nFrequency: 1/{g|Encyclopedia:Combat_Round}round{/g} for 3 rounds\nEffect: 1 {g|Encyclopedia:Constitution}Constitution{/g} {g|Encyclopedia:AbilityDamage}damage{/g}\nCure: 1 save"
+  },
+  {
+    "Key": "Noxious.Name",
+    "enGB": "Noxious Blast"
+  },
+  {
+    "Key": "Noxious.Description",
+    "enGB": "Element: earth\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}\nYou fling a spray of toxic dust and splinters at a single foe. This blast deals damage as an energy blast: it adds half your Constitution modifier rather than your full modifier and 1 per die. A creature damaged by the blast must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be poisoned, taking 1 point of {g|Encyclopedia:Constitution}Constitution{/g} {g|Encyclopedia:AbilityDamage}damage{/g} each {g|Encyclopedia:Combat_Round}round{/g} for 3 rounds. A successful save ends the poison. Another hit resets it to 3 rounds instead of stacking."
+  },
+  {
+    "Key": "Noxious.Blade.Name",
+    "enGB": "Noxious Blast — Kinetic Blade"
   }
 ]

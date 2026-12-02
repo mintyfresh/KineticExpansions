@@ -131,13 +131,16 @@ internal static class BlastCloner
             // Set explicitly: some base-game variants point at the wrong parent.
             copy.m_Parent = baseRef;
             RewriteAbility(copy, spec, rider: true);
+            spec.AfterCopy?.Invoke(copy);
             variantRefs.Add(copy.ToReference<BlueprintAbilityReference>());
         }
         foreach (var area in areaCopies)
         {
             RewriteActions(area, spec, rider: true);
+            spec.AfterCopy?.Invoke(area);
         }
         RewriteAbility(burnCopy, spec, rider: false);
+        spec.AfterCopy?.Invoke(burnCopy);
         var plainCopy = variantCopies.First(v => v.Source == templatePlain).Copy;
         foreach (var extra in ExtraVariants)
         {

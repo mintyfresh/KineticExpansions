@@ -130,6 +130,11 @@ internal static class AcidInfusions
     /// </summary>
     private static BlueprintAbility PoolVariant(BlastSpec spec, BlueprintAbility @base, BlueprintAbility plain)
     {
+        // Only blasts whose infusion table includes Acid Pool (acid blasts), not every blast the cloner builds.
+        if (!spec.Infusions.Contains(InfusionKey.AcidPool))
+        {
+            return null;
+        }
         var area = BlueprintCopier.Copy(BlueprintTool.Get<BlueprintAbilityAreaEffect>(DeadlyEarthArea), $"{spec.Key}_AcidPoolArea",
             DerivedGuids.Of("Acid.PoolArea", spec.Key),
             // Deadly Earth's area also makes difficult terrain (AbilityAreaEffectBuff); an acid pool doesn't.

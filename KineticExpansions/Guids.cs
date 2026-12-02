@@ -336,4 +336,10 @@ internal static class Guids
     // Noxious and poison
     public const string NoxiousPoisonBuff = "43e0597181a14442b72fa7cd2ea267fb";
     public const string TypeIdApplyNoxiousPoison = "fbb2927c5c5b4de4b5855610b000b90b";
+    public const string NoxiousBlastBase = "deab404fb44f4b3289ee326e4deaf777";
+    public const string NoxiousBlastFeature = "ad05e3d077364a97a3e9ff98d72acedb";
+    public const string NoxiousBlastProgression = "39601c6575264b5491c455f11d8bf174";
+    public const string NoxiousKineticBladeFeature = "5560da31f3b342d6bdbcfacf92aa315d";
+    public const string NoxiousProjectile = "5efa5ccfbd184c91952d3db8055e16f1";
+    public const string NoxiousSphereProjectile = "98ddd5254ca54d6fbc573595f13b786a";
 }

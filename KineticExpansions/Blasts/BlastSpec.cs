@@ -33,6 +33,9 @@ internal sealed record BlastSpec(
     /// <summary>Extra actions run on the target after a hit's damage (riders), on every variant that deals damage.</summary>
     public Func<ActionList> Rider { get; init; }
 
+    /// <summary>Runs on every copied ability and area after its damage is rewritten (for example to change its damage scale).</summary>
+    public Action<BlueprintScriptableObject> AfterCopy { get; init; }
+
     public string NameKey => $"{Key}.Name";
     public string DescriptionKey => $"{Key}.Description";
     public string BladeNameKey => $"{Key}.Blade.Name";
