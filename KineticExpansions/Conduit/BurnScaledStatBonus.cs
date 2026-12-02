@@ -1,3 +1,4 @@
+using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.EntitySystem.Stats;
 using Kingmaker.Enums;
@@ -11,6 +12,7 @@ namespace KineticExpansions.Conduit;
 /// A stat modifier that follows current burn: burn / Divisor * Multiplier. Re-applied whenever burn changes,
 /// like AddContextStatBonus but live (Scales' natural armor and the tiers' skill and save penalties).
 /// </summary>
+[AllowMultipleComponents]
 [TypeId(Guids.TypeIdBurnScaledStatBonus)]
 public class BurnScaledStatBonus : UnitFactComponentDelegate, IKineticistBurnValueHandler
 {

@@ -19,7 +19,7 @@ internal static class ChirurgeonKee
 {
     // GUIDs from KEE's blueprints.txt (KEE 3.3.2). Kept here, not in GameRefs, so BlueprintCheck does not
     // report them as missing when KEE is not installed.
-    private const string ElementalFocusWood = "738e456aa18543a88027e4e8459d3b87";
+    internal const string ElementalFocusWood = "738e456aa18543a88027e4e8459d3b87";
     private const string ElementalFocusAether = "6aa8a023fc1d4dadb6c27cc01b7bf48d";
     private const string ElementalFocusVoid = "8993ff38adce4d758e9f48cc010b930f";
 

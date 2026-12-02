@@ -62,7 +62,6 @@ public static class Main
             ChirurgeonReady = Run("Kinetic Chirurgeon", Chirurgeon.Chirurgeon.Configure);
             ConduitReady = Run("Draconic Conduit", Conduit.Conduit.Configure);
             CutthroatReady = Run("Kinetic Cutthroat", Cutthroat.Cutthroat.Configure);
-            BlueprintCheck.Run();
         }
     }
 
@@ -129,6 +128,7 @@ public static class Main
             {
                 Run("Kinetic Cutthroat discovery", Cutthroat.Cutthroat.ConfigureLate);
             }
+            BlueprintCheck.Run();
         }
     }
 }

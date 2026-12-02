@@ -245,7 +245,7 @@ internal static class ConduitInfusions
             : damage;
         string ascendanceBuff = ConduitTiers.AscendanceBuff(b);
 
-        var ability = AbilityConfigurator.New($"BreathBurst{(ascendant ? "Ascendant" : "")}{b.Progression.name}", guid)
+        var ability = AbilityConfigurator.New($"BreathBurst{(ascendant ? "Ascendant" : "Normal")}{b.Progression.name}", guid)
             .SetDisplayName(ascendant ? "Conduit.BreathBurstAscendant.Name" : "Conduit.BreathBurst.Name")
             .SetDescription("Conduit.BreathBurst.Description")
             .SetIcon(b.Breath.Icon)
