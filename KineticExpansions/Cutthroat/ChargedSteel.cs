@@ -113,9 +113,10 @@ internal static class ChargedSteel
 
         ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", blastBurn);
 
-        // "Charged Steel: Temporal Blast", for both the toggle and the effect it applies, so each names its blast.
+        // "Temporal Blast — Charged Steel", for both the toggle and the effect it applies, matching the game's
+        // per-blast toggle names ("Fire Blast — Kinetic Blade").
         var name = LocalizationTool.CreateString($"Cutthroat.ChargedSteelToggle.{blast.name}",
-            $"{LocalizationTool.GetString("Cutthroat.ChargedSteel.Name")}: {blast.Name}", tagEncyclopediaEntries: false);
+            $"{blast.Name} — {LocalizationTool.GetString("Cutthroat.ChargedSteel.Name")}", tagEncyclopediaEntries: false);
 
         BuffConfigurator.New($"ChargedSteelBuff{blast.name}", buff)
             .SetDisplayName(name)

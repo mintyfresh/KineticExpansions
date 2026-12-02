@@ -437,7 +437,7 @@
   },
   {
     "Key": "Cutthroat.Archetype.Description",
-    "enGB": "Kinetic cutthroats channel their elemental power through blades held close. They strike where their foes are weakest, and the more power they burn, the deadlier their blades become."
+    "enGB": "Kinetic cutthroats channel their elemental power through blades held close. Their blasts don't fly; they wait in the wounds the cutthroat opens where a foe is weakest, and the more power she burns, the more of it pours into each sneak attack."
   },
   {
     "Key": "Cutthroat.Proficiencies.Name",
@@ -461,7 +461,7 @@
   },
   {
     "Key": "Cutthroat.PrecisionOverflow.Description",
-    "enGB": "At 1st level, the power a kinetic cutthroat burns through sharpens her strikes. She gains sneak attack dice equal to her current burn × 1.5 (rounded down), up to a maximum equal to her kineticist level. These dice stack with sneak attack from other classes.\nThis ability replaces elemental overflow."
+    "enGB": "At 1st level, the power a kinetic cutthroat burns through sharpens her strikes. She gains sneak attack {g|Encyclopedia:Damage}damage{/g} of {g|Encyclopedia:Dice}1d6{/g} per point of burn she currently has. Her number of sneak attack dice from this ability cannot exceed half her kineticist level (rounded up). These dice stack with sneak attack from other classes and {g|Encyclopedia:Feat}feats{/g}.\nThis ability replaces elemental overflow."
   },
   {
     "Key": "Cutthroat.OpportunistsFlow.Name",
@@ -481,7 +481,7 @@
   },
   {
     "Key": "Cutthroat.ChargedSteel.Description",
-    "enGB": "At 1st level, a kinetic cutthroat gains the ability to channel her kinetic blasts through light weapons.\nWhile one of her blasts is active, each of her hits with a light weapon also deals the blast's {g|Encyclopedia:Damage}damage{/g}, including its {g|Encyclopedia:Bonus}bonuses{/g}. Hits with her off-hand weapon deal half the blast's {g|Encyclopedia:Dice}dice{/g}, rounded down. A simple blast costs no burn; a composite blast costs its normal burn once per {g|Encyclopedia:Combat_Round}round{/g}. Substance infusions apply to charged hits, and the blast's damage type and spell resistance apply as normal. Attacks of opportunity are not charged.\nThis ability replaces the kineticist infusion gained at 1st level."
+    "enGB": "At 1st level, a kinetic cutthroat gains the ability to channel her kinetic blasts through light weapons.\nWhile one of her blasts is active, her sneak attack {g|Encyclopedia:Dice}dice{/g} with a light weapon in either hand deal the {g|Encyclopedia:Damage}damage{/g} of that blast instead of precision damage, including sneak attack dice from other classes and {g|Encyclopedia:Feat}feats{/g}. This damage gains no {g|Encyclopedia:Bonus}bonuses{/g} and isn't multiplied on a {g|Encyclopedia:Critical}critical{/g} hit, but metakinesis applies to it, and it has the {g|Encyclopedia:Damage_Type}damage type{/g}, effects and spell resistance of the blast. Substance infusions apply only to the first sneak attack of each {g|Encyclopedia:Attack}attack{/g} action. The blast's burn cost, including metakinesis, is paid once per {g|Encyclopedia:Combat_Round}round{/g}; a simple blast costs 0 points of burn. If she can't accept the burn, the sneak attack deals precision damage as normal. Her {g|Encyclopedia:Attack_Of_Opportunity}attacks of opportunity{/g} are not charged.\nThis ability replaces the kineticist infusion gained at 1st level."
   },
   {
     "Key": "Cutthroat.Feint.Name",

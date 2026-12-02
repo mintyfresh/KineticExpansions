@@ -46,7 +46,7 @@ The developer works on Linux Mint, and WotR runs there through Steam Proton. Eve
 
 ## Kinetic Cutthroat
 
-The Cutthroat channels blasts through light weapons held in both hands. It trades Elemental Overflow, Gather Power, its 1st-level infusion and half its utility talents for burn-scaled sneak attack and rogue talents.
+The Cutthroat channels blasts through light weapons held in both hands: its blasts land through its sneak attacks. It trades Elemental Overflow, Gather Power, its 1st-level infusion and half its utility talents for burn-scaled sneak attack and rogue talents.
 
 ### Progression changes
 
@@ -64,22 +64,26 @@ The Cutthroat channels blasts through light weapons held in both hands. It trade
 One toggle per kinetic blast the Cutthroat knows, granted as the blast is learned. Only one can be active at a time.
 
 - Qualifying weapons have the game's light-weapon property. Starknives count, since they are melee weapons in WotR. Natural weapons, unarmed strikes and kinetic blades never qualify, so a kinetic blade never adds its blast twice.
-- Each hit with a qualifying weapon adds the active blast's damage on top of weapon damage, using the blast's own blade damage.
-- Main hand: full blast dice and normal blast bonuses. Off hand: half blast dice, rounded down.
-- Sneak attack applies normally to both hands and is never added twice. A critical hit multiplies the blast damage, as with Kinetic Blade.
-- Burn: the blast's full cost, including active substance infusions and any reductions such as composite specialization, paid once per round on the first charged hit. Simple blasts with no substance infusion cost 0. If the burn can't be paid that round, the hit simply isn't charged.
-- Substance infusions apply on hit. Damage type and spell resistance follow the blast.
-- Attacks of opportunity are never charged, except during Opportunist's Edge.
+- A sneak attack with a qualifying weapon deals its sneak dice as the active blast's damage instead of precision damage. Hits without a sneak attack get nothing extra. With no toggle on, sneak attack is ordinary precision damage.
+- Every sneak die converts, including extra dice from feats and other classes (dice added to the sneak attack stat, such as Accomplished Sneak Attacker or rogue levels, and separate sneak damage that features add). Converted dice are always d6.
+- The converted dice are blast damage, not precision: critical hits don't multiply them and precision-only effects don't apply. They add no flat bonus (neither the blast's nor a per-die sneak bonus), and a composite blast doesn't double them. Damage type, riders (such as Temporal's Will save) and spell resistance follow the blast.
+- Both hands: off-hand sneak attacks convert their full dice.
+- Metakinesis applies to the converted dice: an active Empower or Maximize, or another mod's blast metamagic.
+- Substance infusions apply to the first charged sneak attack of each attack action: once per full attack, single attack, charge or Cutthroat infusion.
+- Burn: the blast's cost plus active metakinesis, after reductions such as composite specialization, paid once per round on the first charged sneak attack. Substance infusion burn is paid only with a cast that carries them. Simple blasts with nothing active cost 0. If the burn can't be paid, the sneak attack stays ordinary precision damage.
+- Attacks of opportunity are never charged, except during Opportunist's Edge, and never carry substance infusions.
 - A blast with no blade version (for example one added by another mod) gets no Charged Steel toggle.
 - Turning a toggle on clears a kinetic blast from the auto-use slot. An auto-used blast replaces weapon attacks when you click an enemy, so Charged Steel would never get a hit.
 
 ### Precision Overflow
 
-Sneak attack dice scale with current burn, capped at kineticist level (not character level).
+Sneak attack dice equal current burn, capped at what a rogue of the Cutthroat's kineticist level (not character level) would have.
 
 ```latex
-\text{sneak dice} = \min\left(\left\lfloor 1.5 \times \text{burn} \right\rfloor,\ \text{kineticist level}\right)
+\text{sneak dice} = \min\left(\text{burn},\ \left\lceil \tfrac{\text{kineticist level}}{2} \right\rceil\right)
 ```
+
+- The cap limits only Precision Overflow's own dice. Sneak dice from feats and other classes add on top.
 
 - Adds to the sneak attack stat through a buff that recalculates on every burn change, modelled on the base Elemental Overflow buff.
 - Starts each day at 0 dice and builds through a fight. At 0 dice the Cutthroat makes no sneak attacks, so Opportunist's Flow can't trigger until it has accepted burn.
@@ -107,7 +111,7 @@ Opportunist's Edge lasts until the start of your next turn so it covers enemy tu
 
 ### Rules clarifications
 
-- Precision Overflow stacks with sneak attack from other classes.
+- Precision Overflow stacks with sneak attack from other classes and feats.
 - Precision Training lets the Cutthroat qualify for every feat, rogue or slayer talent and mythic option that requires the sneak attack feature, including other mods' options. Prerequisites that ask for a number of sneak attack dice count the Cutthroat's kineticist level as its dice, since its real dice can be 0 at level-up.
 - Only Cutthroat levels count as rogue levels. Kineticist level counts as rogue level for rogue talent prerequisites, scaling and DCs, added to any real rogue levels. A kineticist of another archetype, including a rogue/kineticist multiclass, gets no such bonus.
 - The Death by a Thousand Cuts penalty lasts until the end of your next turn after your latest hit on that creature. Each new hit refreshes it.
@@ -118,7 +122,9 @@ Opportunist's Edge lasts until the start of your next turn so it covers enemy tu
 
 - **Weapon Finesse** added at 1st level as a bonus feat, the same way rogues get it.
 - **Supercharge** is removed at 11 along with Gather Power, as Kinetic Sharpshooter does. Elemental Overflow's 3rd-level bonus is removed too, since Precision Overflow replaces Elemental Overflow at every level.
-- **Charged Steel burn** includes active substance infusions, priced through the game's burn rules. The original spec only named composite burn; without this, substance infusions were free on every hit. Composite burn is paid once per round, not per hit.
+- **Charged Steel converts sneak attack dice** instead of adding the blast to every light-weapon hit (play-test feedback, 2026-12-01: the old version was overpowered and its fantasy vague). The off hand no longer halves the blast; converted dice aren't precision and aren't multiplied by crits. Design: `docs/superpowers/specs/2026-12-01-cutthroat-sneak-charged-steel-design.md`.
+- **Precision Overflow** gives 1 sneak die per burn, capped at rogue dice for kineticist level (was 1.5 per burn, capped at kineticist level), as part of the same rework.
+- **Charged Steel burn** includes active metakinesis and, once per attack action, substance infusions, priced through the game's burn rules. The original spec only named composite burn. Composite burn is paid once per round, not per hit.
 - **Attacks of opportunity** are not charged by Charged Steel; only Opportunist's Edge charges them. This keeps Opportunist's Edge worth taking.
 - **Opportunist's Edge** is a swift action.
 - **Fan of Knives** works with any Charged Steel weapon, not only daggers, and only targets visible enemies in line of sight.
