@@ -794,5 +794,17 @@
   {
     "Key": "Time.ClassSkills.Description",
     "enGB": "A chronokineticist adds {g|Encyclopedia:Knowledge_Arcana}Knowledge (arcana){/g} to her list of class {g|Encyclopedia:Skills}skills{/g}."
+  },
+  {
+    "Key": "TemporalBlur.Name",
+    "enGB": "Temporal Blur"
+  },
+  {
+    "Key": "TemporalBlur.Ability.Name",
+    "enGB": "Temporal Blur — Increase Blur"
+  },
+  {
+    "Key": "TemporalBlur.Description",
+    "enGB": "Element: time\nType: defense\nLevel: —\nBurn: 0\nYou slip slightly out of step with time, so that blows aimed at you land where you were a moment ago. Attacks against you have a 10% miss chance.\nBy accepting 1 point of burn, you can increase this miss chance by 5% until the next time your burn is removed. You can increase the miss chance in this way up to seven times."
   }
 ]

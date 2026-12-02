@@ -366,4 +366,9 @@ internal static class Guids
     public const string TimeThirdElement = "9de901e05bb14f23b4ee340ab2f2f203";
     public const string TimeProjectile = "c6217a90cf9748a8aeabf8637b51a3c9";
     public const string TimeLineProjectile = "be00c2c4bb2e410bb9cfff74a107f2f0";
+    public const string TemporalBlur = "72bb8227ceab4f709edddbab2ed5d7ac";
+    public const string TemporalBlurAbility = "ce8e67d5a5f04da4b4cf653268172d79";
+    public const string TemporalBlurBuff = "45902c2573f847f89e817ae8d964e81a";
+    public const string TemporalBlurEffect = "659b6adfd3084f9eb240c09b2b27791b";
+    public const string TemporalBlurResource = "204bd86cbe50410e9fdbd84179b8abe5";
 }
