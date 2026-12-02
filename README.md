@@ -1,6 +1,6 @@
 # Kinetic Expansions
 
-A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions, a new Acid element and a new earth blast, Noxious.
+A Unity Mod Manager mod for Pathfinder: Wrath of the Righteous that adds three Kineticist archetypes, each with its own infusions, new Acid and Time elements, and a new earth blast, Noxious.
 
 Everything is complete but has not been playtested yet.
 
@@ -60,6 +60,16 @@ Earth's second simple blast. An earth kineticist chooses Earth Blast or Noxious 
 - **Composite blasts:** Miasma (with air) poisons the target and every enemy next to it. Venom (with acid) is an energy blast whose poison is harder to resist.
 - **Infusions:** the base game's infusions that any blast can use, plus Deadly Earth, which leaves a patch of poisoned ground.
 - **Ascendant Element (Poison):** a new mythic option that lets your poison get past immunity to poison.
+
+### Time
+
+A new element whose kineticists, chronokineticists, bend the flow of time. Chosen like the base game's elements: as a first element, at 7th and 15th level, or by a Kinetic Knight.
+
+- **Temporal Blast:** untyped damage that ignores resistance and damage reduction but adds no Constitution modifier, and can slow the target.
+- **Composite blasts:** Paradox (time twice) staggers. Erosion (with earth) ignores damage reduction, and Withering (with fire) fatigues. With Kineticist Elements Expanded installed, Entropic (with void) ignores energy resistance.
+- **Temporal Blur:** attacks against you can miss, more often as you invest burn.
+- **Utility talents:** Foresight (bonus on initiative and AC against attacks of opportunity), Accelerate (haste yourself), Rewind (regain the hit points you lost since your last turn) and Spatial Rewind (Rewind also returns you to where you stood).
+- **Bonus feat:** Kineticist Bonus Feat — Time offers Dodge, Mobility, Combat Reflexes, Lightning Reflexes and Improved Initiative.
 
 ## Requirements
 

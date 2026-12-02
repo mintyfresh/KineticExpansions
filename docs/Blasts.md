@@ -2,7 +2,7 @@
 
 Dec 1, 2026 · @Minty
 
-Status: Acid and Noxious (with Ascendant Element (Poison)) are built, not yet playtested (design and decisions: `docs/superpowers/specs/2026-12-01-acid-element-design.md`, `docs/superpowers/specs/2026-12-01-noxious-poison-design.md`). Temporal and the remaining archetype amendments are planned.
+Status: Acid, Noxious (with Ascendant Element (Poison)) and Temporal are built, not yet playtested. Temporal was built as its own element, Time, rather than an air blast (design and decisions: `docs/superpowers/specs/2026-12-01-acid-element-design.md`, `docs/superpowers/specs/2026-12-01-noxious-poison-design.md`, `docs/superpowers/specs/2026-12-01-time-element-design.md`). The remaining archetype amendments are planned.
 
 ## Overview
 
