@@ -66,6 +66,17 @@ internal static class HealingFormInfusions
             .SetStacking(Kingmaker.UnitLogic.Buffs.Blueprints.StackingType.Stack)
             .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))
             .Configure();
+
+        // Temporal Lingering Mend: the same fast healing, but its ticks don't spend the target's recent harm,
+        // because the whole capped amount was spent when it was cast.
+        var temporal = BuffConfigurator.New("TemporalLingeringMendBuff", Guids.TemporalLingeringMendBuff)
+            .SetDisplayName("Chirurgeon.LingeringMend.Name")
+            .SetDescription("Chirurgeon.LingeringMendBuff.Description")
+            .SetIcon(Icons.Of(Icons.FastHealing1))
+            .SetStacking(Kingmaker.UnitLogic.Buffs.Blueprints.StackingType.Stack)
+            .AddEffectFastHealing(heal: 0, bonus: ContextValues.Shared(RestorativeHeal.LingeringSharedValue))
+            .Configure();
+        Time.RecentHarm.NonSpendingHealSources.Add(temporal);
     }
 
     /// <summary>Builds the five form variants under one blast's Restorative base.</summary>

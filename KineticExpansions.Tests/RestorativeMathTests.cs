@@ -65,4 +65,12 @@ public class RestorativeMathTests
     {
         Assert.Equal(expected, RestorativeMath.HealDice(rank, multiplier, half));
     }
+
+    [Theory]
+    [InlineData(15, 20, 15)]
+    [InlineData(30, 20, 20)]
+    [InlineData(10, 0, 0)]
+    [InlineData(-1, 5, 0)]
+    public void TemporalHeal_is_the_roll_capped_by_rewindable_harm(int rolled, int rewindable, int expected)
+        => Assert.Equal(expected, RestorativeMath.TemporalHeal(rolled, rewindable));
 }

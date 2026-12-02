@@ -48,4 +48,7 @@ internal static class RestorativeMath
         int dice = blastRank * diceMultiplier;
         return half ? dice / 2 : dice;
     }
+
+    /// <summary>A Temporal heal: the roll (after Empower and Maximize), never more than the target's rewindable harm.</summary>
+    public static int TemporalHeal(int rolled, int rewindable) => Math.Max(0, Math.Min(rolled, rewindable));
 }

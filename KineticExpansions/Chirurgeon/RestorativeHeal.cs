@@ -40,12 +40,13 @@ public class RestorativeHeal : ContextAction
     private static BlueprintFeature kineticBlastFeature;
     private static BlueprintCharacterClass kineticistClass;
     private static BlueprintBuff lingeringMendBuff;
+    private static BlueprintBuff temporalLingeringMendBuff;
     private static BlueprintBuff bolsteringToggle;
     private static BlueprintBuff bolsteringTempHp;
     private static BlueprintBuff wardingToggle;
     private static BlueprintBuff wardingEffect;
 
-    public override string GetCaption() => $"Restorative heal (x{DiceMultiplier}{(Half ? ", half" : "")}{(Lingering ? ", lingering" : "")})";
+    public override string GetCaption() => $"Restorative heal (x{DiceMultiplier}{(Half ? ", half" : "")}{(Lingering ? ", lingering" : "")}{(Temporal ? ", temporal" : "")})";
 
     public override void RunAction()
     {
@@ -67,6 +68,13 @@ public class RestorativeHeal : ContextAction
         int rolled = RulebookEvent.Dice.D(new DiceFormula(dice, DiceType.D6));
         int total = RestorativeMath.MetamagicHeal(
             rolled, dice, Context.HasMetamagic(Metamagic.Empower), Context.HasMetamagic(Metamagic.Maximize));
+        if (Temporal)
+        {
+            // Rewinds harm: never more than the target lost since the start of the caster's previous turn. The heal
+            // rule spends what it restores from the target's record (RecentHarmListener). The riders below use this
+            // capped amount, so Bolstering gives nothing when there was nothing to rewind.
+            total = RestorativeMath.TemporalHeal(total, Time.RecentHarm.Rewindable(target, Time.RecentHarm.ChirurgeonWindowStart(caster)));
+        }
 
         if (Lingering)
         {
@@ -74,6 +82,12 @@ public class RestorativeHeal : ContextAction
             Heal(caster, target, now);
             if (perRound > 0)
             {
+                if (Temporal)
+                {
+                    // The fast healing still owed is paid for now, so a second Temporal heal can't rewind it again;
+                    // its ticks don't spend the record (TemporalLingeringMendBuff).
+                    Time.RecentHarm.Spend(target, perRound * LingeringRounds);
+                }
                 ApplyLingering(target, perRound);
             }
         }
@@ -132,6 +146,7 @@ public class RestorativeHeal : ContextAction
     private void ApplyLingering(UnitEntityData target, int perRound)
     {
         lingeringMendBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.LingeringMendBuff);
-        AddBuffWithValue(target, lingeringMendBuff, LingeringRounds, LingeringSharedValue, perRound);
+        temporalLingeringMendBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.TemporalLingeringMendBuff);
+        AddBuffWithValue(target, Temporal ? temporalLingeringMendBuff : lingeringMendBuff, LingeringRounds, LingeringSharedValue, perRound);
     }
 }
