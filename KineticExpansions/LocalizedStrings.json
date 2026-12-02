@@ -730,5 +730,13 @@
   {
     "Key": "Noxious.Blade.Name",
     "enGB": "Noxious Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Earth.BlastSelection.Name",
+    "enGB": "Earth Blast"
+  },
+  {
+    "Key": "Earth.BlastSelection.Description",
+    "enGB": "A geokineticist can select either earth blast or noxious blast as her simple blast. She gains one of them when she first selects earth, and must select earth again with expanded element to gain the other."
   }
 ]

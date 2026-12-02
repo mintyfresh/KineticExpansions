@@ -24,6 +24,7 @@ internal static class Noxious
             throw new InvalidOperationException("Noxious Blast failed to build, so earth stays unchanged");
         }
         ConfigureProgression();
+        EarthChoice.Configure();
     }
 
     /// <summary>Noxious's blast progression, copied from Earth Blast's, as acid's is from fire's.</summary>

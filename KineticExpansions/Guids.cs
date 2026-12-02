@@ -342,4 +342,6 @@ internal static class Guids
     public const string NoxiousKineticBladeFeature = "5560da31f3b342d6bdbcfacf92aa315d";
     public const string NoxiousProjectile = "5efa5ccfbd184c91952d3db8055e16f1";
     public const string NoxiousSphereProjectile = "98ddd5254ca54d6fbc573595f13b786a";
+    public const string EarthBlastSelection = "2e358c13de47474c966021746820886a";
+    public const string MetalGrantFeature = "efd40137ab414a67bb5ea74e21299447";
 }
