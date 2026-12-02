@@ -78,17 +78,26 @@ public class ApplyNoxiousPoison : ContextAction
         {
             return;
         }
-        var cast = Context.SourceAbilityContext ?? Context;
-        var saved = savedAgainst.GetOrCreateValue(cast);
-        Poison(target, saved);
-        if (Spread)
+        if (!Spread)
         {
-            foreach (var unit in Kingmaker.Designers.GameHelper.GetTargetsAround(target.Position, 5.Feet()))
+            // Noxious and Venom: every hit poisons (a lingering Deadly Earth or Wall keeps poisoning).
+            Poison(target);
+            return;
+        }
+
+        // Miasma: enemies only, the hit creature included (its Cloud, Wall and burst also reach allies), and
+        // each creature saves at most once per blast.
+        var saved = savedAgainst.GetOrCreateValue(Context.SourceAbilityContext ?? Context);
+        if (target.IsEnemy(caster) && saved.Add(target))
+        {
+            Poison(target);
+        }
+        foreach (var unit in Kingmaker.Designers.GameHelper.GetTargetsAround(target.Position, 5.Feet()))
+        {
+            if (unit != target && NoxiousMath.MiasmaTargets(unit.IsEnemy(caster), EdgeDistanceFeet(target, unit), saved.Contains(unit)))
             {
-                if (unit != target && NoxiousMath.MiasmaTargets(unit.IsEnemy(caster), EdgeDistanceFeet(target, unit), saved.Contains(unit)))
-                {
-                    Poison(unit, saved);
-                }
+                saved.Add(unit);
+                Poison(unit);
             }
         }
     }
@@ -97,15 +106,17 @@ public class ApplyNoxiousPoison : ContextAction
     private static float EdgeDistanceFeet(UnitEntityData a, UnitEntityData b) =>
         Math.Max(0f, a.DistanceTo(b) - a.Corpulence - b.Corpulence) / Feet.FeetToMetersRatio;
 
-    private void Poison(UnitEntityData target, HashSet<UnitEntityData> saved)
+    private void Poison(UnitEntityData target)
     {
-        if (!saved.Add(target) || target.Descriptor.State.IsDead)
+        if (target.Descriptor.State.IsDead)
         {
             return;
         }
         buff ??= BlueprintTool.Get<BlueprintBuff>(Guids.NoxiousPoisonBuff);
+        // The save's reason is the poison's own context (tagged Poison), so bonuses against poison apply.
         // A −2 penalty on the save is a +2 to its DC.
-        var save = Context.TriggerRule(new RuleSavingThrow(target, SavingThrowType.Fortitude, Context.Params.DC - SavePenalty) { Reason = Context });
+        var poisonContext = Context.CloneFor(buff, target.Descriptor);
+        var save = Context.TriggerRule(new RuleSavingThrow(target, SavingThrowType.Fortitude, Context.Params.DC - SavePenalty) { Reason = poisonContext });
         if (save.IsPassed)
         {
             return;

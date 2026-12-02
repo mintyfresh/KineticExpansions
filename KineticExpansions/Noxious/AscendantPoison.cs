@@ -36,6 +36,7 @@ internal static class AscendantPoison
         copy.m_Icon = Icons.Of(NoxiousBlasts.PoisonSpell);
         BlueprintCopier.Finish(copy);
         FeatureSelectionConfigurator.For(AscendantElementSelection).AddToAllFeatures(Guids.AscendantElementPoison).Configure();
+        feature = copy;
     }
 
     /// <summary>True when the only descriptor the effect shares with the immunity is Poison and its source has the option.</summary>
@@ -45,8 +46,8 @@ internal static class AscendantPoison
         {
             return false;
         }
-        feature ??= BlueprintTool.Get<BlueprintFeature>(Guids.AscendantElementPoison);
-        return caster.Descriptor.Progression.Features.HasFact(feature);
+        // Null until Configure finished: if Noxious failed to load, the patches leave every immunity as is.
+        return feature != null && caster.Descriptor.Progression.Features.HasFact(feature);
     }
 
     [HarmonyPatch(typeof(UnitPartSpellResistance), nameof(UnitPartSpellResistance.CanApply),

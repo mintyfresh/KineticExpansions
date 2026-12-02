@@ -78,10 +78,25 @@ internal static class NoxiousBlasts
         {
             DiceType = action.Value.DiceType,
             DiceCountValue = action.Value.DiceCountValue,
-            BonusValue = ContextValues.Rank(Kingmaker.Enums.AbilityRankType.DamageBonus),
+            BonusValue = EnergyBonus(action.Value.BonusValue),
         };
         return new[] { copy };
     }
+
+    // Kinetic Sharpshooter's Exploding Arrows takes its bonus from a property rather than a rank: the physical
+    // blasts' (Con, +1 per die) and the energy blasts' (half Con).
+    private const string ExplodingArrowsPhysicalBonus = "7ccb3098ddff4d7096cbe4c6bfd1fddc";
+    private const string ExplodingArrowsEnergyBonus = "ccca4a8e5d014a7a90e344c2c15b4595";
+
+    /// <summary>The energy blasts' damage bonus in place of a physical blast's.</summary>
+    private static ContextValue EnergyBonus(ContextValue physical) =>
+        physical?.m_CustomProperty?.deserializedGuid.ToString() == ExplodingArrowsPhysicalBonus
+            ? new ContextValue
+            {
+                ValueType = physical.ValueType,
+                m_CustomProperty = BlueprintCore.Utils.BlueprintTool.GetRef<BlueprintUnitPropertyReference>(ExplodingArrowsEnergyBonus),
+            }
+            : ContextValues.Rank(Kingmaker.Enums.AbilityRankType.DamageBonus);
 
     /// <summary>The damage bonus rank (Con) is halved, as on energy blasts.</summary>
     private static void HalveConBonus(BlueprintScriptableObject blueprint)
