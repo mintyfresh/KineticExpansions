@@ -151,7 +151,7 @@ internal static class AcidComposites
     /// Blue Flame's Wall spawns a different area while Pure Flame is active; acid has no Pure Flame, so the
     /// copied Wall always spawns its normal area.
     /// </summary>
-    private static void DropPureFlame(BuiltBlast blast)
+    internal static void DropPureFlame(BuiltBlast blast)
     {
         if (blast == null || !blast.Variants.TryGetValue(InfusionKey.Wall, out var wall))
         {

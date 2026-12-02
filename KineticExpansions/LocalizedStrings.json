@@ -738,5 +738,29 @@
   {
     "Key": "Earth.BlastSelection.Description",
     "enGB": "A geokineticist can select either earth blast or noxious blast as her simple blast. She gains one of them when she first selects earth, and must select earth again with expanded element to gain the other."
+  },
+  {
+    "Key": "Miasma.Name",
+    "enGB": "Miasma Blast"
+  },
+  {
+    "Key": "Miasma.Description",
+    "enGB": "Elements: air and earth\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, noxious blast\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}\nYou whip toxic dust into a choking cloud around a single foe. The target and every enemy within 5 feet of it must each succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be poisoned by your noxious poison. A creature attempts this saving throw only once per blast."
+  },
+  {
+    "Key": "Miasma.Blade.Name",
+    "enGB": "Miasma Blast — Kinetic Blade"
+  },
+  {
+    "Key": "Venom.Name",
+    "enGB": "Venom Blast"
+  },
+  {
+    "Key": "Venom.Description",
+    "enGB": "Elements: acid and earth\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: acid blast, noxious blast\nBlast Type: energy\nDamage: half {g|Encyclopedia:Energy_Damage}acid{/g}, half {g|Encyclopedia:Damage_Type}piercing{/g}\nYou spit a stream of caustic venom at a single foe. The target must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} with a –2 {g|Encyclopedia:Penalty}penalty{/g} or be poisoned by your noxious poison."
+  },
+  {
+    "Key": "Venom.Blade.Name",
+    "enGB": "Venom Blast — Kinetic Blade"
   }
 ]

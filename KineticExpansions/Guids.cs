@@ -344,4 +344,12 @@ internal static class Guids
     public const string NoxiousSphereProjectile = "98ddd5254ca54d6fbc573595f13b786a";
     public const string EarthBlastSelection = "2e358c13de47474c966021746820886a";
     public const string MetalGrantFeature = "efd40137ab414a67bb5ea74e21299447";
+    public const string MiasmaBlastBase = "b6445eb336e54717ac805f7d67d06c27";
+    public const string MiasmaBlastFeature = "dc399d4491314b9b9b58f8cb3ebc4970";
+    public const string MiasmaKineticBladeFeature = "a14ac2f7a8904b4da040493afd44fa46";
+    public const string MiasmaProjectile = "e44f01100dbd494e9fd94bf15709f572";
+    public const string MiasmaLineProjectile = "7c1aa2238fd04b8399ef9c356ebca961";
+    public const string VenomBlastBase = "7df99cab7d0b43c499aad6dec42b4e3c";
+    public const string VenomBlastFeature = "f45b2225411f4013a6624ddbc3aaed43";
+    public const string VenomKineticBladeFeature = "84b54124b4c448df96f04b41713f1f8b";
 }

@@ -72,6 +72,33 @@ internal static class DamageRewrite
             ? new[] { Halved(WithEnergy(action, first)), Halved(WithEnergy(action, second)) }
             : new[] { action };
 
+    /// <summary>
+    /// Whole energy <paramref name="from"/> damage splits into an energy half (<paramref name="energy"/>) and a
+    /// physical half (<paramref name="form"/>), on the same dice and bonus: an energy composite with a physical
+    /// half, such as Venom (acid and piercing).
+    /// </summary>
+    public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> SplitPhysical(DamageEnergyType from, DamageEnergyType energy, Kingmaker.Enums.Damage.PhysicalDamageForm form) =>
+        action => IsEnergy(action, from)
+            ? new[] { Halved(WithEnergy(action, energy)), Halved(WithPhysical(action, form)) }
+            : new[] { action };
+
+    /// <summary>A copy of the action dealing physical damage of this form. The original is never changed.</summary>
+    public static ContextActionDealDamage WithPhysical(ContextActionDealDamage action, Kingmaker.Enums.Damage.PhysicalDamageForm form)
+    {
+        var copy = ElementCloner.Clone(action);
+        copy.DamageType = new DamageTypeDescription
+        {
+            Type = DamageType.Physical,
+            Common = action.DamageType.Common,
+            Physical = new DamageTypeDescription.PhysicalData { Form = form },
+        };
+        return copy;
+    }
+
+    /// <summary>Every physical action becomes this form (for example piercing only); energy actions are unchanged.</summary>
+    public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> PhysicalForm(Kingmaker.Enums.Damage.PhysicalDamageForm form) =>
+        action => new[] { action.DamageType?.Type == DamageType.Physical ? WithPhysical(action, form) : action };
+
     /// <summary>Applies two rewrites in turn.</summary>
     public static Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> Then(
         this Func<ContextActionDealDamage, IEnumerable<ContextActionDealDamage>> first,
