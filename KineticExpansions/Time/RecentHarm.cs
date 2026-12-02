@@ -103,8 +103,13 @@ internal static class RecentHarm
 
     internal static void TurnStarted(UnitEntityData unit)
     {
+        // Only once the Chirurgeon built its feature; otherwise every turn start would retry the lookup.
+        if (!Main.ChirurgeonReady)
+        {
+            return;
+        }
         restorativeBlast ??= BlueprintTool.Get<BlueprintFeature>(Guids.RestorativeBlastFeature);
-        if (!unit.Descriptor.HasFact(restorativeBlast))
+        if (restorativeBlast == null || !unit.Descriptor.HasFact(restorativeBlast))
         {
             return;
         }
@@ -137,6 +142,17 @@ internal static class RecentHarm
         }
     }
 
+    /// <summary>
+    /// An area is unloading: drop its expired records, then stop tracking creatures that stay behind (their records
+    /// are saved with the area and tracked again when it loads, through OnPostLoad). The party travels on.
+    /// </summary>
+    internal static void AreaUnloading()
+    {
+        Sweep(force: true);
+        var party = Game.Instance.Player?.PartyAndPets;
+        tracked.RemoveWhere(u => party == null || !party.Contains(u));
+    }
+
     /// <summary>Drops every record with nothing worth keeping. Before each save, and at most once a round otherwise.</summary>
     internal static void Sweep(bool force = false)
     {
@@ -166,7 +182,7 @@ internal static class RecentHarm
 /// for the session. A rule nested inside another on the same creature counts once, by itself.
 /// </summary>
 internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage>, IGlobalRulebookHandler<RuleHealDamage>, ITurnBasedModeHandler,
-    IUnitNewCombatRoundHandler, IUnitCombatHandler
+    IUnitNewCombatRoundHandler, IUnitCombatHandler, IAreaHandler
 {
     // Frames per creature for rules in progress; an entry is removed as soon as its stack empties.
     private readonly Dictionary<UnitEntityData, Stack<DamageFrame>> frames = new();
@@ -256,6 +272,18 @@ internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage
     }
 
     public void HandleUnitLeaveCombat(UnitEntityData unit) => RecentHarm.Sweep();
+
+    // Leaving an area: no rule in progress can finish, so in-progress frames (left behind if a rule's last step
+    // was ever skipped) are dropped, and the area's creatures are no longer held.
+    public void OnAreaBeginUnloading()
+    {
+        frames.Clear();
+        RecentHarm.AreaUnloading();
+    }
+
+    public void OnAreaDidLoad()
+    {
+    }
 }
 
 /// <summary>
