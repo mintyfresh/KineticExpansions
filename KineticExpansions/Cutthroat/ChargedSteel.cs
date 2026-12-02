@@ -14,6 +14,7 @@ using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Class.Kineticist;
 using Kingmaker.UnitLogic.Commands.Base;
+using Kingmaker.UnitLogic.Mechanics;
 using Kingmaker.UnitLogic.Mechanics.Actions;
 using Kingmaker.UnitLogic.Mechanics.Components;
 
@@ -95,7 +96,7 @@ internal static class ChargedSteel
         Main.Log.Log($"Kinetic Cutthroat: Charged Steel for {built} blasts" + (failed > 0 ? $", {failed} failed" : ""));
     }
 
-    /// <summary>One blast's charged-damage copies, buff and toggle. False when the blast has no blade version.</summary>
+    /// <summary>One blast's charged-damage copy, buff and toggle. False when the blast has no blade version.</summary>
     private static bool BuildBlast(BlueprintAbility blast)
     {
         var variants = blast.GetComponent<AbilityVariants>()?.Variants.Where(v => v != null).ToList() ?? new List<BlueprintAbility>();
@@ -107,12 +108,10 @@ internal static class ChargedSteel
         int blastBurn = PlainBlastBurn(variants);
         string source = blast.AssetGuid.ToString();
         string main = DerivedGuids.Of("Cutthroat.ChargedDamage", source);
-        string off = DerivedGuids.Of("Cutthroat.ChargedDamageOffHand", source);
         string toggle = DerivedGuids.Of("Cutthroat.ChargedSteelToggle", source);
         string buff = DerivedGuids.Of("Cutthroat.ChargedSteelBuff", source);
 
-        ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false, blastBurn);
-        ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true, blastBurn);
+        ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", blastBurn);
 
         // "Charged Steel: Temporal Blast", for both the toggle and the effect it applies, so each names its blast.
         var name = LocalizationTool.CreateString($"Cutthroat.ChargedSteelToggle.{blast.name}",
@@ -125,8 +124,7 @@ internal static class ChargedSteel
             .AddComponent(new ChargedSteelStrike
             {
                 m_Blast = blast.ToReference<BlueprintAbilityReference>(),
-                m_MainHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(main),
-                m_OffHandDamage = BlueprintTool.GetRef<BlueprintAbilityReference>(off),
+                m_Damage = BlueprintTool.GetRef<BlueprintAbilityReference>(main),
             })
             .Configure();
 
@@ -172,35 +170,32 @@ internal static class ChargedSteel
     }
 
     /// <summary>
-    /// A copy of a blast's blade-damage ability for Charged Steel: the weapon already dealt its own damage, so
-    /// the copy doesn't add the weapon's damage modifiers again; the off-hand copy rolls half the dice.
+    /// A copy of a blast's blade-damage ability for Charged Steel, cast with a sneak attack's dice. The copy has
+    /// no damage-dice rank config: ChargedSteelStrike sets the dice on each cast's context, and metamagic still
+    /// scales them because the damage reads that rank. It adds no flat bonus (sneak dice get none), and crits
+    /// don't multiply it (the dice aren't precision but aren't weapon damage either). The weapon already dealt
+    /// its own damage, so the copy doesn't add the weapon's damage modifiers again.
     /// </summary>
-    private static void ChargedDamage(BlueprintAbility bladeDamage, BlueprintAbility blast, string guid, string name, bool offHand, int blastBurn)
+    private static void ChargedDamage(BlueprintAbility bladeDamage, BlueprintAbility blast, string guid, string name, int blastBurn)
     {
         var ability = AbilityConfigurator.New(name, guid)
             .CopyFrom(bladeDamage, (Predicate<BlueprintComponent>)(_ => false))
             .SetParent(blast);
         foreach (var source in bladeDamage.ComponentsArray.Where(c => c != null))
         {
+            if (source is ContextRankConfig { m_Type: AbilityRankType.DamageDice })
+            {
+                continue;
+            }
             var component = ElementCloner.Clone(source);
             if (component is AbilityEffectRunAction run)
             {
                 foreach (var dealDamage in DamageActions(run.Actions))
                 {
                     dealDamage.UseWeaponDamageModifiers = false;
+                    dealDamage.IgnoreCritical = true;
+                    dealDamage.Value.BonusValue = new ContextValue { ValueType = ContextValueType.Simple, Value = 0 };
                 }
-            }
-            if (offHand && component is ContextRankConfig rank && rank.m_Type == AbilityRankType.DamageDice)
-            {
-                var (progression, step) = CutthroatMath.OffHandRankStep(
-                    rank.m_Progression == ContextRankProgression.MultiplyByModifier, rank.m_StepLevel);
-                rank.m_Progression = progression switch
-                {
-                    OffHandProgression.Div2 => ContextRankProgression.Div2,
-                    OffHandProgression.AsIs => ContextRankProgression.AsIs,
-                    _ => ContextRankProgression.MultiplyByModifier,
-                };
-                rank.m_StepLevel = step;
             }
             // The copy costs what the blast costs, so the game's burn pipeline (substance infusions, composite
             // specialization, Opportunist's Flow) prices a charged hit like the blast itself.
