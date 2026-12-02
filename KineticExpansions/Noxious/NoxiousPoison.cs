@@ -116,7 +116,15 @@ public class ApplyNoxiousPoison : ContextAction
         // The save's reason is the poison's own context (tagged Poison), so bonuses against poison apply.
         // A −2 penalty on the save is a +2 to its DC.
         var poisonContext = Context.CloneFor(buff, target.Descriptor);
-        var save = Context.TriggerRule(new RuleSavingThrow(target, SavingThrowType.Fortitude, Context.Params.DC - SavePenalty) { Reason = poisonContext });
+        // An immune creature makes no save, as against a poison spell: ask the game first whether the poison
+        // could land (the buff and spell descriptor immunity checks, with Ascendant Element (Poison) applied).
+        var canApply = Rulebook.Trigger(new RuleCanApplyBuff(target, buff, poisonContext, duration: null));
+        if (!canApply.CanApply || canApply.Immunity
+            || (target.Get<Kingmaker.UnitLogic.Parts.UnitPartSpellResistance>()?.IsImmune(poisonContext, spellDescriptorOnly: true) ?? false))
+        {
+            return;
+        }
+        var save =Context.TriggerRule(new RuleSavingThrow(target, SavingThrowType.Fortitude, Context.Params.DC - SavePenalty) { Reason = poisonContext });
         if (save.IsPassed)
         {
             return;

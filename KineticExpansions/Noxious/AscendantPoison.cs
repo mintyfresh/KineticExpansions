@@ -55,7 +55,7 @@ internal static class AscendantPoison
     internal static class SpellImmunityPatch
     {
         [HarmonyPostfix]
-        private static void Postfix(UnitPartSpellResistance.SpellImmunity immunity, AbilityData abilityData, UnitEntityData caster,
+        private static void Postfix(UnitPartSpellResistance __instance, UnitPartSpellResistance.SpellImmunity immunity, AbilityData abilityData, UnitEntityData caster,
             SpellDescriptor? contextDescriptors, BlueprintAbility directBlueprint, ref bool __result)
         {
             if (!__result || immunity.Type != SpellImmunityType.SpellDescriptor)
@@ -63,7 +63,8 @@ internal static class AscendantPoison
                 return;
             }
             var effect = contextDescriptors ?? (directBlueprint ?? abilityData?.Blueprint)?.SpellDescriptor ?? SpellDescriptor.None;
-            if (Bypasses(immunity.SpellDescriptor, effect, caster))
+            // As the game does, immunities the target currently has switched off don't count.
+            if (Bypasses(immunity.SpellDescriptor & ~__instance.IgnoreSpellDescriptorImmunities, effect, caster))
             {
                 __result = false;
             }
