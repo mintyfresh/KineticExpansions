@@ -21,6 +21,8 @@
     <Compile Include="../KineticExpansions/Acid/AcidInfusionTable.cs" Link="Linked/AcidInfusionTable.cs" />
     <Compile Include="../KineticExpansions/Noxious/NoxiousMath.cs" Link="Linked/NoxiousMath.cs" />
     <Compile Include="../KineticExpansions/Noxious/NoxiousInfusionTable.cs" Link="Linked/NoxiousInfusionTable.cs" />
+    <Compile Include="../KineticExpansions/Time/TimeMath.cs" Link="Linked/TimeMath.cs" />
+    <Compile Include="../KineticExpansions/Time/TimeInfusionTable.cs" Link="Linked/TimeInfusionTable.cs" />
   </ItemGroup>
 
   <ItemGroup>
