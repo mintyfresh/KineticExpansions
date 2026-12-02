@@ -29,7 +29,7 @@ internal static class TimeComposites
             Guids.ParadoxBlastBase, Guids.ParadoxBlastFeature, Guids.ParadoxKineticBladeFeature,
             TimeBlasts.EnergyToDirect(DamageEnergyType.Fire), TimeVisuals.Projectiles, TimeVisuals.Assets) with { Rider = TimeRiders.Stagger });
         AcidComposites.DropPureFlame(paradox);
-        ConfigureExpandedElement();
+        ConfigureExpandedElement(offered: paradox != null);
 
         // Withering (with fire): half fire (with its Con/2), half untyped (dice only); Fortitude or fatigued. Tagged
         // fire, as Magma and Steam are, so Fire's Fury and Elemental Focus (Fire) apply; fire immunity is energy
@@ -106,7 +106,8 @@ internal static class TimeComposites
     private const string SecondaryElementFire = "caa7edca64af1914d9e14785beb6a143";
     private const string ThirdElementFire = "56e2fc3abed8f2247a621ac37e75f303";
 
-    private static void ConfigureExpandedElement()
+    /// <param name="offered">Whether Expanded Element (Time) can be chosen: only when Paradox, what it grants, was built.</param>
+    private static void ConfigureExpandedElement(bool offered)
     {
         var map = new Dictionary<string, string>
         {
@@ -130,6 +131,11 @@ internal static class TimeComposites
                 .ToArray();
             Time.SetText(element, "Time.Focus.Name", "Time.Focus.Description");
             BlueprintCopier.Finish(element);
+        }
+        if (!offered)
+        {
+            Main.Log.Warning("Time: Paradox Blast is missing, so Expanded Element (Time) isn't offered");
+            return;
         }
         Time.MakeSelectable.Add(() =>
         {

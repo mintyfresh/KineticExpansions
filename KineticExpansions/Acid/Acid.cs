@@ -46,7 +46,15 @@ internal static class Acid
         // Last, once everything above succeeded: acid becomes selectable.
         FeatureSelectionConfigurator.For(ElementalFocusSelection).AddToAllFeatures(Guids.AcidFocus).Configure();
         FeatureSelectionConfigurator.For(KnightFocusSelection).AddToAllFeatures(Guids.AcidKnightFocus).Configure();
-        AcidComposites.AddToElementSelections();
+        // Expanded Element (Acid) only when Caustic, what it grants, was built.
+        if (AcidBlasts.Built.ContainsKey(AcidBlastKey.Caustic))
+        {
+            AcidComposites.AddToElementSelections();
+        }
+        else
+        {
+            Main.Log.Warning("Acid: Caustic Blast is missing, so Expanded Element (Acid) isn't offered");
+        }
         FeatureSelectionConfigurator.For(ExpandedDefense).AddToAllFeatures(Guids.CausticHide).Configure();
         AcidBonusFeats.AddToSelections();
         AddToUiGroup(Guids.AcidFocus, Guids.AcidKnightFocus, Guids.AcidSecondaryElement, Guids.AcidThirdElement);
