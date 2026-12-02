@@ -3,6 +3,7 @@ using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.Root;
 using Kingmaker.Enums;
+using Kingmaker.EntitySystem.Entities;
 using Kingmaker.Items;
 using Kingmaker.PubSubSystem;
 using Kingmaker.RuleSystem;
@@ -25,7 +26,9 @@ namespace KineticExpansions.Cutthroat;
 /// Charged Steel, on a blast's toggle buff: a sneak attack with a qualifying light weapon (either hand) deals
 /// its sneak dice as the active blast's damage instead of precision damage. When the game adds the sneak dice
 /// to a hit (RulePrepareDamage), they're removed from the weapon damage and the blast's charged-damage copy is
-/// cast with that many d6. Every sneak chunk counts, so extra dice from feats, other classes and features that
+/// cast with that many d6. As Kinetic Blade does, the hit then shows as one damage line: the weapon's own damage
+/// pieces move into the blast's damage, and the emptied weapon damage is kept out of the combat log. Every
+/// sneak chunk counts, so extra dice from feats, other classes and features that
 /// add their own sneak damage are converted too. Only the first charged sneak attack of each attack action
 /// is cast as converted from the blast, which is what lets substance infusion effects fire; metakinesis
 /// matches through the copy's parent, so it applies to every cast. Attacks of opportunity are charged only
@@ -48,6 +51,13 @@ public class ChargedSteelStrike
 
         [JsonIgnore]
         public bool SubstanceUsed;
+
+        /// <summary>The weapon's damage pieces waiting to join the blast's damage on this target.</summary>
+        [JsonIgnore]
+        public UnitEntityData PendingTarget;
+
+        [JsonIgnore]
+        public List<BaseDamage> PendingDamage;
     }
 
     public BlueprintAbilityReference m_Blast;
@@ -101,13 +111,32 @@ public class ChargedSteelStrike
 
     public void OnEventDidTrigger(RulePrepareDamage evt)
     {
-        // Only the weapon attack's own damage, whose reason is the attack itself. The blast's damage (reason: the
-        // ability) can also carry a sneak chunk, from items such as the Necklace of Double Crosses that add sneak
-        // damage to anything tagged with the weapon; converting that would cast the blast again, endlessly.
-        // Fake rules are the game's damage predictions and must not spend burn or cast.
+        // Fake rules are the game's damage predictions and must not spend burn, cast or move damage.
+        if (evt.ParentRule.IsFake)
+        {
+            return;
+        }
+        // The blast's own damage: the weapon's damage pieces join it, so the hit is one damage line. It never
+        // converts again: items such as the Necklace of Double Crosses add sneak damage to anything tagged with the
+        // weapon, and converting that would cast the blast again, endlessly.
+        if (evt.ParentRule.SourceAbility != null)
+        {
+            if (evt.ParentRule.SourceAbility == m_Damage.Get() && Data.PendingDamage != null && evt.Target == Data.PendingTarget)
+            {
+                foreach (var piece in Data.PendingDamage)
+                {
+                    evt.Add(piece);
+                }
+                Data.PendingDamage = null;
+                Data.PendingTarget = null;
+            }
+            return;
+        }
+        // Only the weapon attack's own damage: its reason is the attack, and it comes from no ability. (The blast's
+        // damage copies the attack roll's reason, so the reason alone doesn't tell them apart.)
         var attack = evt.ParentRule.Reason?.Rule as RuleAttackWithWeapon;
         var bundle = evt.ParentRule.m_DamageBundle;
-        if (attack == null || evt.ParentRule.IsFake || bundle == null || !bundle.Any(d => d.Sneak))
+        if (attack == null || bundle == null || !bundle.Any(d => d.Sneak))
         {
             return;
         }
@@ -155,18 +184,26 @@ public class ChargedSteelStrike
 
         // Every sneak chunk: the main one (all sneak attack stat dice, from any source) and any separate ones.
         int dice = bundle.Where(d => d.Sneak).Sum(d => d.Dice.ModifiedValue.Rolls);
+        // Staged before the cast: the blast's damage may be prepared inside it.
+        Data.PendingTarget = evt.Target;
+        Data.PendingDamage = bundle.Where(d => !d.Sneak).ToList();
         var rule = new RuleCastSpell(data, evt.Target);
         rule.Context[AbilityRankType.DamageDice] = dice;
         var cast = Rulebook.Trigger(rule);
         if (!cast.Success || cast.Result == null)
         {
-            // Nothing was cast, so the sneak dice stay precision damage and no burn is taken.
+            // Nothing was cast, so the hit stays an ordinary weapon hit with precision sneak dice and no burn.
+            Data.PendingDamage = null;
+            Data.PendingTarget = null;
             Skip(attack, "the blast couldn't be cast on the target");
             return;
         }
         cast.Result.Context.AttackRoll = attack.AttackRoll;
-        // The weapon damage is calculated after this rule returns, so removing the dice now still takes them off.
-        bundle.Remove(d => d.Sneak);
+        // The weapon damage is calculated after this rule returns, so emptying it now still takes effect: the
+        // sneak dice became the blast's dice and the rest moved into the blast's damage. The empty weapon damage
+        // is kept out of the combat log.
+        bundle.Remove(_ => true);
+        evt.ParentRule.DisableBattleLogSelf = true;
         if (cost > 0)
         {
             int accepted = kineticist.AcceptBurn(cost, data);
