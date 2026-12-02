@@ -70,6 +70,7 @@ A new element whose kineticists, chronokineticists, bend the flow of time. Chose
 - **Temporal Blur:** attacks against you can miss, more often as you invest burn.
 - **Utility talents:** Foresight (bonus on initiative and AC against attacks of opportunity), Accelerate (haste yourself), Rewind (regain the hit points you lost since your last turn) and Spatial Rewind (Rewind also returns you to where you stood).
 - **Bonus feat:** Kineticist Bonus Feat — Time offers Dodge, Mobility, Combat Reflexes, Lightning Reflexes and Improved Initiative.
+- **Archetypes:** a Kinetic Cutthroat can charge its blades with time. Time deals no energy damage, so it pairs with no dragon for a Draconic Conduit, and it isn't a healing element for a Kinetic Chirurgeon.
 
 ## Requirements
 
