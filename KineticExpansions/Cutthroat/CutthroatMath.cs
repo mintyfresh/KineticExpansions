@@ -36,9 +36,12 @@ internal static class CutthroatMath
     public static bool QualifiesForChargedSteel(bool isLight, bool isNatural, bool isUnarmed, bool isKineticBlast) =>
         isLight && !isNatural && !isUnarmed && !isKineticBlast;
 
-    /// <summary>Burn a charged hit costs: the blast's burn (0 for simple blasts), once per round.</summary>
-    public static int ChargeCost(int blastBurnCost, bool alreadyPaidThisRound) =>
-        alreadyPaidThisRound ? 0 : Math.Max(0, blastBurnCost);
+    /// <summary>
+    /// Burn a charged sneak attack still owes this round: its full price (blast, metakinesis, and substance
+    /// infusions when it carries them) less what this round's charged casts already paid. A round pays for its
+    /// most expensive cast once, so turning on a substance infusion or metakinesis mid-round costs the difference.
+    /// </summary>
+    public static int ChargeCost(int total, int paidThisRound) => Math.Max(0, total - Math.Max(0, paidThisRound));
 
     /// <summary>Whether the cost fits within the burn the Cutthroat may still accept this round.</summary>
     public static bool CanCharge(int cost, int leftBurnThisRound) => cost <= leftBurnThisRound;

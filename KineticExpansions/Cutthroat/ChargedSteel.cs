@@ -53,8 +53,11 @@ internal static class ChargedSteel
             .SetIsClassFeature(true)
             .Configure();
 
+        // Its rank is the burn Charged Steel has paid this round.
         BuffConfigurator.New("ChargedSteelPaidBuff", Guids.ChargedSteelPaidBuff)
             .SetFlags(BlueprintBuff.Flags.HiddenInUi)
+            .SetStacking(StackingType.Rank)
+            .SetRanks(100)
             .Configure();
 
         BuffConfigurator.New("OpportunistsEdgeBuff", Guids.OpportunistsEdgeBuff)

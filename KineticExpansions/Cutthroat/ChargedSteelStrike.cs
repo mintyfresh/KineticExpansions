@@ -17,6 +17,7 @@ using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Buffs.Components;
 using Kingmaker.UnitLogic.Class.Kineticist;
 using Kingmaker.Utility;
+using Newtonsoft.Json;
 
 namespace KineticExpansions.Cutthroat;
 
@@ -33,18 +34,27 @@ namespace KineticExpansions.Cutthroat;
 /// </summary>
 [TypeId(Guids.TypeIdChargedSteelStrike)]
 public class ChargedSteelStrike
-    : UnitBuffComponentDelegate, IInitiatorRulebookHandler<RuleAttackWithWeapon>, IInitiatorRulebookHandler<RulePrepareDamage>
+    : UnitBuffComponentDelegate<ChargedSteelStrike.ActionData>, IInitiatorRulebookHandler<RuleAttackWithWeapon>,
+        IInitiatorRulebookHandler<RulePrepareDamage>
 {
+    /// <summary>
+    /// Per unit: the current attack action (an infusion's ability context, or the first weapon attack of a
+    /// sequence) and whether its substance infusions were already used. Not saved: an action never spans a save.
+    /// </summary>
+    public class ActionData
+    {
+        [JsonIgnore]
+        public object CurrentAction;
+
+        [JsonIgnore]
+        public bool SubstanceUsed;
+    }
+
     public BlueprintAbilityReference m_Blast;
     public BlueprintAbilityReference m_Damage;
 
     private static BlueprintBuff paidBuff;
     private static BlueprintBuff edgeBuff;
-
-    // The current attack action (an infusion's ability context, or the first weapon attack of a sequence)
-    // and whether its substance infusions were already used. Transient: an action never spans a save.
-    private object currentAction;
-    private bool substanceUsed;
 
     /// <summary>
     /// Switching Charged Steel on clears a kinetic blast from the auto-use slot. While a blast is auto-used,
@@ -74,10 +84,10 @@ public class ChargedSteelStrike
         {
             key = evt;
         }
-        if (key != null && key != currentAction)
+        if (key != null && key != Data.CurrentAction)
         {
-            currentAction = key;
-            substanceUsed = false;
+            Data.CurrentAction = key;
+            Data.SubstanceUsed = false;
         }
     }
 
@@ -91,9 +101,13 @@ public class ChargedSteelStrike
 
     public void OnEventDidTrigger(RulePrepareDamage evt)
     {
-        var attack = evt.ParentRule.AttackRoll?.RuleAttackWithWeapon ?? evt.ParentRule.Reason?.Rule as RuleAttackWithWeapon;
+        // Only the weapon attack's own damage, whose reason is the attack itself. The blast's damage (reason: the
+        // ability) can also carry a sneak chunk, from items such as the Necklace of Double Crosses that add sneak
+        // damage to anything tagged with the weapon; converting that would cast the blast again, endlessly.
+        // Fake rules are the game's damage predictions and must not spend burn or cast.
+        var attack = evt.ParentRule.Reason?.Rule as RuleAttackWithWeapon;
         var bundle = evt.ParentRule.m_DamageBundle;
-        if (attack == null || bundle == null || !bundle.Any(d => d.Sneak))
+        if (attack == null || evt.ParentRule.IsFake || bundle == null || !bundle.Any(d => d.Sneak))
         {
             return;
         }
@@ -117,11 +131,12 @@ public class ChargedSteelStrike
             return;
         }
 
-        bool substance = CutthroatMath.UseSubstance(attack.IsAttackOfOpportunity, substanceUsed);
+        bool substance = CutthroatMath.UseSubstance(attack.IsAttackOfOpportunity, Data.SubstanceUsed);
         var data = new AbilityData(m_Damage.Get(), Owner.Descriptor) { ConvertedFrom = substance ? blast.Data : null };
 
         // Priced through the game's burn pipeline (blast burn, metakinesis, substance infusions, reductions);
-        // a cast without substance infusions doesn't pay for them. Paid once per round.
+        // a cast without substance infusions doesn't pay for them. A round pays for its priciest cast once: the
+        // paid buff's rank holds what this round has paid.
         var burn = AbilityKineticist.CalculateAbilityBurnCost(data);
         int total = burn?.Total ?? 0;
         if (!substance && burn.HasValue)
@@ -130,33 +145,45 @@ public class ChargedSteelStrike
             total = CutthroatMath.PlainCost(total, Math.Max(0, b.InfusionBase + b.InfusionIncrease - b.InfusionDecrease));
         }
         paidBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.ChargedSteelPaidBuff);
-        int cost = CutthroatMath.ChargeCost(total, Owner.Buffs.HasFact(paidBuff));
-        if (cost > 0)
+        var paid = Owner.Buffs.GetBuff(paidBuff);
+        int cost = CutthroatMath.ChargeCost(total, paid?.Rank ?? 0);
+        if (cost > 0 && !CutthroatMath.CanCharge(cost, kineticist.LeftBurnThisRound))
         {
-            if (!CutthroatMath.CanCharge(cost, kineticist.LeftBurnThisRound))
-            {
-                Skip(attack, $"burn {cost} can't be paid ({kineticist.LeftBurnThisRound} left this round)");
-                return;
-            }
-            int accepted = kineticist.AcceptBurn(cost, data);
-            EventBus.RaiseEvent(Owner, (IKineticistAcceptBurnHandler h) => h.HandleKineticistAcceptBurn(kineticist, accepted, data));
-            Owner.Buffs.AddBuff(paidBuff, Context, 1.Rounds().Seconds);
+            Skip(attack, $"burn {cost} can't be paid ({kineticist.LeftBurnThisRound} left this round)");
+            return;
         }
 
         // Every sneak chunk: the main one (all sneak attack stat dice, from any source) and any separate ones.
         int dice = bundle.Where(d => d.Sneak).Sum(d => d.Dice.ModifiedValue.Rolls);
-        bundle.Remove(d => d.Sneak);
-
         var rule = new RuleCastSpell(data, evt.Target);
         rule.Context[AbilityRankType.DamageDice] = dice;
         var cast = Rulebook.Trigger(rule);
-        if (cast.Result != null)
+        if (!cast.Success || cast.Result == null)
         {
-            cast.Result.Context.AttackRoll = attack.AttackRoll;
+            // Nothing was cast, so the sneak dice stay precision damage and no burn is taken.
+            Skip(attack, "the blast couldn't be cast on the target");
+            return;
+        }
+        cast.Result.Context.AttackRoll = attack.AttackRoll;
+        // The weapon damage is calculated after this rule returns, so removing the dice now still takes them off.
+        bundle.Remove(d => d.Sneak);
+        if (cost > 0)
+        {
+            int accepted = kineticist.AcceptBurn(cost, data);
+            EventBus.RaiseEvent(Owner, (IKineticistAcceptBurnHandler h) => h.HandleKineticistAcceptBurn(kineticist, accepted, data));
+            if (paid == null)
+            {
+                paid = Owner.Buffs.AddBuff(paidBuff, Context, 1.Rounds().Seconds);
+                paid?.SetRank(cost);
+            }
+            else
+            {
+                paid.SetRank(paid.Rank + cost);
+            }
         }
         if (substance)
         {
-            substanceUsed = true;
+            Data.SubstanceUsed = true;
         }
         Main.Log.Log($"Charged Steel: {Owner.CharacterName} charged {dice}d6 sneak on {evt.Target.CharacterName} with " +
             $"{weapon.Blueprint.name} (substance {(substance ? "yes" : "no")}, burn {cost}, cast {(cast.Success ? "succeeded" : "failed")})");

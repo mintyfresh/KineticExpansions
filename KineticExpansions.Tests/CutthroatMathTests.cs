@@ -50,12 +50,14 @@ public class CutthroatMathTests
     }
 
     [Theory]
-    [InlineData(0, false, 0)]
-    [InlineData(2, false, 2)]
-    [InlineData(2, true, 0)]
-    public void ChargeCost_OncePerRound(int blastBurn, bool paid, int expected)
+    [InlineData(0, 0, 0)]
+    [InlineData(2, 0, 2)]
+    [InlineData(2, 2, 0)]
+    [InlineData(4, 2, 2)]
+    [InlineData(2, 4, 0)]
+    public void ChargeCost_PaysOnlyWhatThisRoundHasNotYetPaid(int total, int paidThisRound, int expected)
     {
-        Assert.Equal(expected, ChargeCost(blastBurn, paid));
+        Assert.Equal(expected, ChargeCost(total, paidThisRound));
     }
 
     [Theory]
