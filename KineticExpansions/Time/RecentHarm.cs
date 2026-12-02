@@ -178,7 +178,6 @@ internal static class RecentHarm
 internal sealed class RecentHarmListener : IGlobalRulebookHandler<RuleDealDamage>, IGlobalRulebookHandler<RuleHealDamage>, ITurnBasedModeHandler,
     IUnitNewCombatRoundHandler, IUnitCombatHandler, IAreaHandler
 {
-    // Frames per creature for rules in progress; an entry is removed as soon as its stack empties.
     // Rules in progress per creature (HarmFrames); an entry is removed as soon as it empties.
     private readonly Dictionary<UnitEntityData, HarmFrames> frames = new();
 
