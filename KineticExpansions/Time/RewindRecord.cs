@@ -24,7 +24,16 @@ public class RewindRecordData
     [JsonProperty] public float Y;
     [JsonProperty] public float Z;
     [JsonProperty] public string Area;
-    [JsonIgnore] public int DamageBefore;
+    // One frame per damage rule still in progress, so a hit nested inside another (an effect that
+    // damages the creature again while the first hit resolves) is counted once, by itself, not again by the outer hit.
+    [JsonIgnore] public Stack<DamageFrame> Frames = new();
+}
+
+/// <summary>One damage rule in progress: HP damage before it, and the HP lost to rules nested inside it.</summary>
+public class DamageFrame
+{
+    public int Before;
+    public int Nested;
 }
 
 /// <summary>
@@ -36,10 +45,28 @@ public class RewindRecordData
 public class RewindRecord : UnitFactComponentDelegate<RewindRecordData>, ITargetRulebookHandler<RuleDealDamage>,
     ITurnBasedUnitTurnEndedHandler, ITickEachRound
 {
-    public void OnEventAboutToTrigger(RuleDealDamage evt) => Data.DamageBefore = Owner.Damage;
+    public void OnEventAboutToTrigger(RuleDealDamage evt) => Data.Frames.Push(new DamageFrame { Before = Owner.Damage });
 
-    public void OnEventDidTrigger(RuleDealDamage evt) =>
-        Data.Recorded = TimeMath.AfterDamage(Data.Recorded, Owner.Damage - Data.DamageBefore);
+    public void OnEventDidTrigger(RuleDealDamage evt) => RecordFrame();
+
+    /// <summary>
+    /// This rule's own HP loss: the change since it started, less what rules nested inside it lost (already
+    /// recorded by them). The whole change counts as nested for the rule enclosing this one, if any.
+    /// </summary>
+    private void RecordFrame()
+    {
+        if (Data.Frames.Count == 0)
+        {
+            return;
+        }
+        var frame = Data.Frames.Pop();
+        int total = Owner.Damage - frame.Before;
+        Data.Recorded = TimeMath.AfterDamage(Data.Recorded, total - frame.Nested);
+        if (Data.Frames.Count > 0)
+        {
+            Data.Frames.Peek().Nested += total;
+        }
+    }
 
     public void HandleUnitTurnEnded(UnitEntityData unit)
     {
