@@ -32,7 +32,7 @@ internal static class BlastCloner
     /// </summary>
     public static readonly List<Func<BlastSpec, BlueprintAbility, BlueprintAbility, BlueprintAbility>> ExtraVariants = new();
 
-    private const string KineticBladeHideFeature = "4d39ccef7b5b2e9458e8599eae3c3be0";
+    internal const string KineticBladeHideFeature = "4d39ccef7b5b2e9458e8599eae3c3be0";
 
     public static BuiltBlast Build(BlastSpec spec)
     {
@@ -160,6 +160,8 @@ internal static class BlastCloner
             fact.m_Description = LocalizationTool.GetString(spec.DescriptionKey);
             fact.m_Icon = icon;
         }
+        // The blade damage names its blast in saving throws and the combat log (Kinetic Blade, Charged Steel).
+        variantCopies.First(v => v.Source == templateBladeDamage).Copy.m_DisplayName = LocalizationTool.GetString(spec.NameKey);
         toggleCopy.m_DisplayName = LocalizationTool.GetString(spec.BladeNameKey);
         foreach (var enchantment in enchantmentCopies)
         {

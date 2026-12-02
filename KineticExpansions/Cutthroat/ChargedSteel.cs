@@ -31,6 +31,7 @@ internal static class ChargedSteel
     private const string BurnFeature = "57e3577a0eb53294e9d7cc649d5239a3";
 
     private static readonly List<string> toggleBuffs = new();
+    private static readonly List<ChargedSteelToggleGrants.Grant> grants = new();
 
     /// <summary>Every Charged Steel toggle buff, for infusions that need Charged Steel active.</summary>
     public static IReadOnlyList<string> ToggleBuffs => toggleBuffs;
@@ -67,6 +68,7 @@ internal static class ChargedSteel
     {
         // Created early (Configure); the per-blast toggles are added here once every mod has added its blasts.
         var feature = FeatureConfigurator.For(Guids.ChargedSteelFeature);
+        grants.Clear();
 
         var blasts = BlueprintTool.Get<BlueprintFeature>(BurnFeature).GetComponent<AddKineticistPart>().Blasts.Where(b => b != null).ToList();
         int built = 0;
@@ -77,7 +79,7 @@ internal static class ChargedSteel
             // its own toggle. The toggle is granted last, so a failure never grants a half-built one.
             try
             {
-                if (BuildBlast(feature, blast))
+                if (BuildBlast(blast))
                 {
                     built++;
                 }
@@ -88,12 +90,13 @@ internal static class ChargedSteel
                 Main.Log.Warning($"Kinetic Cutthroat: no Charged Steel for {blast.name} ({blast.AssetGuid}): {e}");
             }
         }
+        feature.AddComponent(new ChargedSteelToggleGrants { m_Grants = grants.ToArray() });
         feature.Configure();
         Main.Log.Log($"Kinetic Cutthroat: Charged Steel for {built} blasts" + (failed > 0 ? $", {failed} failed" : ""));
     }
 
     /// <summary>One blast's charged-damage copies, buff and toggle. False when the blast has no blade version.</summary>
-    private static bool BuildBlast(FeatureConfigurator feature, BlueprintAbility blast)
+    private static bool BuildBlast(BlueprintAbility blast)
     {
         var variants = blast.GetComponent<AbilityVariants>()?.Variants.Where(v => v != null).ToList() ?? new List<BlueprintAbility>();
         var bladeDamage = variants.FirstOrDefault(v => v.GetComponent<AbilityDeliveredByWeapon>() != null);
@@ -101,7 +104,7 @@ internal static class ChargedSteel
         {
             return false;
         }
-        int blastBurn = variants.Select(v => v.GetComponent<AbilityKineticist>()?.BlastBurnCost ?? 0).DefaultIfEmpty(0).Max();
+        int blastBurn = PlainBlastBurn(variants);
         string source = blast.AssetGuid.ToString();
         string main = DerivedGuids.Of("Cutthroat.ChargedDamage", source);
         string off = DerivedGuids.Of("Cutthroat.ChargedDamageOffHand", source);
@@ -111,8 +114,12 @@ internal static class ChargedSteel
         ChargedDamage(bladeDamage, blast, main, $"ChargedSteelDamage{blast.name}", offHand: false, blastBurn);
         ChargedDamage(bladeDamage, blast, off, $"ChargedSteelOffHandDamage{blast.name}", offHand: true, blastBurn);
 
+        // "Charged Steel: Temporal Blast", for both the toggle and the effect it applies, so each names its blast.
+        var name = LocalizationTool.CreateString($"Cutthroat.ChargedSteelToggle.{blast.name}",
+            $"{LocalizationTool.GetString("Cutthroat.ChargedSteel.Name")}: {blast.Name}", tagEncyclopediaEntries: false);
+
         BuffConfigurator.New($"ChargedSteelBuff{blast.name}", buff)
-            .SetDisplayName("Cutthroat.ChargedSteel.Name")
+            .SetDisplayName(name)
             .SetDescription("Cutthroat.ChargedSteel.Description")
             .SetIcon(blast.Icon)
             .AddComponent(new ChargedSteelStrike
@@ -124,7 +131,7 @@ internal static class ChargedSteel
             .Configure();
 
         ActivatableAbilityConfigurator.New($"ChargedSteelToggle{blast.name}", toggle)
-            .SetDisplayName(blast.m_DisplayName)
+            .SetDisplayName(name)
             .SetDescription("Cutthroat.ChargedSteel.Description")
             .SetIcon(blast.Icon)
             .SetBuff(buff)
@@ -136,9 +143,32 @@ internal static class ChargedSteel
             .SetActivateWithUnitCommand(UnitCommand.CommandType.Free)
             .Configure();
 
-        feature.AddFeatureIfHasFact(checkedFact: source, feature: toggle);
+        grants.Add(new ChargedSteelToggleGrants.Grant
+        {
+            m_Blast = blast.ToReference<BlueprintUnitFactReference>(),
+            m_Toggle = BlueprintTool.GetRef<BlueprintUnitFactReference>(toggle),
+        });
         toggleBuffs.Add(buff);
         return true;
+    }
+
+    /// <summary>
+    /// The blast's own burn, read from its plain variant (no infusion): 0 for simple blasts, 2 for composites.
+    /// Other variants are unreliable: the game's Spindle variants store the infusion's cost as blast burn (2),
+    /// and some blade-damage variants of composites store 0.
+    /// </summary>
+    private static int PlainBlastBurn(List<BlueprintAbility> variants)
+    {
+        var plain = variants.FirstOrDefault(v =>
+        {
+            if (v.GetComponent<AbilityDeliveredByWeapon>() != null)
+            {
+                return false;
+            }
+            var shownWith = v.GetComponent<AbilityShowIfCasterHasFact>()?.m_UnitFact?.deserializedGuid.ToString();
+            return shownWith == null || shownWith == Blasts.BlastCloner.KineticBladeHideFeature;
+        });
+        return plain?.GetComponent<AbilityKineticist>()?.BlastBurnCost ?? 0;
     }
 
     /// <summary>

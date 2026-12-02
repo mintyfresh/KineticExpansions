@@ -246,6 +246,7 @@ internal static class Guids
     public const string OpportunistsEdgeBuff = "81365cc81fa14c3ea89869116562aa6d";
     public const string TypeIdChargedSteelStrike = "27f0346be63f4e6ab3d74826ee17b8f2";
     public const string TypeIdQualifyingWeaponRestriction = "19be602a4fcb4153b340211eb3fe897b";
+    public const string TypeIdChargedSteelToggleGrants = "7ab94a95f05449c898c2e1d6df24fe9a";
 
     // Cutthroat infusions
     public const string CutthroatFeintInfusion = "cadfde554a664350b0ae183e68c230c4";

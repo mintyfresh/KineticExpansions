@@ -71,6 +71,7 @@ One toggle per kinetic blast the Cutthroat knows, granted as the blast is learne
 - Substance infusions apply on hit. Damage type and spell resistance follow the blast.
 - Attacks of opportunity are never charged, except during Opportunist's Edge.
 - A blast with no blade version (for example one added by another mod) gets no Charged Steel toggle.
+- Turning a toggle on clears a kinetic blast from the auto-use slot. An auto-used blast replaces weapon attacks when you click an enemy, so Charged Steel would never get a hit.
 
 ### Precision Overflow
 

@@ -37,6 +37,26 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
     private static BlueprintBuff paidBuff;
     private static BlueprintBuff edgeBuff;
 
+    /// <summary>
+    /// Switching Charged Steel on clears a kinetic blast from the auto-use slot. While a blast is auto-used,
+    /// clicking an enemy casts the blast instead of attacking with the weapon, so Charged Steel never gets a hit.
+    /// </summary>
+    public override void OnActivate()
+    {
+        var autoUse = Owner.Brain.AutoUseAbility?.Blueprint;
+        if (autoUse != null && IsKineticBlast(autoUse))
+        {
+            Owner.Brain.AutoUseAbility = null;
+            Main.Log.Log($"Charged Steel: cleared {autoUse.name} from {Owner.CharacterName}'s auto-use slot");
+        }
+    }
+
+    private static bool IsKineticBlast(BlueprintAbility ability) =>
+        ability.GetComponent<AbilityKineticist>() != null
+        || (ability.Parent != null && ability.Parent.GetComponent<AbilityKineticist>() != null)
+        || (ability.GetComponent<Kingmaker.UnitLogic.Abilities.Components.AbilityVariants>()?.Variants
+            .Any(v => v != null && v.GetComponent<AbilityKineticist>() != null) ?? false);
+
     public void OnEventAboutToTrigger(RuleAttackWithWeapon evt)
     {
     }
@@ -44,19 +64,26 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
     public void OnEventDidTrigger(RuleAttackWithWeapon evt)
     {
         var weapon = evt.Weapon;
-        if (evt.AttackRoll == null || !evt.AttackRoll.IsHit || weapon == null || !ChargedSteel.Qualifies(weapon))
+        if (evt.AttackRoll == null || !evt.AttackRoll.IsHit || weapon == null)
         {
+            return;
+        }
+        if (!ChargedSteel.Qualifies(weapon))
+        {
+            Skip(evt, "not a light weapon");
             return;
         }
         edgeBuff ??= BlueprintTool.Get<BlueprintBuff>(Guids.OpportunistsEdgeBuff);
         if (evt.IsAttackOfOpportunity && !Owner.Buffs.HasFact(edgeBuff))
         {
+            Skip(evt, "attack of opportunity without Opportunist's Edge");
             return;
         }
         var kineticist = Owner.Get<UnitPartKineticist>();
         var blast = Owner.Descriptor.GetFact(m_Blast.Get()) as Ability;
         if (kineticist == null || blast == null)
         {
+            Skip(evt, kineticist == null ? "no kineticist part" : $"blast {m_Blast.Get()?.name} not known");
             return;
         }
 
@@ -73,6 +100,7 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
         {
             if (!CutthroatMath.CanCharge(cost, kineticist.LeftBurnThisRound))
             {
+                Skip(evt, $"burn {cost} can't be paid ({kineticist.LeftBurnThisRound} left this round)");
                 return;
             }
             int accepted = kineticist.AcceptBurn(cost, data);
@@ -84,7 +112,13 @@ public class ChargedSteelStrike : UnitBuffComponentDelegate, IInitiatorRulebookH
         {
             cast.Result.Context.AttackRoll = evt.AttackRoll;
         }
+        Main.Log.Log($"Charged Steel: {Owner.CharacterName} charged a {weapon.Blueprint.name} hit on {evt.Target.CharacterName} " +
+            $"with {damage.name} (burn {cost}, cast {(cast.Success ? "succeeded" : "failed")})");
     }
+
+    /// <summary>Logs why a qualifying hit wasn't charged, for play-test diagnosis.</summary>
+    private void Skip(RuleAttackWithWeapon evt, string reason) =>
+        Main.Log.Log($"Charged Steel: {Owner.CharacterName}'s {evt.Weapon.Blueprint.name} hit on {evt.Target.CharacterName} not charged: {reason}");
 }
 
 /// <summary>The Cutthroat's infusions need a weapon Charged Steel can charge in the primary hand.</summary>
