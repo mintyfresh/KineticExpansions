@@ -16,12 +16,12 @@ public enum OffHandProgression
 /// </summary>
 internal static class CutthroatMath
 {
-    /// <summary>Precision Overflow's sneak attack dice: 1.5 per point of burn, rounded down, capped at kineticist level.</summary>
-    public static int PrecisionDice(int burn, int kineticistLevel)
-    {
-        int b = Math.Max(0, burn);
-        return Math.Max(0, Math.Min(b + b / 2, kineticistLevel));
-    }
+    /// <summary>
+    /// Precision Overflow's sneak attack dice: one per point of burn, capped at a rogue's dice for the
+    /// Cutthroat's kineticist level (1 at 1st, +1 every two levels, 10 at 19th).
+    /// </summary>
+    public static int PrecisionDice(int burn, int kineticistLevel) =>
+        Math.Max(0, Math.Min(burn, (kineticistLevel + 1) / 2));
 
     /// <summary>Opportunist's Flow: the next infusion costs 1 less burn, 2 less from 11th level.</summary>
     public static int FlowDiscount(int kineticistLevel) => kineticistLevel >= 11 ? 2 : 1;
@@ -43,7 +43,15 @@ internal static class CutthroatMath
     /// <summary>Whether the cost fits within the burn the Cutthroat may still accept this round.</summary>
     public static bool CanCharge(int cost, int leftBurnThisRound) => cost <= leftBurnThisRound;
 
-    public static int OffHandDice(int mainHandDice) => Math.Max(0, mainHandDice) / 2;
+    /// <summary>
+    /// Whether a charged sneak attack carries the active substance infusions: only the first of each attack
+    /// action, and never an attack of opportunity.
+    /// </summary>
+    public static bool UseSubstance(bool isAttackOfOpportunity, bool substanceUsedThisAction) =>
+        !isAttackOfOpportunity && !substanceUsedThisAction;
+
+    /// <summary>The burn of a charged sneak attack without substance infusions: the total less its infusion part.</summary>
+    public static int PlainCost(int total, int infusionPart) => Math.Max(0, total - infusionPart);
 
     /// <summary>
     /// A rogue-level rank config's value for a Kinetic Cutthroat, whose kineticist levels count as rogue levels.

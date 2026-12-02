@@ -6,13 +6,17 @@ namespace KineticExpansions.Tests;
 public class CutthroatMathTests
 {
     [Theory]
-    [InlineData(0, 10, 0)]
-    [InlineData(1, 10, 1)]
-    [InlineData(2, 10, 3)]
-    [InlineData(5, 10, 7)]
-    [InlineData(8, 10, 10)]
-    [InlineData(8, 20, 12)]
-    public void PrecisionDice_OneAndAHalfPerBurnCappedAtLevel(int burn, int level, int expected)
+    [InlineData(0, 1, 0)]
+    [InlineData(1, 1, 1)]
+    [InlineData(3, 1, 1)]
+    [InlineData(2, 3, 2)]
+    [InlineData(5, 3, 2)]
+    [InlineData(4, 8, 4)]
+    [InlineData(6, 8, 4)]
+    [InlineData(9, 19, 9)]
+    [InlineData(20, 20, 10)]
+    [InlineData(-1, 5, 0)]
+    public void PrecisionDice_OnePerBurnCappedAtRogueDice(int burn, int level, int expected)
     {
         Assert.Equal(expected, PrecisionDice(burn, level));
     }
@@ -64,14 +68,19 @@ public class CutthroatMathTests
     }
 
     [Theory]
-    [InlineData(5, 2)]
-    [InlineData(10, 5)]
-    [InlineData(1, 0)]
-    [InlineData(0, 0)]
-    public void OffHandDice_HalfRoundedDown(int main, int expected)
-    {
-        Assert.Equal(expected, OffHandDice(main));
-    }
+    [InlineData(false, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, false)]
+    public void UseSubstance_FirstNonOpportunityAttackOnly(bool aoo, bool used, bool expected) =>
+        Assert.Equal(expected, UseSubstance(aoo, used));
+
+    [Theory]
+    [InlineData(3, 1, 2)]
+    [InlineData(2, 0, 2)]
+    [InlineData(1, 2, 0)]
+    public void PlainCost_DropsInfusionBurn(int total, int infusion, int expected) =>
+        Assert.Equal(expected, PlainCost(total, infusion));
 
     [Theory]
     [InlineData(false, 0, OffHandProgression.Div2, 0)]
