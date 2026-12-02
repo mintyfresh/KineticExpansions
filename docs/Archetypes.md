@@ -57,6 +57,7 @@ The Cutthroat channels blasts through light weapons held in both hands: its blas
 | 1 | Precision Overflow | Elemental Overflow (every level, including its 3rd-level bonus) |
 | 1 | Proficiency: dagger, kukri, short sword, starknife; Weapon Finesse as a bonus feat | Nothing (addition) |
 | 1 | Precision Training (counts as sneak attack for prerequisites) | Nothing (addition) |
+| 1 | Feint, as a bonus infusion | Nothing (addition) |
 | 2, 6, 10, 14, 18 | Rogue talent (advanced talents from 10) | Utility wild talent at those levels |
 
 ### Charged Steel
@@ -123,6 +124,7 @@ Opportunist's Edge lasts until the start of your next turn so it covers enemy tu
 - **Weapon Finesse** added at 1st level as a bonus feat, the same way rogues get it.
 - **Supercharge** is removed at 11 along with Gather Power, as Kinetic Sharpshooter does. Elemental Overflow's 3rd-level bonus is removed too, since Precision Overflow replaces Elemental Overflow at every level.
 - **Charged Steel converts sneak attack dice** instead of adding the blast to every light-weapon hit (play-test feedback, 2026-12-01: the old version was overpowered and its fantasy vague). The off hand no longer halves the blast; converted dice aren't precision and aren't multiplied by crits. Design: `docs/superpowers/specs/2026-12-01-cutthroat-sneak-charged-steel-design.md`.
+- **Feint** is granted at 1st level as a bonus infusion, so the Cutthroat has a burn source from 1st level. Its sneak dice come only from burn; without Feint, nothing gave burn before the 3rd-level infusion (play-test feedback, 2026-12-02).
 - **Precision Overflow** gives 1 sneak die per burn, capped at rogue dice for kineticist level (was 1.5 per burn, capped at kineticist level), as part of the same rework.
 - **Charged Steel burn** includes active metakinesis and, once per attack action, substance infusions, priced through the game's burn rules. The original spec only named composite burn. Composite burn is paid once per round, not per hit.
 - **Attacks of opportunity** are not charged by Charged Steel; only Opportunist's Edge charges them. This keeps Opportunist's Edge worth taking.

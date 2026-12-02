@@ -75,6 +75,9 @@ internal static class Cutthroat
             // Weapon Finesse at 1st level, granted the same way the rogue progression grants it.
             .AddToAddFeatures(1, GameRefs.WeaponFinesse)
             .AddToAddFeatures(1, Guids.CutthroatProficiencies, Guids.CutthroatSneakFlag, Guids.PrecisionOverflowFeature, Guids.OpportunistsFlowFeature, Guids.ChargedSteelFeature)
+            // Feint as a bonus infusion: the Cutthroat's sneak dice come only from burn, and without it nothing
+            // gives burn before the 3rd-level infusion.
+            .AddToAddFeatures(1, Guids.CutthroatFeintInfusion)
             .AddToAddFeatures(10, GameRefs.AdvanceTalents);
         foreach (int level in TalentLevels)
         {
