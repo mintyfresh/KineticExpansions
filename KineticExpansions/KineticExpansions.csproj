@@ -7,7 +7,7 @@
 		<AssemblyName>KineticExpansions</AssemblyName>
 		<RootNamespace>KineticExpansions</RootNamespace>
 		<Description>Kineticist archetypes for Pathfinder: Wrath of the Righteous</Description>
-		<Version>0.1.0</Version>
+		<Version>0.1.1</Version>
 		<LangVersion>latest</LangVersion>
 		<Nullable>disable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
