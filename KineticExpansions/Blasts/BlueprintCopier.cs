@@ -15,6 +15,9 @@ internal static class BlueprintCopier
 {
     private const BindingFlags Instance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
+    /// <summary>Every copy made so far, for passes over the mod's own blueprints.</summary>
+    public static readonly List<BlueprintScriptableObject> Created = new();
+
     /// <summary>
     /// A new blueprint with the source's data and deep-copied components (each kept by <paramref name="keep"/>).
     /// Runtime caches are not copied, so the copy computes its own. Call <see cref="Finish"/> once it is edited.
@@ -41,6 +44,7 @@ internal static class BlueprintCopier
                 if (field.Name == "IsPrerequisiteFor")
                 {
                     // What the source is a prerequisite for (fire's talents, say) isn't true of the copy.
+                    // PrerequisiteLinks fills in the copy's own.
                     value = Activator.CreateInstance(field.FieldType);
                 }
                 else if (value is System.Collections.IList list && !field.FieldType.IsArray)
@@ -63,6 +67,7 @@ internal static class BlueprintCopier
             .Select(c => ElementCloner.Clone(c))
             .ToArray());
         ResourcesLibrary.BlueprintsCache.AddCachedBlueprint(assetGuid, copy);
+        Created.Add(copy);
         return copy;
     }
 

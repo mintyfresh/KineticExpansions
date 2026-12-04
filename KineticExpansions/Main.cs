@@ -130,6 +130,8 @@ public static class Main
             {
                 Run("Kinetic Cutthroat discovery", Cutthroat.Cutthroat.ConfigureLate);
             }
+            // After every step, including the late ones, so each feature built so far is linked.
+            Run("Prerequisite links", PrerequisiteLinks.Run);
             BlueprintCheck.Run();
         }
     }

@@ -37,6 +37,10 @@ internal static class BlueprintCheck
         Main.Log.Log($"Blueprint check: {ok} ok, {missing} missing" + (skipped > 0 ? $", {skipped} skipped (KEE not installed)" : ""));
     }
 
+    /// <summary>The GUID of every named blueprint the mod creates.</summary>
+    internal static IEnumerable<string> ModGuids() =>
+        Constants(typeof(Guids)).Where(c => !c.Name.StartsWith("TypeId")).Select(c => c.Guid);
+
     private static IEnumerable<(string Owner, string Name, string Guid, bool NeedsKee)> Constants(Type type) =>
         type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)
             .Where(f => f.IsLiteral && f.FieldType == typeof(string))
