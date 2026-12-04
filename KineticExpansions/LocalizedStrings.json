@@ -437,7 +437,7 @@
   },
   {
     "Key": "Cutthroat.Archetype.Description",
-    "enGB": "Kinetic cutthroats channel their elemental power through blades held close. Their blasts don't fly; they wait in the wounds the cutthroat opens where a foe is weakest, and the more power she burns, the more of it pours into each sneak attack."
+    "enGB": "A kinetic cutthroat fights with a light blade in each hand, channeling her element into the wounds she opens. Many learn their craft on the streets long before they understand their power."
   },
   {
     "Key": "Cutthroat.Proficiencies.Name",
@@ -577,7 +577,7 @@
   },
   {
     "Key": "Caustic.Description",
-    "enGB": "Element: acid\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (acid), expanded element (acid)\nBlast Type: energy\nDamage: {g|Encyclopedia:Energy_Damage}acid{/g}\nYou unleash a torrent of concentrated acid that dissolves a single foe's defenses. After the blast deals its damage, the target's resistance to every type of {g|Encyclopedia:Energy_Damage}energy damage{/g} is reduced by 5 until the end of your next turn. At 15th level, the reduction increases to 10. This can't reduce a resistance below 0, and it doesn't affect immunity."
+    "enGB": "Element: acid\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (acid), expanded element (acid)\nBlast Type: energy\nDamage: {g|Encyclopedia:Energy_Damage}acid{/g}\nYou unleash a torrent of concentrated acid at a single foe. Until the end of your next turn, the target's {g|Encyclopedia:Energy_Resistance}resistance{/g} to every type of energy is reduced by 5, or by 10 at 15th level."
   },
   {
     "Key": "Caustic.Blade.Name",
@@ -733,7 +733,7 @@
   },
   {
     "Key": "Noxious.Description",
-    "enGB": "Element: earth\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}\nYou fling a spray of toxic dust and splinters at a single foe. This blast deals damage as an energy blast: it adds half your Constitution modifier rather than your full modifier and 1 per die. A creature damaged by the blast must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be poisoned, taking 1 point of {g|Encyclopedia:Constitution}Constitution{/g} {g|Encyclopedia:AbilityDamage}damage{/g} each {g|Encyclopedia:Combat_Round}round{/g} for 3 rounds. A successful save ends the poison. Another hit resets it to 3 rounds instead of stacking."
+    "enGB": "Element: earth\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}, as an energy blast\nYou fling a spray of toxic dust and splinters at a single foe. The target must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or take 1 point of {g|Encyclopedia:Constitution}Constitution{/g} {g|Encyclopedia:AbilityDamage}damage{/g} each {g|Encyclopedia:Combat_Round}round{/g} for 3 rounds."
   },
   {
     "Key": "Noxious.Blade.Name",
@@ -753,7 +753,7 @@
   },
   {
     "Key": "Miasma.Description",
-    "enGB": "Elements: air and earth\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, noxious blast\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}\nYou whip toxic dust into a choking cloud around a single foe. The target and every enemy within 5 feet of it must each succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be poisoned by your noxious poison. A creature attempts this saving throw only once per blast."
+    "enGB": "Elements: air and earth\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: air blast, noxious blast\nBlast Type: physical\nDamage: {g|Encyclopedia:Damage_Type}piercing{/g}\nYou whip toxic dust into a choking cloud around a single foe. The target and every enemy within 5 feet of it must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be poisoned by your noxious poison."
   },
   {
     "Key": "Miasma.Blade.Name",
@@ -785,7 +785,7 @@
   },
   {
     "Key": "Temporal.Description",
-    "enGB": "Element: time\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: energy\nDamage: untyped\nYou unravel a moment of a single foe's time. This blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} or {g|Encyclopedia:Damage_Reduction}damage reduction{/g}, but it doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionSlowed}slowed{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
+    "enGB": "Element: time\nType: simple blast\nLevel: —\nBurn: 0\nBlast Type: energy\nDamage: untyped, no {g|Encyclopedia:Constitution}Constitution{/g} bonus\nYou unravel a moment of a single foe's time. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionSlowed}slowed{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
   },
   {
     "Key": "Temporal.Blade.Name",
@@ -821,7 +821,7 @@
   },
   {
     "Key": "Paradox.Description",
-    "enGB": "Element: time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (time), expanded element (time)\nBlast Type: energy\nDamage: untyped\nYou strike a single foe with a moment that contradicts itself. This blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} or {g|Encyclopedia:Damage_Reduction}damage reduction{/g}, but it doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionStaggered}staggered{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
+    "enGB": "Element: time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: primary element (time), expanded element (time)\nBlast Type: energy\nDamage: untyped, no {g|Encyclopedia:Constitution}Constitution{/g} bonus\nYou strike a single foe with a moment that contradicts itself. The target must succeed at a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} or be {g|ConditionStaggered}staggered{/g} for 1 {g|Encyclopedia:Combat_Round}round{/g}."
   },
   {
     "Key": "Paradox.Blade.Name",
@@ -833,7 +833,7 @@
   },
   {
     "Key": "Withering.Description",
-    "enGB": "Elements: fire and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, temporal blast\nBlast Type: energy\nDamage: half {g|Encyclopedia:Energy_Damage}fire{/g}, half untyped\nYou age a single foe in an instant with years of heat. The untyped half of this blast's damage can't be reduced by {g|Encyclopedia:Energy_Resistance}resistance{/g} and doesn't add your {g|Encyclopedia:Constitution}Constitution{/g} modifier. The target must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be {g|ConditionFatigued}fatigued{/g} for 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
+    "enGB": "Elements: fire and time\nType: composite blast\nLevel: —\nBurn: 2\nPrerequisites: fire blast, temporal blast\nBlast Type: energy\nDamage: half {g|Encyclopedia:Energy_Damage}fire{/g}, half untyped\nYou age a single foe in an instant with years of heat. The target must succeed at a {g|Encyclopedia:Saving_Throw}Fortitude saving throw{/g} or be {g|ConditionFatigued}fatigued{/g} for 3 {g|Encyclopedia:Combat_Round}rounds{/g}."
   },
   {
     "Key": "Withering.Blade.Name",
