@@ -1,0 +1,66 @@
+name: Release
+
+# Publishing a GitHub release builds the mod and attaches the UMM zip to it.
+# Running the workflow by hand builds the zip as a workflow artifact instead.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: dotnet
+
+      - name: Check release tag matches mod version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag="${TAG#v}"
+          info="$(jq -r .Version KineticExpansions/Info.json)"
+          proj="$(grep -oP '(?<=<Version>)[^<]+' KineticExpansions/KineticExpansions.csproj)"
+          echo "tag=$tag Info.json=$info csproj=$proj"
+          if ! [[ "$tag" == "$info" && "$tag" == "$proj" ]]; then
+            echo "::error::Release tag $TAG does not match Info.json ($info) and KineticExpansions.csproj ($proj)"
+            exit 1
+          fi
+
+      - name: Test
+        run: dotnet test KineticExpansions.Tests
+
+      # Stripped game assemblies live in a private repo, reached with a read-only deploy key.
+      - uses: actions/checkout@v7
+        with:
+          repository: mintyfresh/BuildWrathMod
+          ssh-key: ${{ secrets.WRATH_BUILD_DEPLOY_KEY }}
+          path: .wrath-build
+          persist-credentials: false
+
+      - id: build
+        uses: ./.wrath-build
+        with:
+          project: KineticExpansions/KineticExpansions.csproj
+
+      - name: Attach zip to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          ZIP: ${{ steps.build.outputs.zip-path }}
+        run: gh release upload "$TAG" "$ZIP" --clobber
+
+      - name: Upload zip as artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.mod-id }}-${{ steps.build.outputs.mod-version }}
+          path: ${{ steps.build.outputs.zip-path }}
